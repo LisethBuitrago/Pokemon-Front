@@ -1,7 +1,14 @@
-import { Component, inject, OnInit } from '@angular/core';
+import {
+  Component,
+  HostListener,
+  inject,
+  OnInit,
+  OnDestroy,
+  ChangeDetectorRef,
+} from '@angular/core';
 import { Router } from '@angular/router';
 import { JuegoService } from '../services/juego.service';
-import { AuthService } from '../services/auth.service';
+import { UsuarioService } from '../services/usuario.service';
 
 @Component({
   selector: 'app-zona-captura',
@@ -9,182 +16,467 @@ import { AuthService } from '../services/auth.service';
   templateUrl: './zona-captura.html',
   styleUrl: './zona-captura.css',
 })
-export class ZonaCaptura implements OnInit {
+export class ZonaCaptura implements OnInit, OnDestroy {
   private router = inject(Router);
   private juegoService = inject(JuegoService);
-  private authService = inject(AuthService);
+  private usuarioService = inject(UsuarioService);
+  private cd = inject(ChangeDetectorRef);
 
-  faseActual: 'menu' | 'captura' | 'matchmaking' | 'combate' = 'menu';
+  modoDebug: boolean = true;
+  faseActual: 'exploracion' | 'batalla' = 'exploracion';
+
+  spritePersonajeMujer =
+    'https://res.cloudinary.com/dqmacbgi6/image/upload/f_auto,q_auto/green_manga_by_miused_dfz6h8l_ntt5ih';
+  spritePersonajeHombre =
+    'https://res.cloudinary.com/dqmacbgi6/image/upload/f_auto,q_auto/overworld_sprite_template_for_pokemon_games_by_cynthiacelestic_d8h0v36_cpg5j4';
+  spriteActual = '';
+
+  paso = 32;
+  anchoMapa = 1024;
+  altoMapa = 768;
+  anchoVista = 800;
+  altoVista = 600;
+
+  pX = 512;
+  pY = 384;
+  camaraX = 0;
+  camaraY = 0;
+  spriteX = 0;
+  spriteY = 0;
+  estaMoviendose = false;
+  velocidadPaso = 100;
+
+  anchoFrame = 32;
+  altoFrame = 48;
+  frameX = 0;
+  frameY = 0;
+  posicionFondo = '0px 0px';
+
+  private intervaloCelular: any = null;
 
   pokemonSalvaje: any = null;
-  capturando: boolean = false;
-  resultadoCaptura: string = '';
-
-  usuariosSistema: any[] = [];
-  oponenteSeleccionado: any = null;
-  modoCombate: 'ia' | '1vs1' | '2vs2' = 'ia';
-
   equipoJugador: any[] = [];
-  equipoOponente: any[] = [];
-  historialCombate: string[] = [];
-  turnoActivo: 'jugador' | 'oponente' = 'jugador';
-  combateTerminado: boolean = false;
+  pokemonActivo: any = null;
+  logsBatalla: string[] = [];
+  turnoJugador = true;
+  menuAbierto = true;
+
+  animacionAtaqueRival = false;
+  animacionAtaqueJugador = false;
+  animacionCaptura = false;
+
+  colisiones: number[][] = [
+    [
+      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+      1,
+    ],
+    [
+      1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 2, 2, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 2, 2, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 2, 2, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+      1,
+    ],
+  ];
 
   ngOnInit() {
-    this.cargarAlmacenamientoInicial();
-    this.obtenerListaUsuarios();
+    if (this.juegoService.generoSeleccionado === 'mujer') {
+      this.spriteActual = this.spritePersonajeMujer;
+    } else {
+      this.spriteActual = this.spritePersonajeHombre;
+    }
+    this.actualizarPosicion();
+    this.actualizarSprite();
+    this.cargarEquipoLocal();
   }
 
-  cargarAlmacenamientoInicial() {
-    const equipoActual = localStorage.getItem('equipoPokemon');
-    this.equipoJugador = equipoActual
-      ? JSON.parse(equipoActual)
-      : [
-          {
-            id: 25,
-            nombre: 'Pikachu',
-            nivel: 15,
-            hpMax: 45,
-            hpActual: 45,
-            ataques: ['Impactrueno', 'Ataque Rápido'],
-          },
-        ];
+  cargarEquipoLocal() {
+    const dataGuardada = localStorage.getItem('equipoPokemonActive');
+    if (dataGuardada) {
+      this.equipoJugador = JSON.parse(dataGuardada);
+    } else {
+      this.equipoJugador = [
+        {
+          pokeApiId: 25,
+          nombre: 'Pikachu',
+          nivel: 16,
+          hpMax: 48,
+          hpActual: 48,
+          genero: 'M',
+          ataques: ['Impactrueno', 'Rayo'],
+        },
+      ];
+      localStorage.setItem('equipoPokemonActive', JSON.stringify(this.equipoJugador));
+    }
+    this.pokemonActivo = this.equipoJugador[0];
   }
 
-  obtenerListaUsuarios() {
-    this.usuariosSistema = [
-      { id: 2, nombre: 'Gary', dinero: 4000 },
-      { id: 3, nombre: 'Red', dinero: 5000 },
-      { id: 4, nombre: 'Misty', dinero: 3500 },
-    ];
+  @HostListener('window:keydown', ['$event'])
+  moverse(event: KeyboardEvent) {
+    if (this.faseActual === 'batalla') return;
+    const tecla = event.key.toLowerCase();
+    this.procesarDireccion(tecla);
   }
 
-  cambiarFase(fase: 'menu' | 'captura' | 'matchmaking' | 'combate') {
-    this.faseActual = fase;
-    if (fase === 'captura') {
-      this.generarPokemonSalvaje();
+  procesarDireccion(tecla: string) {
+    if (this.estaMoviendose || this.faseActual === 'batalla') return;
+
+    let proximoX = this.pX;
+    let proximoY = this.pY;
+    let seMovio = false;
+
+    switch (tecla) {
+      case 'w':
+      case 'arrowup':
+        proximoY -= this.paso;
+        this.frameY = 3;
+        seMovio = true;
+        break;
+      case 's':
+      case 'arrowdown':
+        proximoY += this.paso;
+        this.frameY = 0;
+        seMovio = true;
+        break;
+      case 'a':
+      case 'arrowleft':
+        proximoX -= this.paso;
+        this.frameY = 1;
+        seMovio = true;
+        break;
+      case 'd':
+      case 'arrowright':
+        proximoX += this.paso;
+        this.frameY = 2;
+        seMovio = true;
+        break;
+      default:
+        return;
+    }
+
+    if (proximoX < 0 || proximoX >= this.anchoMapa || proximoY < 0 || proximoY >= this.altoMapa) {
+      this.actualizarSprite();
+      return;
+    }
+
+    const colDestino = Math.floor(proximoX / this.paso);
+    const filaDestino = Math.floor(proximoY / this.paso);
+
+    if (filaDestino === 0 && (colDestino === 15 || colDestino === 16)) {
+      this.router.navigate(['/mapa-principal']);
+      return;
+    }
+
+    const celdaDestino =
+      this.colisiones[filaDestino] && this.colisiones[filaDestino][colDestino] !== undefined
+        ? this.colisiones[filaDestino][colDestino]
+        : 1;
+
+    if (celdaDestino === 1) {
+      this.actualizarSprite();
+      return;
+    }
+
+    this.estaMoviendose = true;
+    this.pX = proximoX;
+    this.pY = proximoY;
+
+    if (seMovio) this.frameX = (this.frameX + 1) % 4;
+
+    this.actualizarSprite();
+    this.actualizarPosicion();
+
+    if (celdaDestino === 3) {
+      this.evaluarEncuentroSalvaje();
+    }
+
+    setTimeout(() => {
+      this.estaMoviendose = false;
+    }, this.velocidadPaso);
+  }
+
+  evaluarEncuentroSalvaje() {
+    if (Math.random() < 0.12) {
+      this.generarCombateSalvaje();
     }
   }
 
-  generarPokemonSalvaje() {
-    const idsPredefinidos = [1, 4, 7, 25, 133, 150];
-    const idAleatorio = idsPredefinidos[Math.floor(Math.random() * idsPredefinidos.length)];
+  generarCombateSalvaje() {
+    const piscinaIds = [1, 4, 7, 133, 143, 150];
+    const idElegido = piscinaIds[Math.floor(Math.random() * piscinaIds.length)];
+    const nombres = {
+      1: 'Bulbasaur',
+      4: 'Charmander',
+      7: 'Squirtle',
+      133: 'Eevee',
+      143: 'Snorlax',
+      150: 'Mewtwo',
+    };
 
     this.pokemonSalvaje = {
-      pokeApiId: idAleatorio,
-      nombre:
-        idAleatorio === 25
-          ? 'Pikachu'
-          : idAleatorio === 4
-            ? 'Charmander'
-            : idAleatorio === 7
-              ? 'Squirtle'
-              : idAleatorio === 1
-                ? 'Bulbasaur'
-                : idAleatorio === 133
-                  ? 'Eevee'
-                  : 'Mewtwo',
-      nivel: Math.PI > 2 ? 10 : 5,
-      hpMax: 50,
-      hpActual: 50,
-      sprite: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${idAleatorio}.png`,
+      pokeApiId: idElegido,
+      nombre: (nombres as any)[idElegido],
+      nivel: Math.floor(Math.random() * 5) + 12,
+      hpMax: 55,
+      hpActual: 55,
     };
-    this.resultadoCaptura = '';
+
+    this.logsBatalla = [`¡Un ${this.pokemonSalvaje.nombre} salvaje apareció!`];
+    this.faseActual = 'batalla';
+    this.turnoJugador = true;
+    this.menuAbierto = true;
+    this.cd.detectChanges();
   }
 
-  intentarCaptura() {
-    this.capturando = true;
+  ejecutarMovimientoAtaque(ataque: string) {
+    if (!this.turnoJugador || this.animacionAtaqueJugador || this.animacionAtaqueRival) return;
+
+    this.menuAbierto = false;
+    this.animacionAtaqueJugador = true;
+    this.logsBatalla.unshift(`¡${this.pokemonActivo.nombre} usó ${ataque}!`);
+    this.cd.detectChanges();
+
     setTimeout(() => {
-      const exito = Math.random() > 0.4;
-      if (exito) {
-        this.resultadoCaptura = '¡Capturado con éxito!';
-        this.almacenarPokemon(this.pokemonSalvaje);
+      this.animacionAtaqueJugador = false;
+      const daño = Math.floor(Math.random() * 10) + 12;
+      this.pokemonSalvaje.hpActual -= daño;
+      if (this.pokemonSalvaje.hpActual <= 0) this.pokemonSalvaje.hpActual = 0;
+
+      this.logsBatalla.unshift(`¡Causó ${daño} puntos de daño al rival!`);
+      this.cd.detectChanges();
+
+      if (this.pokemonSalvaje.hpActual <= 0) {
+        setTimeout(() => {
+          this.finalizarCombate(true);
+        }, 1500);
       } else {
-        this.resultadoCaptura = 'El Pokémon se escapó de la Pokebéball...';
+        this.turnoJugador = false;
+        setTimeout(() => {
+          this.ejecutarTurnoRival();
+        }, 1500);
       }
-      this.capturando = false;
-    }, 1500);
+    }, 800);
   }
 
-  almacenarPokemon(nuevoPokemon: any) {
-    if (this.equipoJugador.length < 6) {
-      this.equipoJugador.push(nuevoPokemon);
-      localStorage.setItem('equipoPokemon', JSON.stringify(this.equipoJugador));
-    } else {
-      let caja1Guardada = localStorage.getItem('caja1PC');
-      let caja1: any[] = caja1Guardada ? JSON.parse(caja1Guardada) : [];
-      caja1.push(nuevoPokemon);
-      localStorage.setItem('caja1PC', JSON.stringify(caja1));
-      alert('Tu equipo estaba lleno. ¡Se envió a la PC de Bill!');
-    }
-  }
+  ejecutarTurnoRival() {
+    this.animacionAtaqueRival = true;
+    this.logsBatalla.unshift(`¡${this.pokemonSalvaje.nombre} enemigo contraataca!`);
+    this.cd.detectChanges();
 
-  seleccionarOponente(usuario: any) {
-    this.oponenteSeleccionado = usuario;
-  }
-
-  seleccionarModoYBuscar(modo: 'ia' | '1vs1' | '2vs2') {
-    this.modoCombate = modo;
-    if (modo === 'ia') {
-      this.oponenteSeleccionado = { nombre: 'CPU Rival' };
-    }
-    this.prepararCombate();
-  }
-
-  prepararCombate() {
-    this.equipoOponente = [
-      {
-        id: 4,
-        nombre: 'Charmander',
-        nivel: 14,
-        hpMax: 40,
-        hpActual: 40,
-        ataques: ['Ascuas', 'Arañazo'],
-      },
-    ];
-    this.historialCombate = ['¡Comienza la batalla por turnos!'];
-    this.combateTerminado = false;
-    this.turnoActivo = 'jugador';
-    this.cambiarFase('combate');
-  }
-
-  ejecutarTurno(ataque: string) {
-    if (this.turnoActivo !== 'jugador' || this.combateTerminado) return;
-
-    this.historialCombate.unshift(`Tu Pokémon usó ${ataque}`);
-    this.equipoOponente[0].hpActual -= 15;
-
-    if (this.equipoOponente[0].hpActual <= 0) {
-      this.equipoOponente[0].hpActual = 0;
-      this.historialCombate.unshift('¡El Pokémon rival se ha debilitado! ¡Ganaste!');
-      this.combateTerminado = true;
-      return;
-    }
-
-    this.turnoActivo = 'oponente';
     setTimeout(() => {
-      this.ejecutarTurnoEnemigo();
-    }, 1500);
+      this.animacionAtaqueRival = false;
+      const daño = Math.floor(Math.random() * 8) + 8;
+      this.pokemonActivo.hpActual -= daño;
+      if (this.pokemonActivo.hpActual <= 0) this.pokemonActivo.hpActual = 0;
+
+      this.logsBatalla.unshift(`¡${this.pokemonActivo.nombre} recibió ${daño} puntos de daño!`);
+      this.cd.detectChanges();
+
+      if (this.pokemonActivo.hpActual <= 0) {
+        setTimeout(() => {
+          this.finalizarCombate(false);
+        }, 1500);
+      } else {
+        this.turnoJugador = true;
+        this.menuAbierto = true;
+        this.cd.detectChanges();
+      }
+    }, 800);
   }
 
-  ejecutarTurnoEnemigo() {
-    if (this.combateTerminado) return;
+  lanzarPokeball() {
+    if (!this.turnoJugador || this.animacionCaptura) return;
 
-    const ataqueEnemigo = this.equipoOponente[0].ataques[0];
-    this.historialCombate.unshift(`${this.oponenteSeleccionado.nombre} usa ${ataqueEnemigo}`);
-    this.equipoJugador[0].hpActual -= 10;
+    this.menuAbierto = false;
+    this.animacionCaptura = true;
+    this.logsBatalla.unshift(`¡Lanzaste una Pokéball!`);
+    this.cd.detectChanges();
 
-    if (this.equipoJugador[0].hpActual <= 0) {
-      this.equipoJugador[0].hpActual = 0;
-      this.historialCombate.unshift('Tu Pokémon se ha debilitado... ¡Perdiste!');
-      this.combateTerminado = true;
-      return;
+    setTimeout(() => {
+      const ratioCaptura =
+        (this.pokemonSalvaje.hpMax - this.pokemonSalvaje.hpActual) / this.pokemonSalvaje.hpMax;
+      const probabilidadFinal = 0.3 + ratioCaptura * 0.5;
+      const exito = Math.random() < probabilidadFinal;
+
+      this.animacionCaptura = false;
+
+      if (exito) {
+        this.logsBatalla.unshift(`¡Increíble! ¡${this.pokemonSalvaje.nombre} fue capturado!`);
+        this.cd.detectChanges();
+        this.almacenarPokemonCapturado(this.pokemonSalvaje);
+        setTimeout(() => {
+          this.finalizarCombate(true);
+        }, 2000);
+      } else {
+        this.logsBatalla.unshift(`¡Nooo! El Pokémon se liberó de la ball.`);
+        this.cd.detectChanges();
+        this.turnoJugador = false;
+        setTimeout(() => {
+          this.ejecutarTurnoRival();
+        }, 1500);
+      }
+    }, 2000);
+  }
+
+  almacenarPokemonCapturado(pokemon: any) {
+    let activeTeam: any[] = JSON.parse(localStorage.getItem('equipoPokemonActive') || '[]');
+    if (activeTeam.length < 6) {
+      activeTeam.push(pokemon);
+      localStorage.setItem('equipoPokemonActive', JSON.stringify(activeTeam));
+    } else {
+      let pcBoxData = localStorage.getItem('caja1PC');
+      let pcBox: any[] = pcBoxData ? JSON.parse(pcBoxData) : [];
+      pcBox.push(pokemon);
+      localStorage.setItem('caja1PC', JSON.stringify(pcBox));
+      alert('¡El equipo está completo! Tu nuevo Pokémon fue enviado al PC de Bill.');
     }
-
-    this.turnoActivo = 'jugador';
+    this.cargarEquipoLocal();
   }
 
-  regresarAlMapa() {
-    this.router.navigate(['/mapa-principal']);
+  intentarHuida() {
+    this.logsBatalla.unshift('¡Escapaste sin problemas!');
+    this.menuAbierto = false;
+    this.cd.detectChanges();
+    setTimeout(() => {
+      this.faseActual = 'exploracion';
+      this.cd.detectChanges();
+    }, 1200);
+  }
+
+  finalizarCombate(ganado: boolean) {
+    this.faseActual = 'exploracion';
+    this.pokemonSalvaje = null;
+    this.cd.detectChanges();
+  }
+
+  iniciarMovimientoCelular(tecla: string) {
+    this.detenerMovimientoCelular();
+    this.procesarDireccion(tecla);
+    this.intervaloCelular = setInterval(() => {
+      this.procesarDireccion(tecla);
+    }, this.velocidadPaso);
+  }
+
+  detenerMovimientoCelular() {
+    if (this.intervaloCelular) {
+      clearInterval(this.intervaloCelular);
+      this.intervaloCelular = null;
+    }
+  }
+
+  actualizarSprite() {
+    const posX = -(this.frameX * this.anchoFrame);
+    const posY = -(this.frameY * this.altoFrame);
+    this.posicionFondo = `${posX}px ${posY}px`;
+  }
+
+  actualizarPosicion() {
+    this.camaraX = Math.max(
+      0,
+      Math.min(this.anchoMapa - this.anchoVista, this.pX - this.anchoVista / 2),
+    );
+    this.camaraY = Math.max(
+      0,
+      Math.min(this.altoMapa - this.altoVista, this.pY - this.altoVista / 2),
+    );
+    this.spriteX = this.pX - this.camaraX;
+    this.spriteY = this.pY - this.camaraY;
+  }
+
+  obtenerUrlIconoRival(id: number): string {
+    return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+  }
+
+  obtenerUrlIconoJugador(id: number): string {
+    return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/${id}.png`;
+  }
+
+  ngOnDestroy() {
+    this.detenerMovimientoCelular();
   }
 }
