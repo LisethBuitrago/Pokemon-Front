@@ -1,79 +1,136 @@
-<div class="gameboy-screen">
+<div class="pantalla-gba">
 
-  <div class="cuadro-dialogo login-box" *ngIf="faseActual === 'menu'">
-    <h2 class="titulo-pokemon">ZONA DE PRUEBAS</h2>
-    <div class="formulario" style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
-      <button class="btn-gba" (click)="cambiarFase('captura')">▶ ZONA CAPTURA</button>
-      <button class="btn-gba" (click)="cambiarFase('matchmaking')">▶ MODOS COMBATE</button>
-      <button class="btn-gba" (click)="regresarAlMapa()">▶ REGRESAR AL MAPA</button>
-    </div>
-  </div>
+  <ng-container *ngIf="faseActual === 'exploracion'">
+    <div class="mundo" [style.transform]="'translate(' + -camaraX + 'px, ' + -camaraY + 'px)'">
+      <img src="zona_captura.jpeg" class="imagen-mapa">
 
-  <div class="cuadro-dialogo login-box" *ngIf="faseActual === 'captura'">
-    <h2 class="titulo-pokemon">¡POKÉMON SALVAJE!</h2>
-
-    <div style="text-align: center; margin: 10px 0;" *ngIf="pokemonSalvaje">
-      <img [src]="pokemonSalvaje.sprite" alt="Sprite" style="width: 80px; height: 80px; image-rendering: pixelated;">
-      <p style="font-size: 11px;">{{ pokemonSalvaje.nombre }} Lvl {{ pokemonSalvaje.nivel }}</p>
-    </div>
-
-    <p style="font-size: 10px; text-align: center; color: yellow;" *ngIf="resultadoCaptura">{{ resultadoCaptura }}</p>
-
-    <div class="formulario" style="display: flex; flex-direction: column; gap: 8px;">
-      <button class="btn-gba" [disabled]="capturando" (click)="intentarCaptura()">▶ LANZAR POKÉBALL</button>
-      <button class="btn-gba" *ngIf="resultadoCaptura" (click)="generarPokemonSalvaje()">▶ BUSCAR OTRO</button>
-      <button class="btn-gba" (click)="cambiarFase('menu')">▶ SALIR AL MENÚ</button>
-    </div>
-  </div>
-
-  <div class="cuadro-dialogo login-box" *ngIf="faseActual === 'matchmaking'">
-    <h2 class="titulo-pokemon">MATCHMAKING</h2>
-
-    <div style="max-height: 100px; overflow-y: auto; margin: 10px 0; border: 1px solid #fff; padding: 5px;">
-      <p style="font-size: 10px; margin: 4px 0; cursor: pointer;"
-         *ngFor="let usuario of usuariosSistema"
-         [style.color]="oponenteSeleccionado?.id === usuario.id ? 'cyan' : 'white'"
-         (click)="seleccionarOponente(usuario)">
-        👤 {{ usuario.nombre }} (ID: {{ usuario.id }})
-      </p>
+      <div class="debug-grid" *ngIf="modoDebug">
+        <div class="debug-fila" *ngFor="let fila of colisiones">
+          <div class="debug-celda"
+               *ngFor="let celda of fila"
+               [ngClass]="{
+                 'pared': celda === 1,
+                 'camino': celda === 2,
+                 'pasto': celda === 3
+               }">
+            {{ celda }}
+          </div>
+        </div>
+      </div>
     </div>
 
-    <p style="font-size: 9px; text-align: center;" *ngIf="oponenteSeleccionado">
-      Rival: {{ oponenteSeleccionado.nombre }}</p>
+    <div class="personaje"
+         [style.left.px]="spriteX"
+         [style.top.px]="spriteY"
+         [style.background-image]="'url(' + spriteActual + ')'"
+         [style.background-position]="posicionFondo">
+    </div>
 
-    <div class="formulario" style="display: flex; flex-wrap: wrap; gap: 5px; justify-content: center;">
-      <button class="btn-gba" style="font-size: 9px; width: 45%;" (click)="seleccionarModoYBuscar('ia')">VS IA</button>
-      <button class="btn-gba" style="font-size: 9px; width: 45%;" [disabled]="!oponenteSeleccionado"
-              (click)="seleccionarModoYBuscar('1vs1')">1 VS 1
+    <div class="d-pad-contenedor">
+      <div></div>
+      <button class="d-pad-boton arriba" (mousedown)="iniciarMovimientoCelular('w')"
+              (touchstart)="$event.preventDefault(); iniciarMovimientoCelular('w')"
+              (mouseup)="detenerMovimientoCelular()"
+              (touchend)="detenerMovimientoCelular()" (mouseleave)="detenerMovimientoCelular()">▲
       </button>
-      <button class="btn-gba" style="font-size: 9px; width: 45%;" [disabled]="!oponenteSeleccionado"
-              (click)="seleccionarModoYBuscar('2vs2')">2 VS 2
+      <div></div>
+      <button class="d-pad-boton izquierda" (mousedown)="iniciarMovimientoCelular('a')"
+              (touchstart)="$event.preventDefault(); iniciarMovimientoCelular('a')"
+              (mouseup)="detenerMovimientoCelular()"
+              (touchend)="detenerMovimientoCelular()" (mouseleave)="detenerMovimientoCelular()">◀
       </button>
-      <button class="btn-gba" style="font-size: 9px; width: 45%;" (click)="cambiarFase('menu')">VOLVER</button>
-    </div>
-  </div>
-
-  <div class="cuadro-dialogo login-box" *ngIf="faseActual === 'combate'">
-    <div style="display: flex; justify-content: space-between; font-size: 9px; margin-bottom: 5px;">
-      <span>TÚ: {{ equipoJugador[0]?.nombre }} (HP: {{ equipoJugador[0]?.hpActual }})</span>
-      <span>RIVAL: {{ equipoOponente[0]?.nombre }} (HP: {{ equipoOponente[0]?.hpActual }})</span>
-    </div>
-
-    <div
-      style="height: 60px; overflow-y: auto; background: #222; border: 1px solid #fff; padding: 3px; font-size: 9px; margin-bottom: 5px;">
-      <p style="margin: 2px 0;" *ngFor="let log of historialCombate">{{ log }}</p>
-    </div>
-
-    <div style="display: flex; gap: 5px; justify-content: center;" *ngIf="!combateTerminado">
-      <button class="btn-gba" style="font-size: 9px;" [disabled]="turnoActivo !== 'jugador'"
-              (click)="ejecutarTurno('Ataque Fuerte')">ATACAR
+      <button class="d-pad-action-a" (click)="procesarDireccion('action')">A</button>
+      <button class="d-pad-boton derecha" (mousedown)="iniciarMovimientoCelular('d')"
+              (touchstart)="$event.preventDefault(); iniciarMovimientoCelular('d')"
+              (mouseup)="detenerMovimientoCelular()"
+              (touchend)="detenerMovimientoCelular()" (mouseleave)="detenerMovimientoCelular()">▶
       </button>
-      <button class="btn-gba" style="font-size: 9px;" (click)="cambiarFase('menu')">HUIR</button>
+      <div></div>
+      <button class="d-pad-boton abajo" (mousedown)="iniciarMovimientoCelular('s')"
+              (touchstart)="$event.preventDefault(); iniciarMovimientoCelular('s')"
+              (mouseup)="detenerMovimientoCelular()"
+              (touchend)="detenerMovimientoCelular()" (mouseleave)="detenerMovimientoCelular()">▼
+      </button>
+      <div></div>
     </div>
+  </ng-container>
 
-    <div style="text-align: center;" *ngIf="combateTerminado">
-      <button class="btn-gba" (click)="cambiarFase('menu')">TERMINAR</button>
+  <ng-container *ngIf="faseActual === 'batalla'">
+    <div class="arena-combate"
+         style="background-image: url('campo_batalla.png'); background-size: cover; width: 100%; height: 100%; position: relative;">
+
+      <div class="hud-rival"
+           style="position: absolute; top: 20px; left: 30px; background: rgba(255,255,255,0.8); border: 2px solid #333; padding: 5px; font-family: monospace; font-size: 11px; border-radius: 4px; width: 160px;">
+        <div style="font-weight: bold;">{{ pokemonSalvaje?.nombre }}</div>
+        <div>Nv: {{ pokemonSalvaje?.nivel }}</div>
+        <div style="background: #ccc; width: 100%; height: 6px; margin-top: 4px; border: 1px solid #666;">
+          <div [style.width.%]="(pokemonSalvaje?.hpActual / pokemonSalvaje?.hpMax) * 100"
+               style="background: #0f0; height: 100%;"></div>
+        </div>
+      </div>
+
+      <div class="contenedor-sprite-rival" [class.frenesi-rival]="animacionAtaqueRival"
+           [class.flicker-anim]="animacionAtaqueJugador"
+           style="position: absolute; top: 40px; right: 60px; width: 120px; height: 120px;">
+        <img *ngIf="pokemonSalvaje" [src]="obtenerUrlIconoRival(pokemonSalvaje.pokeApiId)"
+             style="width: 100%; height: 100%; image-rendering: pixelated;">
+      </div>
+
+      <div class="contenedor-sprite-jugador" [class.frenesi-jugador]="animacionAtaqueJugador"
+           [class.flicker-anim]="animacionAtaqueRival"
+           style="position: absolute; bottom: 140px; left: 60px; width: 140px; height: 140px;">
+        <img *ngIf="pokemonActivo" [src]="obtenerUrlIconoJugador(pokemonActivo.pokeApiId)"
+             style="width: 100%; height: 100%; image-rendering: pixelated;">
+      </div>
+
+      <div class="hud-jugador"
+           style="position: absolute; bottom: 150px; right: 30px; background: rgba(255,255,255,0.8); border: 2px solid #333; padding: 5px; font-family: monospace; font-size: 11px; border-radius: 4px; width: 160px;">
+        <div style="font-weight: bold;">{{ pokemonActivo?.nombre }}</div>
+        <div>Nv: {{ pokemonActivo?.nivel }}</div>
+        <div style="background: #ccc; width: 100%; height: 6px; margin-top: 4px; border: 1px solid #666;">
+          <div [style.width.%]="(pokemonActivo?.hpActual / pokemonActivo?.hpMax) * 100"
+               style="background: #0f0; height: 100%;"></div>
+        </div>
+        <div style="text-align: right; font-size: 9px; margin-top: 2px;">{{ pokemonActivo?.hpActual }}
+          /{{ pokemonActivo?.hpMax }}
+        </div>
+      </div>
+
+      <div class="pokeball-animada" *ngIf="animacionCaptura"
+           style="position: absolute; top: 70px; right: 100px; font-size: 24px; animation: bounce 0.5s infinite alternate;">
+        🔴
+      </div>
+
+      <div class="interfaz-consola"
+           style="position: absolute; bottom: 0; left: 0; width: 100%; height: 120px; background: #fff; border-top: 4px solid #444; display: flex; box-sizing: border-box;">
+
+        <div class="caja-logs"
+             style="width: 65%; height: 100%; padding: 8px; font-family: monospace; font-size: 11px; overflow-y: auto; background: #fcfcfc; border-right: 2px solid #ddd; box-sizing: border-box;">
+          <div *ngFor="let log of logsBatalla; let primer = first"
+               [style.font-weight]="primer ? 'bold' : 'normal'">{{ log }}
+          </div>
+        </div>
+
+        <div class="caja-comandos"
+             style="width: 35%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; background: #eee; box-sizing: border-box; padding: 5px;">
+          <ng-container *ngIf="menuAbierto && turnoJugador">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%;">
+              <button class="btn-gba" style="font-size: 9px; padding: 6px 0;"
+                      (click)="ejecutarMovimientoAtaque('Impactrueno')">LUCHAR
+              </button>
+              <button class="btn-gba" style="font-size: 9px; padding: 6px 0;" (click)="lanzarPokeball()">CAPTURA
+              </button>
+              <button class="btn-gba" style="font-size: 9px; padding: 6px 0;" (click)="intentarHuida()">HUIR</button>
+            </div>
+          </ng-container>
+          <ng-container *ngIf="!menuAbierto || !turnoJugador">
+            <span style="font-family: monospace; font-size: 10px; color: #666;">Esperando...</span>
+          </ng-container>
+        </div>
+
+      </div>
+
     </div>
-  </div>
+  </ng-container>
 
 </div>
