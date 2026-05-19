@@ -116,4 +116,11 @@ export class UsuarioService {
       },
     );
   }
+
+  traducirTexto(texto: string, idioma: string) {
+    return this.cliente.get(
+      this.urlbase + '/usuario/traducir?texto=' + encodeURIComponent(texto) + '&idioma=' + idioma,
+      { responseType: 'text' },
+    );
+  }
 }

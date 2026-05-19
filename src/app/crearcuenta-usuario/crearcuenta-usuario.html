@@ -1,12 +1,12 @@
 <div class="gameboy-screen">
   <div class="cuadro-dialogo login-box">
-    <h2 class="titulo-pokemon">CREAR CUENTA</h2>
+    <h2 class="titulo-pokemon">{{ textos.titulo }}</h2>
 
-    <div class="formulario">
+    <div class="formulario" *ngIf="!esperandoCodigo">
       <div class="fila-formulario">
         <div class="etiqueta-con-icono">
           <img [src]="pokeball" alt="pokeball" class="icono-gba">
-          <label>USUARIO</label>
+          <label>{{ textos.usuario }}</label>
         </div>
         <input type="text" [(ngModel)]="nombre" name="nombre" class="input-gba" placeholder="Tu nombre">
       </div>
@@ -14,7 +14,7 @@
       <div class="fila-formulario">
         <div class="etiqueta-con-icono">
           <img [src]="correoIcono" alt="correo" class="icono-gba">
-          <label>CORREO</label>
+          <label>{{ textos.correoLabel }}</label>
         </div>
         <input type="email" [(ngModel)]="correo" name="correo" class="input-gba" placeholder="tu@email.com">
       </div>
@@ -22,14 +22,35 @@
       <div class="fila-formulario">
         <div class="etiqueta-con-icono-key">
           <img [src]="key" alt="llave" class="icono-key">
-          <label>CONTRASEÑA</label>
+          <label>{{ textos.contraseniaLabel }}</label>
         </div>
         <input type="password" [(ngModel)]="contrasenia" name="contrasenia" class="input-gba" placeholder="******">
       </div>
 
       <div class="contenedor-entrar">
         <button class="btn-gba" (click)="seleccionarOpcion('registrar')">
-          <span class="flecha">▶</span> REGISTRAR
+          <span class="flecha">▶</span> {{ textos.registrar }}
+        </button>
+      </div>
+    </div>
+
+    <div class="formulario" *ngIf="esperandoCodigo">
+      <div class="fila-formulario"
+           style="display: flex; flex-direction: column; align-items: center; gap: 15px; margin-top: 20px;">
+        <label style="font-size: 12px; text-align: center; line-height: 1.5; color: white;">Hemos enviado un código
+          a:<br> {{ correo }}</label>
+
+        <div class="etiqueta-con-icono-key" style="margin-top: 10px;">
+          <img [src]="key" alt="llave" class="icono-key">
+          <label>{{ textos.ingresaCodigo }}</label>
+        </div>
+        <input type="text" [(ngModel)]="codigoIngresado" name="codigoIngresado" class="input-gba" placeholder="Ej: 1234"
+               style="text-align: center; font-size: 20px; letter-spacing: 5px;">
+      </div>
+
+      <div class="contenedor-entrar">
+        <button class="btn-gba" (click)="verificarCodigo()">
+          <span class="flecha">▶</span> {{ textos.verificar }}
         </button>
       </div>
     </div>
@@ -41,5 +62,4 @@
       <span class="flecha">▶</span> INICIAR SESION
     </button>
   </div>
-
 </div>

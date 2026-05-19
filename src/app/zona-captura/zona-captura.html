@@ -1,0 +1,79 @@
+<div class="gameboy-screen">
+
+  <div class="cuadro-dialogo login-box" *ngIf="faseActual === 'menu'">
+    <h2 class="titulo-pokemon">ZONA DE PRUEBAS</h2>
+    <div class="formulario" style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
+      <button class="btn-gba" (click)="cambiarFase('captura')">▶ ZONA CAPTURA</button>
+      <button class="btn-gba" (click)="cambiarFase('matchmaking')">▶ MODOS COMBATE</button>
+      <button class="btn-gba" (click)="regresarAlMapa()">▶ REGRESAR AL MAPA</button>
+    </div>
+  </div>
+
+  <div class="cuadro-dialogo login-box" *ngIf="faseActual === 'captura'">
+    <h2 class="titulo-pokemon">¡POKÉMON SALVAJE!</h2>
+
+    <div style="text-align: center; margin: 10px 0;" *ngIf="pokemonSalvaje">
+      <img [src]="pokemonSalvaje.sprite" alt="Sprite" style="width: 80px; height: 80px; image-rendering: pixelated;">
+      <p style="font-size: 11px;">{{ pokemonSalvaje.nombre }} Lvl {{ pokemonSalvaje.nivel }}</p>
+    </div>
+
+    <p style="font-size: 10px; text-align: center; color: yellow;" *ngIf="resultadoCaptura">{{ resultadoCaptura }}</p>
+
+    <div class="formulario" style="display: flex; flex-direction: column; gap: 8px;">
+      <button class="btn-gba" [disabled]="capturando" (click)="intentarCaptura()">▶ LANZAR POKÉBALL</button>
+      <button class="btn-gba" *ngIf="resultadoCaptura" (click)="generarPokemonSalvaje()">▶ BUSCAR OTRO</button>
+      <button class="btn-gba" (click)="cambiarFase('menu')">▶ SALIR AL MENÚ</button>
+    </div>
+  </div>
+
+  <div class="cuadro-dialogo login-box" *ngIf="faseActual === 'matchmaking'">
+    <h2 class="titulo-pokemon">MATCHMAKING</h2>
+
+    <div style="max-height: 100px; overflow-y: auto; margin: 10px 0; border: 1px solid #fff; padding: 5px;">
+      <p style="font-size: 10px; margin: 4px 0; cursor: pointer;"
+         *ngFor="let usuario of usuariosSistema"
+         [style.color]="oponenteSeleccionado?.id === usuario.id ? 'cyan' : 'white'"
+         (click)="seleccionarOponente(usuario)">
+        👤 {{ usuario.nombre }} (ID: {{ usuario.id }})
+      </p>
+    </div>
+
+    <p style="font-size: 9px; text-align: center;" *ngIf="oponenteSeleccionado">
+      Rival: {{ oponenteSeleccionado.nombre }}</p>
+
+    <div class="formulario" style="display: flex; flex-wrap: wrap; gap: 5px; justify-content: center;">
+      <button class="btn-gba" style="font-size: 9px; width: 45%;" (click)="seleccionarModoYBuscar('ia')">VS IA</button>
+      <button class="btn-gba" style="font-size: 9px; width: 45%;" [disabled]="!oponenteSeleccionado"
+              (click)="seleccionarModoYBuscar('1vs1')">1 VS 1
+      </button>
+      <button class="btn-gba" style="font-size: 9px; width: 45%;" [disabled]="!oponenteSeleccionado"
+              (click)="seleccionarModoYBuscar('2vs2')">2 VS 2
+      </button>
+      <button class="btn-gba" style="font-size: 9px; width: 45%;" (click)="cambiarFase('menu')">VOLVER</button>
+    </div>
+  </div>
+
+  <div class="cuadro-dialogo login-box" *ngIf="faseActual === 'combate'">
+    <div style="display: flex; justify-content: space-between; font-size: 9px; margin-bottom: 5px;">
+      <span>TÚ: {{ equipoJugador[0]?.nombre }} (HP: {{ equipoJugador[0]?.hpActual }})</span>
+      <span>RIVAL: {{ equipoOponente[0]?.nombre }} (HP: {{ equipoOponente[0]?.hpActual }})</span>
+    </div>
+
+    <div
+      style="height: 60px; overflow-y: auto; background: #222; border: 1px solid #fff; padding: 3px; font-size: 9px; margin-bottom: 5px;">
+      <p style="margin: 2px 0;" *ngFor="let log of historialCombate">{{ log }}</p>
+    </div>
+
+    <div style="display: flex; gap: 5px; justify-content: center;" *ngIf="!combateTerminado">
+      <button class="btn-gba" style="font-size: 9px;" [disabled]="turnoActivo !== 'jugador'"
+              (click)="ejecutarTurno('Ataque Fuerte')">ATACAR
+      </button>
+      <button class="btn-gba" style="font-size: 9px;" (click)="cambiarFase('menu')">HUIR</button>
+    </div>
+
+    <div style="text-align: center;" *ngIf="combateTerminado">
+      <button class="btn-gba" (click)="cambiarFase('menu')">TERMINAR</button>
+    </div>
+  </div>
+
+</div>
