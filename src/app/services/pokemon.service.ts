@@ -1,5 +1,6 @@
 import { inject, Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { PokemonModel } from '../models/pokemon.model';
 import { GritoPokemonModel } from '../models/grito-pokemon.model';
 import { SpriteItemModel } from '../models/sprite-item.model';
@@ -10,6 +11,16 @@ import { SpriteItemModel } from '../models/sprite-item.model';
 export class PokemonService {
   private cliente = inject(HttpClient);
   private readonly urlbase: string = 'http://localhost:8080';
+
+  /**
+   * Helper para obtener las cabeceras de autenticación del administrador
+   */
+  private obtenerCabecerasAdmin(): HttpHeaders {
+    const token = localStorage.getItem('admin_token');
+    return new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+  }
 
   /**
    * Registra un nuevo Pokémon capturado por un usuario
@@ -43,7 +54,7 @@ export class PokemonService {
       '&idUsuarioPropietario=' + idUsuarioPropietario +
       '&estado=' + encodeURIComponent(estado),
       null,
-      { responseType: 'text' }
+      { headers: this.obtenerCabecerasAdmin(), responseType: 'text' }
     );
   }
 
@@ -51,8 +62,10 @@ export class PokemonService {
    * Retorna todos los Pokémon registrados en la base de datos global
    * GET /pokemon/mostrartodo
    */
-  mostrarTodos() {
+  mostrarTodos(): Observable<any> {
+    // Adjuntamos las cabeceras de seguridad requeridas por el SecurityConfig
     return this.cliente.get<PokemonModel[]>(this.urlbase + '/pokemon/mostrartodo', {
+      headers: this.obtenerCabecerasAdmin(),
       observe: 'response',
     });
   }
@@ -87,7 +100,7 @@ export class PokemonService {
       '&nombreAtaque4=' + encodeURIComponent(nombreAtaque4) +
       '&estado=' + encodeURIComponent(estado),
       null,
-      { responseType: 'text' }
+      { headers: this.obtenerCabecerasAdmin(), responseType: 'text' }
     );
   }
 
@@ -97,11 +110,10 @@ export class PokemonService {
    */
   liberarPokemon(id: number) {
     return this.cliente.delete(this.urlbase + '/pokemon/liberar?id=' + id, {
+      headers: this.obtenerCabecerasAdmin(),
       responseType: 'text',
     });
   }
-
-
 
   /**
    * Busca todos los Pokémon que pertenecen a un mismo jugador
@@ -110,7 +122,7 @@ export class PokemonService {
   buscarPorEntrenador(idUsuarioPropietario: number) {
     return this.cliente.get<PokemonModel[]>(
       this.urlbase + '/pokemon/buscarporentrenador?idUsuarioPropietario=' + idUsuarioPropietario,
-      { observe: 'response' }
+      { headers: this.obtenerCabecerasAdmin(), observe: 'response' }
     );
   }
 
@@ -121,10 +133,9 @@ export class PokemonService {
   buscarPorApodo(apodo: string) {
     return this.cliente.get<PokemonModel[]>(
       this.urlbase + '/pokemon/buscarporapodo?apodo=' + encodeURIComponent(apodo),
-      { observe: 'response' }
+      { headers: this.obtenerCabecerasAdmin(), observe: 'response' }
     );
   }
-
 
   /**
    * Obtiene el sprite de frente del Pokémon
@@ -133,7 +144,7 @@ export class PokemonService {
   getSpriteFrente(id: number) {
     return this.cliente.get<SpriteItemModel>(
       this.urlbase + '/pokemon/' + id + '/sprites/front',
-      { observe: 'response' }
+      { headers: this.obtenerCabecerasAdmin(), observe: 'response' }
     );
   }
 
@@ -144,10 +155,9 @@ export class PokemonService {
   getSpriteAtras(id: number) {
     return this.cliente.get<SpriteItemModel>(
       this.urlbase + '/pokemon/' + id + '/sprites/back',
-      { observe: 'response' }
+      { headers: this.obtenerCabecerasAdmin(), observe: 'response' }
     );
   }
-
 
   /**
    * Obtiene el grito del Pokémon (sonido)
@@ -156,10 +166,9 @@ export class PokemonService {
   getGrito(id: number) {
     return this.cliente.get<GritoPokemonModel>(
       this.urlbase + '/pokemon/' + id + '/grito',
-      { observe: 'response' }
+      { headers: this.obtenerCabecerasAdmin(), observe: 'response' }
     );
   }
-
 
   /**
    * Obtiene la historia del Pokémon traducida al idioma seleccionado
@@ -168,7 +177,7 @@ export class PokemonService {
   obtenerHistoriaTraducida(id: number, idioma: string) {
     return this.cliente.get(
       this.urlbase + '/pokemon/' + id + '/historia?idioma=' + encodeURIComponent(idioma),
-      { observe: 'response', responseType: 'text' }
+      { headers: this.obtenerCabecerasAdmin(), observe: 'response', responseType: 'text' }
     );
   }
 }
