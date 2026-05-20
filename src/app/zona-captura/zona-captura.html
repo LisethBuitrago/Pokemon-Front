@@ -1,5 +1,4 @@
 <div class="pantalla-gba">
-
   <button class="btn-info-flotante" (click)="toggleMenuStart()">
     <span class="pixel-text">INFO</span>
   </button>
@@ -39,8 +38,7 @@
   </ng-container>
 
   <ng-container *ngIf="faseActual === 'batalla'">
-    <div class="arena-combate"
-         style="background-image: url('campo_batalla.jpeg'); background-size: cover; width: 100%; height: 100%; position: relative;">
+    <div class="arena-combate">
 
       <div class="contenedor-sprite-rival"
            style="position: absolute; top: 80px; right: 100px; width: 200px; height: 200px;">
@@ -68,11 +66,17 @@
                   (click)="ejecutarMovimientoAtaque(ataque)">{{ ataque }}
           </button>
           <button class="btn-gba" (click)="abrirBolsa()">BOLSA</button>
-          <button class="btn-gba" (click)="lanzarPokeball()">
-            <img [src]="pokeball" style="width: 30px; height: 30px; object-fit: contain;">
-          </button>
+          <button class="btn-gba" (click)="lanzarPokeball()"><img [src]="pokeball" style="width: 30px;"></button>
         </div>
       </div>
     </div>
   </ng-container>
+
+  <div class="menu-inicio-gba" *ngIf="menuStartAbierto">
+    <div class="opcion-item" *ngFor="let opcion of opcionesMenu; let i = index"
+         [class.seleccionada]="i === menuSeleccionado">
+      <span class="flecha-retro" *ngIf="i === menuSeleccionado">▶</span>
+      <span class="texto-opcion">{{ opcion }}</span>
+    </div>
+  </div>
 </div>
