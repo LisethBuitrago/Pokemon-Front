@@ -1,7 +1,7 @@
 <div class="gameboy-screen">
   <div class="cuadro-dialogo main-box">
-    <img src="https://img.pokemondb.net/sprites/black-white/anim/normal/pikachu.gif" class="sprite-panel pika-in">
-    <img src="https://img.pokemondb.net/sprites/black-white/anim/normal/charmander.gif" class="sprite-panel char-in">
+    <img src="https://img.pokemondb.net/sprites/black-white/anim/normal/pikachu.gif" class="sprite-panel pika-in" alt="Pikachu">
+    <img src="https://img.pokemondb.net/sprites/black-white/anim/normal/charmander.gif" class="sprite-panel char-in" alt="Charmander">
 
     <div class="header-admin-title">
       <span class="title-text">GESTIÓN DE POKÉMON - PANEL DE ADMIN</span>
@@ -29,12 +29,24 @@
 
     <div class="visor-contenido">
       <ul class="pixel-list">
-        <li *ngFor="let p of listaFiltrada" [class.selected]="pokemonSeleccionado === p.id" (click)="seleccionarPokemon(p.id)">
-          <span class="p-id">{{ p.id }}</span>
-          <span class="p-gender">♂</span>
-          <span class="p-name">{{ p.nombre | uppercase }}</span>
+        <li *ngIf="listaFiltrada.length === 0" class="sin-resultados-retro">
+          NO SE ENCONTRARON REGISTROS
+        </li>
+
+        <li *ngFor="let p of listaFiltrada"
+            [class.selected]="pokemonSeleccionado === p.id"
+            (click)="seleccionarPokemon(p.id)">
+
+          <span class="p-id">#{{ p.id }}</span>
+          <span class="p-gender" [class.macho]="p.genero === '♂'" [class.hembra]="p.genero === '♀'">
+            {{ p.genero }}
+          </span>
+          <span class="p-name">{{ p.nombre }}</span>
+
           <div class="p-types">
-            <span class="type-tag" *ngFor="let t of p.tipos">[{{ t | uppercase }}]</span>
+            <span class="type-tag" *ngFor="let t of p.tipos">
+              [{{ t | uppercase }}]
+            </span>
           </div>
         </li>
       </ul>
@@ -42,15 +54,15 @@
 
     <div class="footer-gba-actions-final">
       <div class="btn-wrap">
-        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" class="pokebola-btn">
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" class="pokebola-btn" alt="Pokebola">
         <button class="btn-action-gba" (click)="irADetalles()">[ ACEPTAR ]</button>
-        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" class="pokebola-btn">
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" class="pokebola-btn" alt="Pokebola">
       </div>
     </div>
   </div>
 
   <div class="seccion-fuera-extrema-derecha">
-    <img src="https://img.pokemondb.net/sprites/black-white/anim/normal/bulbasaur.gif" class="bulba-btn-grande">
+    <img src="https://img.pokemondb.net/sprites/black-white/anim/normal/bulbasaur.gif" class="bulba-btn-grande" alt="Bulbasaur">
     <button class="btn-exit-retro-final" (click)="cerrarSesion()">
       ▶ CERRAR SESIÓN
     </button>

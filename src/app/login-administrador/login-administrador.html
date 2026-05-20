@@ -6,9 +6,9 @@
       <div class="fila-formulario">
         <div class="etiqueta-con-icono">
           <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="pokeball" class="icono-gba">
-          <label>USUARIO</label>
+          <label>CORREO</label>
         </div>
-        <input type="text" class="input-gba" [(ngModel)]="usuario" placeholder="Name">
+        <input type="text" class="input-gba" [(ngModel)]="correo" placeholder="ejemplo@gmail.com">
       </div>
 
       <div class="fila-formulario">
@@ -16,10 +16,10 @@
           <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/tm-electric.png" alt="llave" class="icono-key">
           <label>CONTRASEÑA</label>
         </div>
-        <input type="password" class="input-gba" [(ngModel)]="contrasena" placeholder="******">
+        <input type="password" class="input-gba" [(ngModel)]="contrasenia" placeholder="******">
       </div>
 
-      <p class="error-msg" *ngIf="errorLogin">❌ Credenciales incorrectas</p>
+      <p class="error-msg" *ngIf="errorLogin">❌ {{ mensajeError }}</p>
 
       <div class="contenedor-botones-login">
         <button class="btn-gba" (click)="volverInicio()">
