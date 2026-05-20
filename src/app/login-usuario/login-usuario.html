@@ -35,4 +35,18 @@
       <span class="flecha">▶</span> {{ textos.registrate }}
     </button>
   </div>
+
+  <!-- Modal de error -->
+  <div class="modal-overlay" *ngIf="modalError.visible" (click)="cerrarModal()">
+    <div class="cuadro-dialogo modal-error" (click)="$event.stopPropagation()">
+      <h2 class="titulo-pokemon">{{ modalError.titulo }}</h2>
+      <p class="modal-mensaje">{{ modalError.mensaje }}</p>
+      <div class="contenedor-entrar">
+        <button class="btn-gba" (click)="cerrarModal()">
+          <span class="flecha">▶</span> ACEPTAR
+        </button>
+      </div>
+    </div>
+  </div>
+
 </div>

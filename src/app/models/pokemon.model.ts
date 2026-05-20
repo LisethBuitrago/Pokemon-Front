@@ -1,13 +1,16 @@
 export interface PokemonModel {
-  id: number;
+  id?: number;
   pokeApiId: number;
   apodo: string;
   nivel: number;
   experienciaAcumulada: number;
   saludActual: number;
+  saludMaxima: number;
   nombreAtaque1: string;
   nombreAtaque2: string;
   nombreAtaque3: string;
   nombreAtaque4: string;
   idUsuarioPropietario: number;
+  estado: string;
+  tipos?: string[]; // La lista que recuperamos de la API externa
 }
