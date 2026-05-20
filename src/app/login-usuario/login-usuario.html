@@ -1,37 +1,38 @@
 <div class="gameboy-screen">
   <div class="cuadro-dialogo login-box">
-    <h2 class="titulo-pokemon">INICIAR SESION</h2>
+    <h2 class="titulo-pokemon">{{ textos.titulo }}</h2>
 
     <div class="formulario">
+
       <div class="fila-formulario">
         <div class="etiqueta-con-icono">
-          <img [src]="pokeball" alt="pokeball" class="icono-gba">
-          <label>CORREO</label>
+          <img [src]="correoIcono" alt="correo" class="icono-gba">
+          <label>{{ textos.correo }}</label>
         </div>
-        <input type="email" class="input-gba" [(ngModel)]="correo" placeholder="tu@correo.com">
+        <input type="email" [(ngModel)]="correo" name="correo" class="input-gba" placeholder="tu@email.com">
       </div>
 
       <div class="fila-formulario">
         <div class="etiqueta-con-icono-key">
           <img [src]="key" alt="llave" class="icono-key">
-          <label>CONTRASEÑA</label>
+          <label>{{ textos.contrasenia }}</label>
         </div>
-        <input type="password" class="input-gba" [(ngModel)]="contrasenia" placeholder="******">
+        <input type="password" [(ngModel)]="contrasenia" name="contrasenia" class="input-gba" placeholder="******">
       </div>
 
       <div class="contenedor-entrar">
         <button class="btn-gba" (click)="seleccionarOpcion('entrar')">
-          <span class="flecha">▶</span> ENTRAR
+          <span class="flecha">▶</span> {{ textos.entrar }}
         </button>
       </div>
+
     </div>
   </div>
 
   <div class="cuadro-dialogo registro-box">
-    <p>¿No tienes una cuenta?</p>
+    <p>{{ textos.pregunta }}</p>
     <button class="btn-texto" (click)="seleccionarOpcion('registrarse')">
-      <span class="flecha">▶</span> REGISTRATE
+      <span class="flecha">▶</span> {{ textos.registrate }}
     </button>
   </div>
-
 </div>
