@@ -27,6 +27,12 @@ export class CrearCuentaUsuario implements OnInit {
   codigoCorrectoDelBack: string = '';
   codigoIngresado: string = '';
 
+  modalError = {
+    visible: false,
+    titulo: '¡ERROR!',
+    mensaje: '',
+  };
+
   textos = {
     titulo: 'CREAR CUENTA',
     usuario: 'USUARIO',
@@ -58,13 +64,80 @@ export class CrearCuentaUsuario implements OnInit {
     }
   }
 
+  mostrarError(mensaje: string): void {
+    this.modalError.mensaje = mensaje;
+    this.modalError.visible = true;
+  }
+
+  cerrarModal(): void {
+    this.modalError.visible = false;
+  }
+
+  private validarNombre(nombre: string): string | null {
+    if (!nombre || nombre.trim().length === 0) {
+      return 'El nombre no puede estar vacío';
+    }
+    if (nombre.includes('  ')) {
+      return 'El nombre no puede contener espacios dobles';
+    }
+    if (!/^[A-Za-zÁÉÍÓÚáéíóúÑñ ]+$/.test(nombre)) {
+      return 'El nombre solo debe contener letras y espacios';
+    }
+    const palabras = nombre.trim().split(/\s+/);
+    if (palabras.length < 1 || palabras.length > 2) {
+      return 'El nombre debe tener mínimo una palabra y máximo dos';
+    }
+    return null;
+  }
+
+  private validarCorreo(correo: string): string | null {
+    if (!correo || correo.trim().length === 0) {
+      return 'El correo no puede estar vacío';
+    }
+    const pattern = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,6}$/;
+    if (!pattern.test(correo)) {
+      return 'El correo ingresado no es válido. Verifica el formato (ejemplo: usuario@dominio.com)';
+    }
+    return null;
+  }
+
+  private validarContrasenia(contrasenia: string): string | null {
+    if (!contrasenia || contrasenia.length === 0) {
+      return 'La contraseña no puede estar vacía';
+    }
+    if (contrasenia.includes(' ')) {
+      return 'La contraseña no debe contener espacios';
+    }
+    if (contrasenia.length < 8) {
+      return 'La contraseña debe tener al menos 8 caracteres';
+    }
+    if (!/^(?=.*[A-Z])(?=.*[0-9]).+$/.test(contrasenia)) {
+      return 'La contraseña debe contener al menos una mayúscula y un número';
+    }
+    return null;
+  }
+
   seleccionarOpcion(opcion: string) {
     const audioBoton = new Audio('botones.mp3');
-    audioBoton.play().catch((err) => console.log('Esperando interacción para sonar'));
+    audioBoton.play().catch(() => {});
 
     if (opcion === 'registrar') {
-      if (!this.nombre || !this.correo || !this.contrasenia) {
-        alert('¡Por favor llena todos los campos de tu tarjeta de entrenador!');
+
+      const errorNombre = this.validarNombre(this.nombre);
+      if (errorNombre) {
+        this.mostrarError(errorNombre);
+        return;
+      }
+
+      const errorCorreo = this.validarCorreo(this.correo);
+      if (errorCorreo) {
+        this.mostrarError(errorCorreo);
+        return;
+      }
+
+      const errorContrasenia = this.validarContrasenia(this.contrasenia);
+      if (errorContrasenia) {
+        this.mostrarError(errorContrasenia);
         return;
       }
 
@@ -73,12 +146,14 @@ export class CrearCuentaUsuario implements OnInit {
           this.codigoCorrectoDelBack = codigoRecibido;
           this.esperandoCodigo = true;
           this.cd.detectChanges();
-          alert('¡Te hemos enviado un código a tu correo! Revísalo.');
+          this.mostrarError('¡Te hemos enviado un código a tu correo! Revísalo.');
+          this.modalError.titulo = '¡LISTO!';
         },
-        error: (err) => {
-          alert('Hubo un error al enviar el correo. Revisa que esté bien escrito.');
+        error: () => {
+          this.mostrarError('Hubo un error al enviar el correo. Revisa que esté bien escrito.');
         },
       });
+
     } else if (opcion === 'login') {
       this.router.navigate(['/login-usuario']);
     }
@@ -86,7 +161,7 @@ export class CrearCuentaUsuario implements OnInit {
 
   verificarCodigo() {
     const audioBoton = new Audio('botones.mp3');
-    audioBoton.play().catch((err) => console.log('Esperando interacción para sonar'));
+    audioBoton.play().catch(() => {});
 
     if (this.codigoIngresado.trim() === this.codigoCorrectoDelBack.trim()) {
       const idiomaSeleccionado = localStorage.getItem('idiomaTemporal') || 'es';
@@ -100,23 +175,24 @@ export class CrearCuentaUsuario implements OnInit {
       };
 
       this.authService.registrarUsuario(payload).subscribe({
-        next: (response) => {
-          alert('¡Registro exitoso! Cuenta creada en el sistema.');
-          this.router.navigate(['/login-usuario']);
+        next: () => {
+          this.modalError.titulo = '¡LISTO!';
+          this.mostrarError('¡Registro exitoso! Cuenta creada en el sistema.');
+          setTimeout(() => this.router.navigate(['/login-usuario']), 2000);
         },
         error: (err) => {
           console.error(err);
           if (err.status === 409) {
-            alert('Error: Ese nombre de entrenador ya está en uso.');
+            this.mostrarError('Ese nombre de entrenador ya está en uso.');
             this.esperandoCodigo = false;
             this.cd.detectChanges();
           } else {
-            alert('No se pudo completar el registro. Intenta de nuevo.');
+            this.mostrarError('No se pudo completar el registro. Intenta de nuevo.');
           }
         },
       });
     } else {
-      alert('Código incorrecto. Por favor, verifica el correo.');
+      this.mostrarError('Código incorrecto. Por favor, verifica el correo.');
     }
   }
 }

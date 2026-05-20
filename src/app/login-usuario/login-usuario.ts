@@ -32,6 +32,12 @@ export class LoginUsuario implements OnInit {
     registrate: 'REGISTRATE',
   };
 
+  modalError = {
+    visible: false,
+    titulo: '¡ERROR!',
+    mensaje: '',
+  };
+
   ngOnInit() {
     const idiomaActual = localStorage.getItem('idiomaTemporal') || 'es';
 
@@ -41,7 +47,6 @@ export class LoginUsuario implements OnInit {
       this.usuarioService.traducirTexto(cadenaATraducir, 'en').subscribe({
         next: (resultado) => {
           const partes = resultado.split('|');
-
           this.textos.titulo = partes[0].trim();
           this.textos.correo = partes[1].trim();
           this.textos.contrasenia = partes[2].trim();
@@ -54,13 +59,54 @@ export class LoginUsuario implements OnInit {
     }
   }
 
+  private mostrarError(mensaje: string): void {
+    this.modalError.mensaje = mensaje;
+    this.modalError.visible = true;
+  }
+
+  cerrarModal(): void {
+    this.modalError.visible = false;
+  }
+
+  private verificarCorreoElectronico(correo: string): void {
+    const pattern = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,6}$/;
+    if (!pattern.test(correo)) {
+      throw new Error(
+        'El correo ingresado no es válido. Verifica el formato (ejemplo: usuario@dominio.com)'
+      );
+    }
+  }
+
+  private validarCredenciales(): boolean {
+    if (!this.correo || !this.contrasenia) {
+      this.mostrarError('¡Ingresa tu correo y contraseña de entrenador!');
+      return false;
+    }
+
+    try {
+      this.verificarCorreoElectronico(this.correo);
+    } catch (e: any) {
+      this.mostrarError(e.message);
+      return false;
+    }
+
+    return true;
+  }
+
   seleccionarOpcion(opcion: string) {
     const audioBoton = new Audio('botones.mp3');
-    audioBoton.play().catch((err) => console.log('Esperando interacción para sonar'));
+    audioBoton.play().catch(() => {});
 
     if (opcion === 'entrar') {
+
       if (!this.correo || !this.contrasenia) {
-        alert('¡Ingresa tu correo y contraseña de entrenador!');
+        this.mostrarError('¡Ingresa tu correo y contraseña de entrenador!');
+        return;
+      }
+
+      const pattern = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,6}$/;
+      if (!pattern.test(this.correo)) {
+        this.mostrarError('El correo ingresado no es válido. Verifica el formato (ejemplo: usuario@dominio.com)');
         return;
       }
 
@@ -78,9 +124,10 @@ export class LoginUsuario implements OnInit {
         },
         error: (err) => {
           console.error(err);
-          alert('Error: Correo o contraseña incorrectos.');
+          this.mostrarError('Correo o contraseña incorrectos. ¡Intenta de nuevo!');
         },
       });
+
     } else if (opcion === 'registrarse') {
       this.router.navigate(['/crearcuenta-usuario']);
     }
