@@ -2,6 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 import { UsuarioService } from '../services/usuario.service';
+import { JuegoService } from '../services/juego.service';
 
 @Component({
   selector: 'app-login-usuario',
@@ -13,6 +14,7 @@ export class LoginUsuario implements OnInit {
   private router = inject(Router);
   private authService = inject(AuthService);
   private usuarioService = inject(UsuarioService);
+  private juegoService = inject(JuegoService);
 
   pokeball: string = 'https://art.pixilart.com/60a7c101219ee5f.png';
   correoIcono: string =
@@ -67,21 +69,27 @@ export class LoginUsuario implements OnInit {
       const credenciales = { correo: this.correo, contrasenia: this.contrasenia };
 
       this.authService.login(credenciales).subscribe({
-        next: (response) => {
+        next: (response: any) => {
           this.authService.guardarSesion(
             response.token,
             response.role,
             response.id,
             response.nombre,
           );
-          this.router.navigate(['/profesor-oak-presentacion']);
+          if (response.genero) {
+
+            this.juegoService.generoSeleccionado = response.genero;
+            this.router.navigate(['/mapa-principal']);
+          } else {
+            this.router.navigate(['/profesor-oak-presentacion']);
+          }
         },
         error: (err) => {
           console.error(err);
           alert('Error: Correo o contraseña incorrectos.');
         },
       });
-    } else if (opcion === 'registrarse') {
+    }else if (opcion === 'registrar') {
       this.router.navigate(['/crearcuenta-usuario']);
     }
   }
