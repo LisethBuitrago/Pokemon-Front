@@ -22,8 +22,9 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   private usuarioService = inject(UsuarioService);
   private cd = inject(ChangeDetectorRef);
 
-  pokeball: string = 'pokeball.png';
+  pokeball: string = 'assets/pokeball.png';
   faseActual: 'exploracion' | 'batalla' = 'exploracion';
+  subFaseBatalla: 'menu' | 'ataques' | 'bolsa' | 'pokemon' = 'menu';
 
   spritePersonajeMujer =
     'https://res.cloudinary.com/dqmacbgi6/image/upload/f_auto,q_auto/green_manga_by_miused_dfz6h8l_ntt5ih';
@@ -36,7 +37,6 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   altoMapa = 768;
   anchoVista = 800;
   altoVista = 600;
-
   pX = 512;
   pY = 384;
   camaraX = 0;
@@ -51,7 +51,6 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   frameX = 0;
   frameY = 0;
   posicionFondo = '0px 0px';
-
   private intervaloCelular: any = null;
 
   pokemonSalvaje: any = null;
@@ -64,11 +63,13 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   animacionAtaqueRival = false;
   animacionAtaqueJugador = false;
   animacionCaptura = false;
-
   menuStartAbierto: boolean = false;
 
+  opcionesMenu: string[] = ['POKÉDEX', 'POKÉMON', 'MOCHILA', 'PC DE BILL', 'ENTRENADOR', 'SALIR'];
+  menuSeleccionado: number = 0;
+
   colisiones: number[][] = [
-    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,1,],
     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,],
     [1, 1, 1, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1,],
     [1, 1, 1, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1,],
@@ -105,28 +106,28 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   }
 
   cargarEquipoLocal() {
-    const dataGuardada = localStorage.getItem('equipoPokemonActive');
-    this.equipoJugador = dataGuardada
-      ? JSON.parse(dataGuardada)
-      : [
-          {
-            pokeApiId: 25,
-            nombre: 'Pikachu',
-            nivel: 16,
-            hpMax: 48,
-            hpActual: 48,
-            ataques: ['Impactrueno', 'Rayo'],
-          },
-        ];
+    this.equipoJugador = JSON.parse(localStorage.getItem('equipoPokemonActive') || '[]') || [
+      {
+        pokeApiId: 25,
+        nombre: 'Pikachu',
+        nivel: 16,
+        hpMax: 48,
+        hpActual: 48,
+        ataques: ['Impactrueno', 'Rayo', 'Gruñido', 'Ataque Rápido'],
+      },
+    ];
     this.pokemonActivo = this.equipoJugador[0];
   }
 
-  toggleMenuStart() {
-    this.menuStartAbierto = !this.menuStartAbierto;
+  @HostListener('window:keydown', ['$event'])
+  moverse(event: KeyboardEvent) {
+    if (this.faseActual === 'batalla' || this.menuStartAbierto) return;
+    this.procesarDireccion(event.key.toLowerCase());
   }
 
   procesarDireccion(tecla: string) {
-    if (this.estaMoviendose || this.faseActual === 'batalla') return;
+    if (this.estaMoviendose || this.faseActual === 'batalla' || this.menuStartAbierto) return;
+
     let proximoX = this.pX,
       proximoY = this.pY;
 
@@ -155,8 +156,8 @@ export class ZonaCaptura implements OnInit, OnDestroy {
         return;
     }
 
-    const col = Math.floor(proximoX / this.paso);
-    const fila = Math.floor(proximoY / this.paso);
+    const col = Math.floor(proximoX / this.paso),
+      fila = Math.floor(proximoY / this.paso);
     const celda = this.colisiones[fila]?.[col] ?? 1;
 
     if (celda === 1) return;
@@ -180,22 +181,25 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   }
 
   generarCombateSalvaje() {
-    const ids = [1, 4, 7, 133, 143, 150];
-    const id = ids[Math.floor(Math.random() * ids.length)];
     this.pokemonSalvaje = {
-      pokeApiId: id,
-      nombre: 'Salvaje',
+      pokeApiId: 1,
+      nombre: 'Bulbasaur',
       nivel: 12,
       hpMax: 55,
       hpActual: 55,
-      ataques: ['Arañazo'],
+      ataques: ['Arañazo', 'Látigo Cepa'],
     };
-    this.logsBatalla = [`¡Un Pokémon salvaje apareció!`];
     this.faseActual = 'batalla';
+    this.subFaseBatalla = 'menu';
+    this.logsBatalla = [`¡Un Pokémon salvaje apareció!`];
     this.cd.detectChanges();
   }
 
-  ejecutarMovimientoAtaque(ataque: string) {
+  cambiarSubFase(fase: 'menu' | 'ataques' | 'bolsa' | 'pokemon') {
+    this.subFaseBatalla = fase;
+  }
+
+  ejecutarAtaque(ataque: string) {
     this.logsBatalla.unshift(`¡${this.pokemonActivo.nombre} usó ${ataque}!`);
     this.pokemonSalvaje.hpActual -= 10;
     this.cd.detectChanges();
@@ -205,6 +209,37 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   ejecutarTurnoRival() {
     this.logsBatalla.unshift(`¡El rival atacó!`);
     this.pokemonActivo.hpActual -= 5;
+    this.cambiarSubFase('menu');
+    this.cd.detectChanges();
+  }
+
+  cambiarPokemon(index: number) {
+    if (index >= 0 && index < this.equipoJugador.length) {
+      this.pokemonActivo = this.equipoJugador[index];
+      this.logsBatalla.unshift(`¡Adelante, ${this.pokemonActivo.nombre}!`);
+      this.cambiarSubFase('menu');
+      this.cd.detectChanges();
+    }
+  }
+
+  ejecutarMovimientoAtaque(ataque: string) {
+    if (!this.turnoJugador) return;
+
+    this.logsBatalla.unshift(`¡${this.pokemonActivo.nombre} usó ${ataque}!`);
+
+    this.pokemonSalvaje.hpActual -= 10;
+
+    this.cd.detectChanges();
+
+    this.turnoJugador = false;
+    setTimeout(() => {
+      this.ejecutarTurnoRival();
+    }, 1000);
+  }
+
+  abrirBolsa() {
+    this.cambiarSubFase('bolsa');
+    this.logsBatalla.unshift('Abriendo la mochila...');
     this.cd.detectChanges();
   }
 
@@ -215,15 +250,16 @@ export class ZonaCaptura implements OnInit, OnDestroy {
       this.animacionCaptura = false;
       this.logsBatalla.unshift('¡Lo atrapaste!');
       this.cd.detectChanges();
-      setTimeout(() => this.finalizarCombate(true), 2000);
+      setTimeout(() => this.finalizarCombate(), 2000);
     }, 2000);
   }
 
-  abrirBolsa() {
-    alert('Abriendo bolsa de objetos...');
+  intentarHuida() {
+    this.logsBatalla.unshift('¡Escapaste!');
+    setTimeout(() => this.finalizarCombate(), 1000);
   }
 
-  finalizarCombate(ganado: boolean) {
+  finalizarCombate() {
     this.faseActual = 'exploracion';
     this.pokemonSalvaje = null;
   }
@@ -237,6 +273,7 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   actualizarSprite() {
     this.posicionFondo = `${-(this.frameX * this.anchoFrame)}px ${-(this.frameY * this.altoFrame)}px`;
   }
+
   actualizarPosicion() {
     this.camaraX = Math.max(
       0,
@@ -249,7 +286,12 @@ export class ZonaCaptura implements OnInit, OnDestroy {
     this.spriteX = this.pX - this.camaraX;
     this.spriteY = this.pY - this.camaraY;
   }
+
   ngOnDestroy() {
     this.detenerMovimientoCelular();
+  }
+
+  toggleMenuStart() {
+    this.menuStartAbierto = !this.menuStartAbierto;
   }
 }

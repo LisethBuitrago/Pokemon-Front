@@ -386,7 +386,6 @@
   border-color: #c0392b !important;
 }
 
-/* Busca esto y cámbialo */
 .cuadricula-almacenamiento {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
