@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { UsuarioModel } from '../models/usuario.model';
 
 @Injectable({
@@ -121,6 +121,18 @@ export class UsuarioService {
     return this.cliente.get(
       this.urlbase + '/usuario/traducir?texto=' + encodeURIComponent(texto) + '&idioma=' + idioma,
       { responseType: 'text' },
+    );
+  }
+  actualizarGenero(genero: string) {
+    const token = localStorage.getItem('token');
+    const headers = new HttpHeaders({
+      'Authorization': 'Bearer ' + token
+    });
+
+    return this.cliente.put(
+      this.urlbase + '/usuario/genero?genero=' + genero, 
+      null,
+      { headers: headers, responseType: 'text' }
     );
   }
 }

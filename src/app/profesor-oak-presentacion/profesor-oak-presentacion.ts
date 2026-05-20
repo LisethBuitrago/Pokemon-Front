@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { JuegoService } from '../services/juego.service';
+import { UsuarioService } from '../services/usuario.service';
 
 @Component({
   selector: 'app-profesor-oak-presentacion',
@@ -23,7 +24,8 @@ export class ProfesorOakPresentacion implements OnInit, OnDestroy {
   constructor(
     private router: Router,
     private cd: ChangeDetectorRef,
-    private juegoService: JuegoService
+    private juegoService: JuegoService,
+    private usuarioService:UsuarioService
   ) {}
 
   ngOnInit() {
@@ -38,7 +40,10 @@ export class ProfesorOakPresentacion implements OnInit, OnDestroy {
 
   elegirPersonaje(genero: string) {
     this.juegoService.generoSeleccionado = genero;
-
+    this.usuarioService.actualizarGenero(genero).subscribe({
+      next: (res) => console.log('Personaje guardado:', res),
+      error: (err) => console.error('Error al guardar personaje', err)
+    });
     this.personajeVisible = genero;
     this.mensajeActual = 4;
     this.cd.detectChanges();
