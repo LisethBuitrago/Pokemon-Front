@@ -24,7 +24,7 @@
 
     <div class="search-container-gba">
       <div class="search-icon-box">🔍</div>
-      <input type="text" [(ngModel)]="textoBusqueda" placeholder="Nombre o ID..." class="input-retro">
+      <input type="text" [(ngModel)]="textoBusqueda" (input)="filtrar()" placeholder="Nombre o ID..." class="input-retro">
     </div>
 
     <div class="visor-contenido">
