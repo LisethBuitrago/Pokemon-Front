@@ -1,3 +1,114 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-image: url('/fondologinusuario.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  margin: 0;
+}
+
+.pantalla-gba {
+  width: 800px;
+  height: 600px;
+  overflow: hidden;
+  position: relative;
+  border: 12px solid #333;
+  border-radius: 15px;
+  background-color: #000;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+}
+
+.mundo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: transform 0.1s linear;
+}
+
+.imagen-mapa {
+  image-rendering: pixelated;
+  width: 1024px;
+  height: 768px;
+  display: block;
+}
+
+.personaje {
+  position: absolute;
+  width: 32px;
+  height: 48px;
+  z-index: 10;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  transition: left 0.1s linear, top 0.1s linear;
+}
+
+.d-pad-contenedor {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 40px);
+  grid-template-rows: repeat(3, 40px);
+  gap: 5px;
+  z-index: 20;
+}
+
+.d-pad-boton {
+  width: 40px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0.7);
+  border: 2px solid #333;
+  border-radius: 8px;
+  font-size: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.d-pad-boton:active {
+  background-color: rgba(200, 200, 200, 0.9);
+}
+
+.d-pad-action-a {
+  position: absolute;
+  bottom: 10px;
+  left: 690px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: rgba(255, 0, 0, 0.8);
+  border: 2px solid #333;
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.btn-gba {
+  background-color: #f8f8f8;
+  border: 2px solid #586878;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: 2px 2px 0 #a0a8b0;
+  transition: all 0.1s;
+}
+
+.btn-gba:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 #a0a8b0;
+}
+
 .debug-grid {
   position: absolute;
   top: 0;
