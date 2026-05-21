@@ -19,6 +19,7 @@
   border-radius: 15px;
   background-color: #000;
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+  font-family: 'Press Start 2P', monospace;
 }
 
 .mundo {
@@ -90,25 +91,42 @@
 }
 
 .btn-gba {
-  background-color: #f8f8f8;
-  border: 2px solid #586878;
-  border-radius: 4px;
-  padding: 8px 12px;
-  font-family: monospace;
-  font-size: 12px;
-  font-weight: bold;
-  color: #333;
+  position: relative;
+  overflow: hidden;
+
+  background: linear-gradient(to bottom, #f8f8f8, #d8d8d8);
+  border: 3px solid #404850;
+  border-radius: 12px;
+
+  padding: 12px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  color: #202020;
+
   cursor: pointer;
-  text-align: center;
-  box-shadow: 2px 2px 0 #a0a8b0;
-  transition: all 0.1s;
+
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background 0.2s ease;
+
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.6),
+    0 4px 0 #5c6470;
+
+  image-rendering: pixelated;
+}
+
+.btn-gba:hover {
+  background: linear-gradient(to bottom, #ffffff, #eaeaea);
 }
 
 .btn-gba:active {
-  transform: translate(2px, 2px);
-  box-shadow: 0 0 0 #a0a8b0;
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.5),
+    0 0 0 #5c6470;
 }
-
 .debug-grid {
   position: absolute;
   top: 0;
@@ -208,11 +226,19 @@
 .interfaz-consola {
   position: absolute;
   bottom: 0;
+
   width: 100%;
-  height: 150px;
-  background: #fff;
-  border-top: 4px solid #333;
+  height: 170px;
+
+  background:
+    linear-gradient(to bottom, #f5f5f5, #d9d9d9);
+
+  border-top: 5px solid #444;
+
   display: flex;
+
+  box-shadow:
+    inset 0 3px 0 rgba(255,255,255,0.6);
 }
 
 .grid-menu {
@@ -233,4 +259,190 @@
 
 .caja-logs {
   border-right: 2px solid #333;
+}
+.btn-bolsa {
+  background: linear-gradient(to bottom, #ffe08a, #e7b94d);
+}
+
+.icono-bolsa {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+.btn-pokeball {
+  background: linear-gradient(to bottom, #ffdddd, #ff8f8f);
+}
+
+.img-pokeball {
+  width: 42px;
+  height: 42px;
+
+  transition:
+    transform 0.3s ease;
+}
+
+.btn-pokeball:hover .img-pokeball {
+  transform: rotate(25deg) scale(1.1);
+}
+.captura-overlay {
+  position: absolute;
+
+  top: 140px;
+  right: 170px;
+
+  width: 120px;
+  height: 120px;
+
+  z-index: 50;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pokeball-captura {
+  width: 80px;
+  image-rendering: pixelated;
+
+  animation:
+    capturaEntrada 0.5s ease,
+    capturaShake 1.2s ease-in-out infinite;
+}
+
+@keyframes capturaEntrada {
+  0% {
+    transform: scale(0.3) translateY(-200px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes capturaShake {
+  0%,100% { transform: rotate(0deg); }
+
+  20% { transform: rotate(-12deg); }
+
+  40% { transform: rotate(12deg); }
+
+  60% { transform: rotate(-8deg); }
+
+  80% { transform: rotate(8deg); }
+}
+
+
+.capturado {
+  animation: desaparecerPokemon 1.2s forwards;
+}
+
+@keyframes desaparecerPokemon {
+
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(0.5);
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+.flash-captura {
+  position: absolute;
+  inset: 0;
+
+  background: white;
+
+  z-index: 40;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  animation: flashCaptura 0.5s ease;
+}
+
+@keyframes flashCaptura {
+
+  0% {
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 0.95;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.fade-negro {
+  position: absolute;
+  inset: 0;
+  background: black;
+  z-index: 200;
+  pointer-events: none;
+  animation: fadeOutCombate 1.5s forwards;
+  backdrop-filter: blur(4px);
+}
+
+@keyframes fadeOutCombate {
+
+  0% {
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+.mensaje-captura {
+  position: absolute;
+
+  top: 40%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  background: white;
+
+  border: 4px solid #333;
+  border-radius: 12px;
+
+  padding: 20px;
+
+  z-index: 300;
+
+  color: black;
+
+  text-align: center;
+
+  animation: aparecerMensaje 0.4s ease;
+}
+
+@keyframes aparecerMensaje {
+
+  0% {
+    transform: translate(-50%, -60%) scale(0.8);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
 }
