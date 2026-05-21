@@ -167,3 +167,121 @@
   opacity: 1;
   pointer-events: all;
 }
+
+/* ============================================================ */
+/* --- MESA DE POKÉBOLAS (ESTILO RETRO/PIXELADO) --- */
+/* ============================================================ */
+
+/* 1. Ocultar a Oak cuando aparece la mesa */
+.escena-oak:has(.mesa-container) .sprite-oak {
+  display: none !important;
+}
+
+
+.mesa-container {
+  position: absolute;
+  bottom: 15px;
+  z-index: 5;
+  animation: aparecer-suave 1s ease-in-out forwards;
+}
+
+.mesa-laboratorio {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: 750px;
+  max-width: 95vw;
+  height: 200px;
+  padding-bottom: 150px;
+  position: relative;
+  gap:20px;
+}
+
+.mesa-imagen-retro {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 1;
+  image-rendering: pixelated;
+}
+
+.pokebola-opcion {
+  position: relative;
+  cursor: pointer;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  transition: transform 0.2s steps(4);
+}
+
+
+.circulo-base {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 25px;
+  border: 4px solid #78dcff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #78dcff, inset 0 0 10px #78dcff;
+}
+
+.img-pokebola {
+  width: 120px;
+  height: auto;
+  position: relative;
+  z-index: 2;
+  image-rendering: pixelated;
+}
+
+.pokebola-opcion:hover {
+  transform: translateY(-10px);
+}
+
+
+.pokebola-opcion::before {
+  content: '';
+  position: absolute;
+  top: -55px;
+  width: 65px;
+  height: 65px;
+
+
+  background-image: url('https://res.cloudinary.com/dqmacbgi6/image/upload/f_auto,q_auto/istockphoto-1410970822-612x612-removebg-preview_teoe1a');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  image-rendering: pixelated;
+  opacity: 0;
+  z-index: 10;
+}
+
+.pokebola-opcion:hover::before {
+  opacity: 1;
+  animation: apuntar 0.5s infinite alternate steps(3);
+}
+
+@keyframes apuntar {
+  from { transform: translateY(0); }
+  to { transform: translateY(12px); }
+}
+
+.pokemon-inicial {
+  position: absolute;
+  bottom: 170px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.sprite-starter {
+  width: 150px;
+  image-rendering: pixelated;
+}

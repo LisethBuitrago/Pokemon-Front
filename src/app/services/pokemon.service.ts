@@ -180,4 +180,20 @@ export class PokemonService {
       { headers: this.obtenerCabecerasAdmin(), observe: 'response', responseType: 'text' }
     );
   }
+
+
+  elegirStarter(tipo: string) {
+    const token = localStorage.getItem('token');
+    const headers = new HttpHeaders({
+      'Authorization': 'Bearer ' + token
+    });
+    return this.cliente.post(
+      this.urlbase + '/pokemon/starter?tipo=' + tipo,
+      null,
+      {
+        headers,
+        responseType: 'text'
+      }
+    );
+  }
 }
