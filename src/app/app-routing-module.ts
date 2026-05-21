@@ -16,6 +16,7 @@ import { Pokemon } from './pokemon/pokemon';
 import { CentroPokemon } from './centro-pokemon/centro-pokemon';
 import { ZonaCaptura } from './zona-captura/zona-captura';
 import { ZonaGimnasio } from './zona-gimnasio/zona-gimnasio';
+import { PokemonDetalle } from './pokemon-detalle/pokemon-detalle';
 
 const routes: Routes = [
 
@@ -36,6 +37,7 @@ const routes: Routes = [
   { path: 'centro-pokemon',component: CentroPokemon},
   { path: 'zona-captura', component: ZonaCaptura},
   { path: 'zona-gimnasio', component: ZonaGimnasio },
+  { path: 'pokemon-detalle', component: PokemonDetalle },
   { path: '**', redirectTo: '' }, //esta linea siempre va a lo ultimo att:lis
 ];
 

@@ -23,6 +23,7 @@ import { ProfesorOakPresentacion } from './profesor-oak-presentacion/profesor-oa
 import { CajaDialogo } from './caja-dialogo/caja-dialogo';
 import { ZonaCaptura } from './zona-captura/zona-captura';
 import { ZonaGimnasio } from './zona-gimnasio/zona-gimnasio';
+import { PokemonDetalle } from './pokemon-detalle/pokemon-detalle';
 
 @NgModule({
   declarations: [
@@ -43,6 +44,7 @@ import { ZonaGimnasio } from './zona-gimnasio/zona-gimnasio';
     CentroPokemon,
     ZonaCaptura,
     ZonaGimnasio,
+    PokemonDetalle
   ],
   imports: [BrowserModule, AppRoutingModule, RouterModule, FormsModule, HttpClientModule],
   providers: [provideBrowserGlobalErrorListeners()],

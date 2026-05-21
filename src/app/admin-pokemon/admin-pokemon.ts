@@ -111,13 +111,20 @@ export class AdminPokemon implements OnInit {
   irAEntrenadores() { this.router.navigate(['/admin-entrenadores']); }
 
   irADetalles() {
-    if (this.idOriginalSeleccionado > 0) {
-      this.router.navigate(['/pokemon-detalle'], { queryParams: { id: this.idOriginalSeleccionado } });
+    // CAMBIO: Buscamos el objeto seleccionado en la lista para obtener su pokeApiId real
+    const pokemon = this.listaPokemon.find(p => p.idOriginal === this.idOriginalSeleccionado);
+
+    if (pokemon && pokemon.pokeApiId > 0) {
+      console.log(`Navegando a detalles con Pokédex ID: ${pokemon.pokeApiId}`);
+
+      // Enviamos el pokeApiId en lugar del ID de base de datos
+      this.router.navigate(['/pokemon-detalle'], {
+        queryParams: { id: pokemon.pokeApiId }
+      });
     } else {
       alert("Por favor, selecciona un Pokémon válido de la lista.");
     }
   }
-
   cerrarSesion() {
     this.authAdminService.cerrarSesionAdmin();
     this.router.navigate(['/login-administrador']);
