@@ -9,6 +9,7 @@ import {
 import { Router } from '@angular/router';
 import { JuegoService } from '../services/juego.service';
 import { UsuarioService } from '../services/usuario.service';
+import { PokemonService } from '../services/pokemon.service';
 
 @Component({
   selector: 'app-zona-captura',
@@ -21,8 +22,9 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   private juegoService = inject(JuegoService);
   private usuarioService = inject(UsuarioService);
   private cd = inject(ChangeDetectorRef);
+  private pokemonService = inject(PokemonService);
 
-  pokeball: string = 'assets/pokeball.png';
+  pokeball: string = '/pokeball.png';
   faseActual: 'exploracion' | 'batalla' = 'exploracion';
   subFaseBatalla: 'menu' | 'ataques' | 'bolsa' | 'pokemon' = 'menu';
 
@@ -62,8 +64,10 @@ export class ZonaCaptura implements OnInit, OnDestroy {
 
   animacionAtaqueRival = false;
   animacionAtaqueJugador = false;
+  transicionOscura = false;
   animacionCaptura = false;
   menuStartAbierto: boolean = false;
+  pokemonCapturadoExitosamente = false;
 
   opcionesMenu: string[] = ['POKÉDEX', 'POKÉMON', 'MOCHILA', 'PC DE BILL', 'ENTRENADOR', 'SALIR'];
   menuSeleccionado: number = 0;
@@ -181,20 +185,57 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   }
 
   generarCombateSalvaje() {
-    this.pokemonSalvaje = {
-      pokeApiId: 1,
-      nombre: 'Bulbasaur',
-      nivel: 12,
-      hpMax: 55,
-      hpActual: 55,
-      ataques: ['Arañazo', 'Látigo Cepa'],
-    };
-    this.faseActual = 'batalla';
-    this.subFaseBatalla = 'menu';
-    this.logsBatalla = [`¡Un Pokémon salvaje apareció!`];
-    this.cd.detectChanges();
-  }
+    this.estaMoviendose = true;
 
+    const idsPoseidos = this.equipoJugador.map((p: any) => p.pokeApiId);
+    let idAleatorio;
+    do {
+      idAleatorio = Math.floor(Math.random() * 151) + 1;
+    } while (idsPoseidos.includes(idAleatorio));
+
+    this.pokemonService.obtenerPokemonSalvaje(idAleatorio).subscribe({
+      next: (respuesta) => {
+        const data = respuesta.body;
+
+        // Extraer los primeros 4 ataques del Pokémon (si tiene menos, agarra los que tenga)
+        let ataques = ['Placaje']; // Ataque por defecto por si ocurre un error
+        if (data.listaMovimientos && data.listaMovimientos.length > 0) {
+          ataques = data.listaMovimientos
+            .slice(0, 4)
+            .map((mov: any) => mov.informacionMovimiento.nombre);
+        }
+
+        // Buscar la estadística de HP real (generalmente es la primera en PokeAPI)
+        let hpMax = 50;
+        if (data.estadisticas) {
+          const hpStat = data.estadisticas.find((e: any) => e.informacionEstadistica.nombre === 'hp');
+          if (hpStat) hpMax = hpStat.valorBase;
+        }
+
+        const nombreCapitalizado = data.nombre.charAt(0).toUpperCase() + data.nombre.slice(1);
+
+        this.pokemonSalvaje = {
+          pokeApiId: data.id,
+          nombre: nombreCapitalizado,
+          nivel: Math.floor(Math.random() * 10) + 5, // Nivel aleatorio entre 5 y 14
+          hpMax: hpMax,
+          hpActual: hpMax,
+          ataques: ataques,
+        };
+        this.faseActual = 'batalla';
+        this.subFaseBatalla = 'menu';
+        this.logsBatalla = [`¡Un ${this.pokemonSalvaje.nombre} salvaje apareció!`];
+        this.estaMoviendose = false;
+        this.cd.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error obteniendo el Pokémon salvaje:', err);
+        this.estaMoviendose = false;
+        this.logsBatalla = [`El pasto se movió, pero no apareció nada...`];
+        this.cd.detectChanges();
+      }
+    });
+  }
   cambiarSubFase(fase: 'menu' | 'ataques' | 'bolsa' | 'pokemon') {
     this.subFaseBatalla = fase;
   }
@@ -244,14 +285,116 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   }
 
   lanzarPokeball() {
+
     this.animacionCaptura = true;
+
+    const sonidoCaptura = new Audio('/obtonerpokemon.mp3');
+    sonidoCaptura.volume = 0.5;
+    sonidoCaptura.play();
+
     this.logsBatalla.unshift('¡Lanzaste una Pokéball!');
+    this.logsBatalla.unshift('La Pokéball se mueve...');
+
+    // Tiempo de animación de la pokeball
     setTimeout(() => {
+
       this.animacionCaptura = false;
-      this.logsBatalla.unshift('¡Lo atrapaste!');
+
       this.cd.detectChanges();
-      setTimeout(() => this.finalizarCombate(), 2000);
-    }, 2000);
+
+      const idUsuario = Number(localStorage.getItem('idUsuario')) || 1;
+
+      console.log('--- INTENTANDO CAPTURAR POKÉMON ---');
+      console.log('ID Usuario:', idUsuario);
+      console.log('Datos del Pokémon salvaje:', this.pokemonSalvaje);
+
+      this.pokemonService.capturarPokemon(
+        this.pokemonSalvaje.pokeApiId,
+        this.pokemonSalvaje.nombre,
+        this.pokemonSalvaje.nivel,
+        0,
+        this.pokemonSalvaje.hpActual,
+        this.pokemonSalvaje.hpMax,
+        this.pokemonSalvaje.ataques[0] || '',
+        this.pokemonSalvaje.ataques[1] || '',
+        this.pokemonSalvaje.ataques[2] || '',
+        this.pokemonSalvaje.ataques[3] || '',
+        'OK'
+      ).subscribe({
+
+        next: (respuesta) => {
+
+          console.log('✅ ÉXITO: El backend guardó el Pokémon correctamente.');
+          console.log('Respuesta del servidor:', respuesta);
+
+          this.equipoJugador.push(this.pokemonSalvaje);
+
+          localStorage.setItem(
+            'equipoPokemonActive',
+            JSON.stringify(this.equipoJugador)
+          );
+
+          this.pokemonCapturadoExitosamente = true;
+
+          this.logsBatalla.unshift(
+            `¡${this.pokemonSalvaje.nombre} fue capturado exitosamente!`
+          );
+
+          this.cd.detectChanges();
+
+          // Tiempo que se ve el mensaje
+          setTimeout(() => {
+
+            this.transicionOscura = true;
+
+            // Tiempo del fade negro
+            setTimeout(() => {
+
+              this.finalizarCombate();
+
+              this.transicionOscura = false;
+
+            }, 500);
+
+          }, 900);
+
+        },
+
+        error: (err) => {
+
+          console.error('❌ ERROR: El backend rechazó la captura.');
+          console.error('Detalle del error:', err);
+
+          this.logsBatalla.unshift(
+            'Error al guardar el Pokémon en el servidor.'
+          );
+
+          this.logsBatalla.unshift(
+            'El Pokémon escapó del sistema...'
+          );
+
+          this.cd.detectChanges();
+
+          setTimeout(() => {
+
+            this.transicionOscura = true;
+
+            setTimeout(() => {
+
+              this.finalizarCombate();
+
+              this.transicionOscura = false;
+
+            }, 500);
+
+          }, 800);
+
+        }
+
+      });
+
+    }, 700);
+
   }
 
   intentarHuida() {
@@ -262,6 +405,7 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   finalizarCombate() {
     this.faseActual = 'exploracion';
     this.pokemonSalvaje = null;
+    this.pokemonCapturadoExitosamente = false;
   }
 
   iniciarMovimientoCelular(tecla: string) {

@@ -22,6 +22,14 @@ export class PokemonService {
     });
   }
 
+  private obtenerCabecerasUsuario(): HttpHeaders {
+    const token = localStorage.getItem('token');
+
+    return new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+  }
+
   /**
    * Registra un nuevo Pokémon capturado por un usuario
    * POST /pokemon/capturar
@@ -37,7 +45,6 @@ export class PokemonService {
     nombreAtaque2: string,
     nombreAtaque3: string,
     nombreAtaque4: string,
-    idUsuarioPropietario: number,
     estado: string
   ) {
     return this.cliente.post(
@@ -51,10 +58,9 @@ export class PokemonService {
       '&nombreAtaque2=' + encodeURIComponent(nombreAtaque2) +
       '&nombreAtaque3=' + encodeURIComponent(nombreAtaque3) +
       '&nombreAtaque4=' + encodeURIComponent(nombreAtaque4) +
-      '&idUsuarioPropietario=' + idUsuarioPropietario +
       '&estado=' + encodeURIComponent(estado),
       null,
-      { headers: this.obtenerCabecerasAdmin(), responseType: 'text' }
+      { headers: this.obtenerCabecerasUsuario(), responseType: 'text' }
     );
   }
 
@@ -194,6 +200,17 @@ export class PokemonService {
         headers,
         responseType: 'text'
       }
+    );
+  }
+
+  /**
+   * Obtiene toda la información de un Pokémon desde la PokeAPI a través del Backend
+   * GET /pokemon/salvaje/id
+   */
+  obtenerPokemonSalvaje(id: number) {
+    return this.cliente.get<any>(
+      this.urlbase + '/pokemon/salvaje/' + id,
+      { headers: this.obtenerCabecerasUsuario(), observe: 'response' }
     );
   }
 }
