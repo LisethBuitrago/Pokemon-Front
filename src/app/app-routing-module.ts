@@ -14,6 +14,7 @@ import { CajaDialogo } from './caja-dialogo/caja-dialogo';
 import { ProfesorOakPresentacion } from './profesor-oak-presentacion/profesor-oak-presentacion';
 import { Pokemon } from './pokemon/pokemon';
 import { CentroPokemon } from './centro-pokemon/centro-pokemon';
+import { PokemonDetalle } from './pokemon-detalle/pokemon-detalle';
 
 const routes: Routes = [
 
@@ -32,6 +33,7 @@ const routes: Routes = [
   {path: 'profesor-oak-presentacion', component: ProfesorOakPresentacion},
   {path: 'pokemon', component: Pokemon},
   {path:'centro-pokemon',component: CentroPokemon},
+  {path:'pokemon-detalle',component: PokemonDetalle},
   { path: '**', redirectTo: '' }, //esta linea siempre va a lo ultimo att:lis
 ];
 

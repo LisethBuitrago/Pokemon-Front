@@ -10,7 +10,7 @@ export interface PokemonModel {
   nombreAtaque2: string;
   nombreAtaque3: string;
   nombreAtaque4: string;
-  idUsuarioPropietario: number;
+  idUsuarioPropietario: number | null;
   estado: string;
   tipos?: string[]; // La lista que recuperamos de la API externa
 }

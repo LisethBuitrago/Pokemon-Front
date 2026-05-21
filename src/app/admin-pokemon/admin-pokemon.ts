@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { PokemonService } from '../services/pokemon.service';
 import { AuthAdminService } from '../services/auth-admin';
@@ -13,9 +13,11 @@ export class AdminPokemon implements OnInit {
   private router = inject(Router);
   private pokemonService = inject(PokemonService);
   private authAdminService = inject(AuthAdminService);
+  private cdr = inject(ChangeDetectorRef);
 
   textoBusqueda: string = '';
   pokemonSeleccionado: string = '';
+  idOriginalSeleccionado: number = 0;
   listaPokemon: any[] = [];
   listaFiltrada: any[] = [];
 
@@ -24,30 +26,63 @@ export class AdminPokemon implements OnInit {
   }
 
   cargarPokemonesDesdeBackend() {
-    this.pokemonService.mostrarTodos().subscribe({
-      next: (respuesta) => {
-        const pokemonesBackend = respuesta.body || respuesta || [];
+    console.log("Iniciando carga del catálogo maestro de Pokémon para Configuración Global...");
 
-        this.listaPokemon = pokemonesBackend.map((p: any) => {
-          const idReal = p.pokeApiId || p.id || 0;
+    this.pokemonService.mostrarTodosAdmin().subscribe({
+      next: (respuesta) => {
+        const datos = (respuesta && respuesta.body) ? respuesta.body : (Array.isArray(respuesta) ? respuesta : []);
+
+        if (!datos || datos.length === 0) {
+          console.warn("La lista de administración regresó vacía.");
+          this.listaPokemon = [];
+          this.listaFiltrada = [];
+          return;
+        }
+
+        // Agrupamos por pokeApiId para evitar duplicados en la lista de especies
+        const especiesUnicas = new Map();
+        datos.forEach((p: any) => {
+          const idEspecie = p.pokeApiId || p.id || 0;
+          if (!especiesUnicas.has(idEspecie)) {
+            especiesUnicas.set(idEspecie, p);
+          }
+        });
+
+        this.listaPokemon = Array.from(especiesUnicas.values()).map((p: any) => {
+          const numPokedex = p.pokeApiId || p.id || 0;
+          const nombreEspecie = p.nombre || p.apodo || 'SIN NOMBRE';
+          const estado = p.estado || 'NORMAL';
+
+          // VALIDACIÓN RESILIENTE: Si p.id no existe o es 0, usamos numPokedex como ID de respaldo
+          const idSeguroParaBackend = (p.id && p.id !== 0) ? p.id : numPokedex;
+
           return {
-            id: idReal ? idReal.toString().padStart(3, '0') : '000',
-            genero: idReal % 2 === 0 ? '♂' : '♀',
-            nombre: (p.apodo || p.nombre || 'SIN NOMBRE').toUpperCase(),
-            tipos: p.estado ? [p.estado.toUpperCase()] : ['NORMAL'],
+            id: numPokedex.toString().padStart(3, '0'), // Formato visual: '001', '002'
+            genero: (numPokedex % 2 === 0) ? '♂' : '♀',
+            nombre: nombreEspecie.toUpperCase(),
+            tipos: [estado.toUpperCase()],
             activo: true,
-            idOriginal: idReal
+            idOriginal: idSeguroParaBackend, // <-- Aquí aseguramos que NUNCA sea 0
+            pokeApiId: numPokedex
           };
         });
 
+        // Ordenamos por número correlativo de Pokédex
+        this.listaPokemon.sort((a, b) => a.pokeApiId - b.pokeApiId);
+
         this.listaFiltrada = [...this.listaPokemon];
 
-        if (this.listaPokemon.length > 0) {
-          this.pokemonSeleccionado = this.listaPokemon[0].id;
+        // Seleccionamos el primer elemento por defecto de forma segura
+        if (this.listaFiltrada.length > 0) {
+          this.pokemonSeleccionado = this.listaFiltrada[0].id;
+          this.idOriginalSeleccionado = this.listaFiltrada[0].idOriginal;
         }
+
+        this.cdr.detectChanges();
+        console.log("Catálogo unificado listo para gestión global.");
       },
       error: (error) => {
-        console.error('Error al conectar con el backend:', error);
+        console.error('Error al conectar con el backend de administración:', error);
       }
     });
   }
@@ -64,8 +99,10 @@ export class AdminPokemon implements OnInit {
     }
   }
 
-  seleccionarPokemon(id: string) {
-    this.pokemonSeleccionado = id;
+  seleccionarPokemon(p: any) {
+    this.pokemonSeleccionado = p.id;
+    this.idOriginalSeleccionado = p.idOriginal; // Guardará el ID seguro (ej: 2 para Ivysaur)
+    console.log(`Seleccionado: ${p.nombre} | DB ID asignado: ${p.idOriginal} | Pokédex: #${p.id}`);
   }
 
   irAPokemon() { this.router.navigate(['/admin-pokemon']); }
@@ -74,15 +111,14 @@ export class AdminPokemon implements OnInit {
   irAEntrenadores() { this.router.navigate(['/admin-entrenadores']); }
 
   irADetalles() {
-    const seleccionado = this.listaPokemon.find(p => p.id === this.pokemonSeleccionado);
-    if (seleccionado) {
-      this.router.navigate(['/admin-pokemon-detalle'], { queryParams: { id: seleccionado.idOriginal } });
+    if (this.idOriginalSeleccionado > 0) {
+      this.router.navigate(['/pokemon-detalle'], { queryParams: { id: this.idOriginalSeleccionado } });
+    } else {
+      alert("Por favor, selecciona un Pokémon válido de la lista.");
     }
   }
 
   cerrarSesion() {
-    let audio = new Audio('botones.mp3');
-    audio.play().catch((e) => console.log('Audio error'));
     this.authAdminService.cerrarSesionAdmin();
     this.router.navigate(['/login-administrador']);
   }
