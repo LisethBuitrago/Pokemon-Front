@@ -14,9 +14,9 @@ import { CajaDialogo } from './caja-dialogo/caja-dialogo';
 import { ProfesorOakPresentacion } from './profesor-oak-presentacion/profesor-oak-presentacion';
 import { Pokemon } from './pokemon/pokemon';
 import { CentroPokemon } from './centro-pokemon/centro-pokemon';
-import { PokemonDetalle } from './pokemon-detalle/pokemon-detalle';
 import { ZonaCaptura } from './zona-captura/zona-captura';
 import { ZonaGimnasio } from './zona-gimnasio/zona-gimnasio';
+import { PokemonDetalle } from './pokemon-detalle/pokemon-detalle';
 
 const routes: Routes = [
 
@@ -31,17 +31,13 @@ const routes: Routes = [
   { path: 'admin-entrenadores', component: AdminEntrenadores },
   { path: 'admin-ataques', component: AdminAtaques },
   { path: 'admin-objetos', component: AdminObjetos },
-  {path: 'caja-dialogo', component: CajaDialogo},
-  {path: 'profesor-oak-presentacion', component: ProfesorOakPresentacion},
-  {path: 'pokemon', component: Pokemon},
-  {path:'centro-pokemon',component: CentroPokemon},
-  {path:'pokemon-detalle',component: PokemonDetalle},
   { path: 'caja-dialogo', component: CajaDialogo},
   { path: 'profesor-oak-presentacion', component: ProfesorOakPresentacion},
   { path: 'pokemon', component: Pokemon},
   { path: 'centro-pokemon',component: CentroPokemon},
   { path: 'zona-captura', component: ZonaCaptura},
   { path: 'zona-gimnasio', component: ZonaGimnasio },
+  { path: 'pokemon-detalle', component: PokemonDetalle },
   { path: '**', redirectTo: '' }, //esta linea siempre va a lo ultimo att:lis
 ];
 
