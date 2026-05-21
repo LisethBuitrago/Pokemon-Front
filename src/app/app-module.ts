@@ -24,6 +24,7 @@ import { CajaDialogo } from './caja-dialogo/caja-dialogo';
 import { AdminPokemonDetalle } from './components/admin-pokemon-detalle/admin-pokemon-detalle';
 import { PokemonDetalle } from './pokemon-detalle/pokemon-detalle';
 import { ZonaCaptura } from './zona-captura/zona-captura';
+import { ZonaGimnasio } from './zona-gimnasio/zona-gimnasio';
 
 @NgModule({
   declarations: [
@@ -45,6 +46,7 @@ import { ZonaCaptura } from './zona-captura/zona-captura';
     AdminPokemonDetalle,
     PokemonDetalle,
     ZonaCaptura,
+    ZonaGimnasio,
   ],
   imports: [BrowserModule, AppRoutingModule, RouterModule, FormsModule, HttpClientModule],
   providers: [provideBrowserGlobalErrorListeners()],

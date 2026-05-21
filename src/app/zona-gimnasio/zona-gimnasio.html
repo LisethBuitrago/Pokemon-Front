@@ -1,0 +1,104 @@
+<div class="pantalla-gba">
+
+  <div
+    class="mundo"
+    [style.transform]="'translate(' + -camaraX + 'px, ' + -camaraY + 'px)'"
+  >
+
+    <img [src]="mapaGimnasio" class="imagen-mapa">
+
+    <!-- DEBUG OBSTÁCULOS -->
+    <ng-container *ngIf="debug">
+
+      <div
+        class="debug-box obstacle"
+        *ngFor="let obs of obstaculos"
+        [style.left.px]="obs.x"
+        [style.top.px]="obs.y"
+        [style.width.px]="obs.ancho"
+        [style.height.px]="obs.alto"
+      ></div>
+
+    </ng-container>
+
+    <!-- DEBUG SALIDA -->
+    <div
+      *ngIf="debug"
+      class="debug-box salida"
+      [style.left.px]="zonaSalida.x"
+      [style.top.px]="zonaSalida.y"
+      [style.width.px]="zonaSalida.ancho"
+      [style.height.px]="zonaSalida.alto"
+    ></div>
+
+    <!-- DEBUG LÍDER -->
+    <div
+      *ngIf="debug"
+      class="debug-box lider"
+      [style.left.px]="zonaLider.x"
+      [style.top.px]="zonaLider.y"
+      [style.width.px]="zonaLider.ancho"
+      [style.height.px]="zonaLider.alto"
+    ></div>
+
+  </div>
+
+  <div
+    class="personaje"
+    [style.left.px]="spriteX"
+    [style.top.px]="spriteY"
+    [style.background-image]="'url(' + spriteActual + ')'"
+    [style.background-position]="posicionFondo"
+  ></div>
+
+  <!-- TRANSICIÓN -->
+  <div class="telon-negro" [class.activo]="transicionActiva">
+    <div class="mensaje-transicion">
+      Saliendo...
+    </div>
+  </div>
+
+  <!-- CONTROLES -->
+  <div class="d-pad-contenedor">
+
+    <div></div>
+
+    <button class="d-pad-boton"
+            (mousedown)="iniciarMovimientoCelular('w')"
+            (mouseup)="detenerMovimientoCelular()"
+            (mouseleave)="detenerMovimientoCelular()">
+      ▲
+    </button>
+
+    <div></div>
+
+    <button class="d-pad-boton"
+            (mousedown)="iniciarMovimientoCelular('a')"
+            (mouseup)="detenerMovimientoCelular()"
+            (mouseleave)="detenerMovimientoCelular()">
+      ◀
+    </button>
+
+    <div></div>
+
+    <button class="d-pad-boton"
+            (mousedown)="iniciarMovimientoCelular('d')"
+            (mouseup)="detenerMovimientoCelular()"
+            (mouseleave)="detenerMovimientoCelular()">
+      ▶
+    </button>
+
+    <div></div>
+
+    <button class="d-pad-boton"
+            (mousedown)="iniciarMovimientoCelular('s')"
+            (mouseup)="detenerMovimientoCelular()"
+            (mouseleave)="detenerMovimientoCelular()">
+      ▼
+    </button>
+
+    <div></div>
+
+  </div>
+
+</div>

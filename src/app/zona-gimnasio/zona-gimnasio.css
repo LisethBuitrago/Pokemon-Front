@@ -1,0 +1,103 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-image: url('/fondologinusuario.jpg');
+  background-size: cover;
+}
+
+.pantalla-gba {
+  width: 800px;
+  height: 600px;
+  overflow: hidden;
+  position: relative;
+  border: 12px solid #333;
+  border-radius: 15px;
+  background-color: black;
+}
+
+.imagen-mapa {
+  width: 500px;
+  height: 602px;
+  image-rendering: pixelated;
+}
+
+.mundo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+}
+
+.personaje {
+  position: absolute;
+  width: 32px;
+  height: 48px;
+  z-index: 200;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+.debug-box {
+  position: absolute;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.obstacle {
+  background: rgba(255,0,0,0.4);
+  border: 2px solid red;
+}
+
+.salida {
+  background: rgba(0,0,255,0.4);
+  border: 2px solid cyan;
+}
+
+.lider {
+  background: rgba(255,255,0,0.4);
+  border: 2px solid yellow;
+}
+
+.telon-negro {
+  position: absolute;
+  inset: 0;
+  background: black;
+  opacity: 0;
+  transition: opacity .8s;
+  z-index: 999;
+}
+
+.telon-negro.activo {
+  opacity: 1;
+}
+
+.mensaje-transicion {
+  color: white;
+  font-size: 2rem;
+  text-align: center;
+  margin-top: 250px;
+}
+
+.d-pad-contenedor {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+
+  display: grid;
+  grid-template-columns: repeat(3, 45px);
+  grid-template-rows: repeat(3, 45px);
+  gap: 5px;
+
+  z-index: 1000;
+}
+
+.d-pad-boton {
+  background: #48b4a4;
+  border: 2px solid black;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
