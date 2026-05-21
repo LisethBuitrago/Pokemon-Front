@@ -17,18 +17,23 @@
   background-color: black;
 }
 
+.mundo {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(
+    calc(-50% - var(--camaraX, 0px)),
+    calc(-50% - var(--camaraY, 0px))
+  );
+}
+
 .imagen-mapa {
   width: 500px;
   height: 602px;
   image-rendering: pixelated;
-}
-
-.mundo {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-
-  transform: translate(-50%, -50%);
+  display: block;
 }
 
 .personaje {
@@ -44,21 +49,31 @@
   position: absolute;
   z-index: 100;
   pointer-events: none;
+  box-sizing: border-box;
 }
 
 .obstacle {
-  background: rgba(255,0,0,0.4);
-  border: 2px solid red;
+  background: rgba(255, 0, 0, 0.4);
+  border: 1px solid red;
 }
 
 .salida {
-  background: rgba(0,0,255,0.4);
-  border: 2px solid cyan;
+  background: rgba(0, 0, 255, 0.4);
+  border: 1px solid cyan;
 }
 
 .lider {
-  background: rgba(255,255,0,0.4);
-  border: 2px solid yellow;
+  background: rgba(255, 255, 0, 0.4);
+  border: 1px solid yellow;
+}
+
+.ia {
+  background: rgba(255, 0, 255, 0.4);
+  border: 1px solid magenta;
+}
+
+.piso {
+  background: rgba(0, 255, 0, 0.08);
 }
 
 .telon-negro {
