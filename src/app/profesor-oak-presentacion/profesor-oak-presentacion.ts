@@ -20,6 +20,7 @@ export class ProfesorOakPresentacion implements OnInit, OnDestroy {
   mensajeActual = 1;
   personajeVisible = 'oak';
   musicaOak = new Audio();
+  sonidoPokebola = new Audio();
 
   iniciandoTransicion = false;
   pokemonElegidoImagen = '';
@@ -37,6 +38,11 @@ export class ProfesorOakPresentacion implements OnInit, OnDestroy {
     this.musicaOak.loop = true;
     this.musicaOak.load();
     this.musicaOak.volume = 0.5;
+
+    this.sonidoPokebola.src = 'item.mp3';
+    this.sonidoPokebola.load();
+    this.sonidoPokebola.volume = 0.7;
+
     this.musicaOak.play().catch(error => console.log(error));
     setTimeout(() => { this.mensajeActual = 2; this.cd.detectChanges(); }, 5000);
     setTimeout(() => { this.mensajeActual = 3; this.cd.detectChanges(); }, 10000);
@@ -78,7 +84,8 @@ export class ProfesorOakPresentacion implements OnInit, OnDestroy {
     if (this.mensajeActual !== 9) {
       return;
     }
-
+    this.sonidoPokebola.currentTime = 0;
+    this.sonidoPokebola.play();
     switch(tipoPokemon) {
 
       case 'planta':

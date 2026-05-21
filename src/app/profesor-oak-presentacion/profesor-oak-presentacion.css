@@ -275,13 +275,65 @@
 
 .pokemon-inicial {
   position: absolute;
-  bottom: 170px;
   left: 50%;
+  bottom: 240px;
+
   transform: translateX(-50%);
-  z-index: 10;
+
+  z-index: 30;
+
+  animation:
+    aparecerPokemon 0.7s ease-out,
+    flotarPokemon 2s ease-in-out infinite 0.7s;
 }
 
 .sprite-starter {
-  width: 150px;
+  width: 170px;
+
   image-rendering: pixelated;
+
+  filter:
+    drop-shadow(0 0 8px rgba(255,255,255,0.8))
+    drop-shadow(0 0 18px rgba(255,255,255,0.5));
+}
+@keyframes aparecerPokemon {
+
+  0% {
+    opacity: 0;
+    transform:
+      translateX(-50%)
+      translateY(120px)
+      scale(0.2);
+  }
+
+  60% {
+    opacity: 1;
+    transform:
+      translateX(-50%)
+      translateY(-20px)
+      scale(1.15);
+  }
+
+  100% {
+    opacity: 1;
+    transform:
+      translateX(-50%)
+      translateY(0)
+      scale(1);
+  }
+}
+
+@keyframes flotarPokemon {
+
+  0%, 100% {
+    transform:
+      translateX(-50%)
+      translateY(0px);
+  }
+
+  50% {
+    transform:
+      translateX(-50%)
+      translateY(-10px);
+  }
 }
