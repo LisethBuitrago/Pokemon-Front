@@ -23,4 +23,12 @@ export class AuthService {
     localStorage.setItem('idUsuario', id.toString());
     localStorage.setItem('nombreUsuario', nombre);
   }
+
+  solicitarCodigo(correo: string, nombre: string): Observable<any> {
+    return this.http.post(
+      `${this.apiUrl}/enviar-codigo?correo=${encodeURIComponent(correo)}&nombre=${encodeURIComponent(nombre)}`,
+      null,
+      { responseType: 'text' }
+    );
+  }
 }

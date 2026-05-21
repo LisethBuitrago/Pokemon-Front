@@ -1,12 +1,32 @@
 <div class="pantalla-azul">
   <div class="transicion-pantalla" [class.transicion-activa]="iniciandoTransicion"></div>
 
-  <div class="escena-oak">
+  <div class="escena-oak" [class.fase-seleccion]="mensajeActual === 10">
     <div class="plataforma"></div>
     <img *ngIf="personajeVisible === 'oak'" [src]="profesor" alt="Profesor Oak" class="sprite-oak texto-suave">
     <img *ngIf="personajeVisible === 'enemigo'" [src]="enemigo" alt="Enemigo" class="sprite-enemigo texto-suave">
     <img *ngIf="personajeVisible === 'hombre'" [src]="personajeHombre" alt="Jugador Chico" class="sprite-jugador texto-suave jugador-hombre">
     <img *ngIf="personajeVisible === 'mujer'" [src]="personajeMujer" alt="Jugadora Chica" class="sprite-jugador texto-suave jugador-mujer">
+
+    <div *ngIf="mensajeActual === 9" class="mesa-container texto-suave">
+      <div class="mesa-laboratorio">
+
+        <img src="https://res.cloudinary.com/dqmacbgi6/image/upload/f_auto,q_auto/Captura_de_pantalla_2026-05-20_202238-removebg-preview_1_rtktqb" class="mesa-imagen-retro" alt="Mesa Laboratorio">
+        <div class="pokebola-opcion" (click)="elegirPokemon('planta')">
+          <div class="circulo-base"></div>
+          <img [src]="pokeball" alt="Pokébola 1" class="img-pokebola">
+        </div>
+        <div class="pokebola-opcion" (click)="elegirPokemon('fuego')">
+          <div class="circulo-base"></div>
+          <img [src]="pokeball" alt="Pokébola 2" class="img-pokebola">
+        </div>
+        <div class="pokebola-opcion" (click)="elegirPokemon('agua')">
+          <div class="circulo-base"></div>
+          <img [src]="pokeball" alt="Pokébola 3" class="img-pokebola">
+        </div>
+
+      </div>
+    </div>
   </div>
 
   <app-caja-dialogo class="caja-ancha-verde">
@@ -29,8 +49,11 @@
     <p *ngIf="mensajeActual === 5" class="texto-suave">Este mundo esta habitado por unas criaturas llamadas POKÉMON.</p>
     <p *ngIf="mensajeActual === 6" class="texto-suave">Para algunos los POKÉMON son mascotas. Pero otros los usan para pelear.</p>
     <p *ngIf="mensajeActual === 7" class="texto-suave">En cuanto a mi... Estudio a los POKÉMON como profesión.</p>
-    <p *ngIf="mensajeActual === 8" class="texto-suave">A continuación te presentare a mi nieto Andre.</p>
-
-    <p *ngIf="mensajeActual === 9" class="texto-suave">¡Bienvenido a esta historia de POKÉMON!!</p>
+    <p *ngIf="mensajeActual === 8" class="texto-suave">A continuación te presentare a mi nieto Andre. Tu enemigo desde pequeño</p>
+    <p *ngIf="mensajeActual === 9" class="texto-suave">Por favor, elige tu primer compañero POKÉMON. ¡Échale un vistazo a estas POKÉBOLAS!</p>
+    <p *ngIf="mensajeActual === 10" class="texto-suave">¡Bienvenido a esta historia de POKÉMON!!</p>
   </app-caja-dialogo>
+</div>
+<div *ngIf="pokemonElegidoImagen" class="pokemon-inicial">
+  <img [src]="pokemonElegidoImagen" class="sprite-starter">
 </div>

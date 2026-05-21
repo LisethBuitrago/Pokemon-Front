@@ -22,6 +22,14 @@ export class PokemonService {
     });
   }
 
+  private obtenerCabecerasUsuario(): HttpHeaders {
+    const token = localStorage.getItem('token');
+
+    return new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+  }
+
   /**
    * Obtiene un Pokémon específico por su ID único (corresponde al nuevo @GetMapping("/buscarporid") del Controller)
    */
@@ -60,7 +68,6 @@ export class PokemonService {
     nombreAtaque2: string,
     nombreAtaque3: string,
     nombreAtaque4: string,
-    idUsuarioPropietario: number,
     estado: string
   ) {
     return this.cliente.post(
@@ -74,10 +81,9 @@ export class PokemonService {
       '&nombreAtaque2=' + encodeURIComponent(nombreAtaque2) +
       '&nombreAtaque3=' + encodeURIComponent(nombreAtaque3) +
       '&nombreAtaque4=' + encodeURIComponent(nombreAtaque4) +
-      '&idUsuarioPropietario=' + idUsuarioPropietario +
       '&estado=' + encodeURIComponent(estado),
       null,
-      { headers: this.obtenerCabecerasAdmin(), responseType: 'text' }
+      { headers: this.obtenerCabecerasUsuario(), responseType: 'text' }
     );
   }
 
@@ -207,6 +213,33 @@ export class PokemonService {
     return this.cliente.get(
       this.urlbase + '/pokemon/' + id + '/historia?idioma=' + encodeURIComponent(idioma),
       { headers: this.obtenerCabecerasAdmin(), observe: 'response', responseType: 'text' }
+    );
+  }
+
+
+  elegirStarter(tipo: string) {
+    const token = localStorage.getItem('token');
+    const headers = new HttpHeaders({
+      'Authorization': 'Bearer ' + token
+    });
+    return this.cliente.post(
+      this.urlbase + '/pokemon/starter?tipo=' + tipo,
+      null,
+      {
+        headers,
+        responseType: 'text'
+      }
+    );
+  }
+
+  /**
+   * Obtiene toda la información de un Pokémon desde la PokeAPI a través del Backend
+   * GET /pokemon/salvaje/id
+   */
+  obtenerPokemonSalvaje(id: number) {
+    return this.cliente.get<any>(
+      this.urlbase + '/pokemon/salvaje/' + id,
+      { headers: this.obtenerCabecerasUsuario(), observe: 'response' }
     );
   }
 }
