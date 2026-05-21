@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { PokemonModel } from '../models/pokemon.model';
 import { GritoPokemonModel } from '../models/grito-pokemon.model';
@@ -27,6 +27,29 @@ export class PokemonService {
 
     return new HttpHeaders({
       'Authorization': `Bearer ${token}`
+    });
+  }
+
+  /**
+   * Obtiene un Pokémon específico por su ID único (corresponde al nuevo @GetMapping("/buscarporid") del Controller)
+   */
+  obtenerPorId(id: number): Observable<any> {
+    const params = new HttpParams().set('id', id.toString());
+    return this.cliente.get(this.urlbase + '/pokemon/buscarporid', {
+      headers: this.obtenerCabecerasAdmin(),
+      params: params,
+      observe: 'response'
+    });
+  }
+
+  /**
+   * NUEVO MÉTODO: Llama al endpoint exclusivo del catálogo para buscar por número de Pokédex
+   * GET /pokemon/pokedex/{pokeApiId}
+   */
+  obtenerPorPokedexId(pokeApiId: number): Observable<any> {
+    return this.cliente.get(`${this.urlbase}/pokemon/pokedex/${pokeApiId}`, {
+      headers: this.obtenerCabecerasAdmin(),
+      observe: 'response'
     });
   }
 
@@ -65,12 +88,22 @@ export class PokemonService {
   }
 
   /**
-   * Retorna todos los Pokémon registrados en la base de datos global
+   * Retorna todos los Pokémon registrados en la base de datos global (Para Jugadores)
    * GET /pokemon/mostrartodo
    */
   mostrarTodos(): Observable<any> {
-    // Adjuntamos las cabeceras de seguridad requeridas por el SecurityConfig
     return this.cliente.get<PokemonModel[]>(this.urlbase + '/pokemon/mostrartodo', {
+      headers: this.obtenerCabecerasAdmin(),
+      observe: 'response',
+    });
+  }
+
+  /**
+   * NUEVO ENLACE: Retorna los 151 Pokémon del catálogo maestro fijos para el Admin
+   * GET /pokemon/admin/todos
+   */
+  mostrarTodosAdmin(): Observable<any> {
+    return this.cliente.get<any[]>(this.urlbase + '/pokemon/admin/todos', {
       headers: this.obtenerCabecerasAdmin(),
       observe: 'response',
     });
@@ -145,7 +178,6 @@ export class PokemonService {
 
   /**
    * Obtiene el sprite de frente del Pokémon
-   * GET /pokemon/{id}/sprites/front
    */
   getSpriteFrente(id: number) {
     return this.cliente.get<SpriteItemModel>(
@@ -156,7 +188,6 @@ export class PokemonService {
 
   /**
    * Obtiene el sprite de atrás del Pokémon
-   * GET /pokemon/{id}/sprites/back
    */
   getSpriteAtras(id: number) {
     return this.cliente.get<SpriteItemModel>(
@@ -167,7 +198,6 @@ export class PokemonService {
 
   /**
    * Obtiene el grito del Pokémon (sonido)
-   * GET /pokemon/{id}/grito
    */
   getGrito(id: number) {
     return this.cliente.get<GritoPokemonModel>(
@@ -178,7 +208,6 @@ export class PokemonService {
 
   /**
    * Obtiene la historia del Pokémon traducida al idioma seleccionado
-   * GET /pokemon/{id}/historia?idioma={idioma}
    */
   obtenerHistoriaTraducida(id: number, idioma: string) {
     return this.cliente.get(
