@@ -197,15 +197,13 @@ export class ZonaCaptura implements OnInit, OnDestroy {
       next: (respuesta) => {
         const data = respuesta.body;
 
-        // Extraer los primeros 4 ataques del Pokémon (si tiene menos, agarra los que tenga)
-        let ataques = ['Placaje']; // Ataque por defecto por si ocurre un error
+        let ataques = ['Placaje'];
         if (data.listaMovimientos && data.listaMovimientos.length > 0) {
           ataques = data.listaMovimientos
             .slice(0, 4)
             .map((mov: any) => mov.informacionMovimiento.nombre);
         }
 
-        // Buscar la estadística de HP real (generalmente es la primera en PokeAPI)
         let hpMax = 50;
         if (data.estadisticas) {
           const hpStat = data.estadisticas.find((e: any) => e.informacionEstadistica.nombre === 'hp');
@@ -217,7 +215,7 @@ export class ZonaCaptura implements OnInit, OnDestroy {
         this.pokemonSalvaje = {
           pokeApiId: data.id,
           nombre: nombreCapitalizado,
-          nivel: Math.floor(Math.random() * 10) + 5, // Nivel aleatorio entre 5 y 14
+          nivel: Math.floor(Math.random() * 10) + 5,
           hpMax: hpMax,
           hpActual: hpMax,
           ataques: ataques,
@@ -236,6 +234,7 @@ export class ZonaCaptura implements OnInit, OnDestroy {
       }
     });
   }
+
   cambiarSubFase(fase: 'menu' | 'ataques' | 'bolsa' | 'pokemon') {
     this.subFaseBatalla = fase;
   }
@@ -285,28 +284,20 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   }
 
   lanzarPokeball() {
-
     this.animacionCaptura = true;
 
     const sonidoCaptura = new Audio('/obtonerpokemon.mp3');
     sonidoCaptura.volume = 0.5;
-    sonidoCaptura.play();
+    sonidoCaptura.play().catch(e => console.log("Audio bloqueado por navegador"));
 
     this.logsBatalla.unshift('¡Lanzaste una Pokéball!');
     this.logsBatalla.unshift('La Pokéball se mueve...');
 
-    // Tiempo de animación de la pokeball
     setTimeout(() => {
-
       this.animacionCaptura = false;
-
       this.cd.detectChanges();
 
       const idUsuario = Number(localStorage.getItem('idUsuario')) || 1;
-
-      console.log('--- INTENTANDO CAPTURAR POKÉMON ---');
-      console.log('ID Usuario:', idUsuario);
-      console.log('Datos del Pokémon salvaje:', this.pokemonSalvaje);
 
       this.pokemonService.capturarPokemon(
         this.pokemonSalvaje.pokeApiId,
@@ -319,82 +310,34 @@ export class ZonaCaptura implements OnInit, OnDestroy {
         this.pokemonSalvaje.ataques[1] || '',
         this.pokemonSalvaje.ataques[2] || '',
         this.pokemonSalvaje.ataques[3] || '',
-        'OK'
+        'OK',
+        idUsuario
       ).subscribe({
-
         next: (respuesta) => {
-
-          console.log('✅ ÉXITO: El backend guardó el Pokémon correctamente.');
-          console.log('Respuesta del servidor:', respuesta);
+          console.log('ÉXITO: El backend guardó el Pokémon.');
 
           this.equipoJugador.push(this.pokemonSalvaje);
-
-          localStorage.setItem(
-            'equipoPokemonActive',
-            JSON.stringify(this.equipoJugador)
-          );
+          localStorage.setItem('equipoPokemonActive', JSON.stringify(this.equipoJugador));
 
           this.pokemonCapturadoExitosamente = true;
-
-          this.logsBatalla.unshift(
-            `¡${this.pokemonSalvaje.nombre} fue capturado exitosamente!`
-          );
-
+          this.logsBatalla.unshift(`¡${this.pokemonSalvaje.nombre} fue capturado exitosamente!`);
           this.cd.detectChanges();
 
-          // Tiempo que se ve el mensaje
-          setTimeout(() => {
-
-            this.transicionOscura = true;
-
-            // Tiempo del fade negro
-            setTimeout(() => {
-
-              this.finalizarCombate();
-
-              this.transicionOscura = false;
-
-            }, 500);
-
-          }, 900);
+          this.pokemonService.registrarHistorialCaptura({
+            idUsuario: idUsuario,
+            pokeApiId: this.pokemonSalvaje.pokeApiId,
+            nombrePokemon: this.pokemonSalvaje.nombre
+          }).subscribe();
 
         },
-
         error: (err) => {
-
-          console.error('❌ ERROR: El backend rechazó la captura.');
-          console.error('Detalle del error:', err);
-
-          this.logsBatalla.unshift(
-            'Error al guardar el Pokémon en el servidor.'
-          );
-
-          this.logsBatalla.unshift(
-            'El Pokémon escapó del sistema...'
-          );
-
+          console.error('ERROR:', err);
+          this.logsBatalla.unshift('Error al guardar el Pokémon.');
           this.cd.detectChanges();
-
-          setTimeout(() => {
-
-            this.transicionOscura = true;
-
-            setTimeout(() => {
-
-              this.finalizarCombate();
-
-              this.transicionOscura = false;
-
-            }, 500);
-
-          }, 800);
-
+          setTimeout(() => this.finalizarCombate(), 2000);
         }
-
       });
-
     }, 700);
-
   }
 
   intentarHuida() {
@@ -403,9 +346,16 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   }
 
   finalizarCombate() {
-    this.faseActual = 'exploracion';
-    this.pokemonSalvaje = null;
-    this.pokemonCapturadoExitosamente = false;
+    this.transicionOscura = true;
+    this.cd.detectChanges();
+
+    setTimeout(() => {
+      this.faseActual = 'exploracion';
+      this.pokemonSalvaje = null;
+      this.pokemonCapturadoExitosamente = false;
+      this.transicionOscura = false;
+      this.cd.detectChanges();
+    }, 500);
   }
 
   iniciarMovimientoCelular(tecla: string) {
