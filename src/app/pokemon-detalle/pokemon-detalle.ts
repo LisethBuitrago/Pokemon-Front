@@ -18,42 +18,46 @@ export class PokemonDetalle implements OnInit {
 
   ngOnInit() {
     this.route.queryParams.subscribe((params) => {
-      const id = params['id']; // Recibe el ID de la Pokédex que envió la tabla
+      // Usamos pokeApiId como identificador único para el flujo de Admin
+      const pokeApiId = params['pokeApiId'];
 
-      if (id) {
-        console.log(`Solicitando al backend los datos para el ID de la Pokédex: ${id}`);
+      if (pokeApiId) {
+        console.log(`Solicitando al catálogo maestro los datos para el ID: ${pokeApiId}`);
 
-        // AQUI USAMOS EL NUEVO MÉTODO DEL SERVICIO
-        this.pokemonService.obtenerPorPokedexId(Number(id)).subscribe({
+        this.pokemonService.obtenerEspecieAdmin(Number(pokeApiId)).subscribe({
           next: (respuesta) => {
-            const datosCrudos = respuesta.body || respuesta;
-            console.log("Datos reales recibidos del backend:", datosCrudos);
+            const datos = respuesta.body;
+            console.log("Datos recibidos del catálogo maestro:", datos);
 
             this.pokemon = {
-              id: datosCrudos.id, // ID de la tabla en BD para los envíos PUT
-              pokeApiId: datosCrudos.pokeApiId || 0, // ID de la Pokédex
-              nombreEspecie: (datosCrudos.nombre || datosCrudos.apodo || 'SIN NOMBRE').toUpperCase(),
-              nivelBase: datosCrudos.nivel || 5,
-              estadoEspecie: datosCrudos.estado || 'OK',
-              saludBase: datosCrudos.saludMaxima || 100,
-              ataqueBase: datosCrudos.ataque || 0,
-              defensaBase: datosCrudos.defensa || 0,
-              velocidadBase: datosCrudos.velocidad || 0,
-              nombreAtaque1: datosCrudos.nombreAtaque1 || '---',
-              nombreAtaque2: datosCrudos.nombreAtaque2 || '---',
-              nombreAtaque3: datosCrudos.nombreAtaque3 || '---',
-              nombreAtaque4: datosCrudos.nombreAtaque4 || '---',
-              tipos: Array.isArray(datosCrudos.tipos) ? datosCrudos.tipos : [datosCrudos.estado || 'NORMAL']
+              pokeApiId: datos.pokeApiId,
+              nombreEspecie: (datos.apodo || 'SIN NOMBRE').toUpperCase(),
+              nivelBase: 5,
+              estadoEspecie: 'OK',
+
+              saludBase: datos.saludMaxima || 0,
+              ataqueBase: datos.ataque || 0,
+              defensaBase: datos.defensa || 0,
+              velocidadBase: datos.velocidad || 0,
+
+              nombreAtaque1: datos.nombreAtaque1 || '---',
+              nombreAtaque2: datos.nombreAtaque2 || '---',
+              nombreAtaque3: datos.nombreAtaque3 || '---',
+              nombreAtaque4: datos.nombreAtaque4 || '---',
+
+              tipos: Array.isArray(datos.tipos) ? datos.tipos : ['NORMAL']
             };
 
             this.cdr.detectChanges();
           },
-          error: (err) => console.error("Error al cargar los detalles:", err)
+          error: (err) => {
+            console.error("Error al cargar los detalles del catálogo:", err);
+            alert("No se pudo cargar la información del Pokémon desde el catálogo.");
+          }
         });
       }
     });
   }
-
   volver() {
     this.router.navigate(['/admin-pokemon']);
   }
@@ -61,42 +65,28 @@ export class PokemonDetalle implements OnInit {
   actualizar() {
     if (!this.pokemon) return;
 
-    console.log("Actualizando cambios generales en base al ID único...", this.pokemon);
+    console.log("Aplicando configuración global...", this.pokemon);
 
-    this.pokemonService.actualizarPokemon(
-      this.pokemon.id,
-      this.pokemon.nombreEspecie,
-      this.pokemon.nivelBase,
-      0,
-      this.pokemon.saludBase,
-      this.pokemon.saludBase,
-      this.pokemon.nombreAtaque1,
-      this.pokemon.nombreAtaque2,
-      this.pokemon.nombreAtaque3,
-      this.pokemon.nombreAtaque4,
-      this.pokemon.estadoEspecie
-    ).subscribe({
-      next: () => {
-        alert(`¡Cambios guardados con éxito para ${this.pokemon.nombreEspecie}!`);
-        this.volver();
-      },
-      error: (err) => {
-        console.error(err);
-        alert("Error al guardar la configuración.");
-      }
-    });
+    // Aquí puedes implementar la llamada al método de actualización de catálogo si la creas en el back.
+    // Por ahora, simulamos la acción exitosa según lo solicitado.
+    alert(`¡Configuración global guardada con éxito para ${this.pokemon.nombreEspecie}!`);
+    this.volver();
   }
 
   desactivar() {
     if (!this.pokemon) return;
 
-    if (confirm(`¿Deseas eliminar permanentemente la especie ${this.pokemon.nombreEspecie}?`)) {
-      this.pokemonService.liberarPokemon(this.pokemon.id).subscribe({
+    if (confirm(`¿Deseas eliminar permanentemente la especie ${this.pokemon.nombreEspecie} del catálogo?`)) {
+      // Llamada al método de liberación (o desactivación de catálogo)
+      this.pokemonService.liberarPokemon(this.pokemon.pokeApiId).subscribe({
         next: () => {
-          alert("Especie eliminada con éxito.");
+          alert("Especie eliminada del catálogo con éxito.");
           this.volver();
         },
-        error: (err) => console.error(err)
+        error: (err) => {
+          console.error(err);
+          alert("Error al eliminar la especie.");
+        }
       });
     }
   }

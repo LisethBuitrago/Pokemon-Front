@@ -89,3 +89,14 @@
 .sprite-panel { position: absolute; width: 70px; image-rendering: pixelated; top: 10px; }
 .pika-in { left: 20px; }
 .char-in { right: 20px; transform: scaleX(-1); }
+/* Esto hará que el elemento seleccionado se vea más oscuro */
+.pixel-list li.selected {
+  background-color: #7b7b7b !important; /* Un gris más oscuro */
+  color: #fff;
+  border: 1px solid #000;
+}
+
+/* Opcional: para que se sienta más "retro" al presionar */
+.pixel-list li:active {
+  background-color: #555 !important;
+}

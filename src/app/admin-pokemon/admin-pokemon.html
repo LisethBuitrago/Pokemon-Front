@@ -1,8 +1,7 @@
 <div class="gameboy-screen">
-  <img src="https://img.pokemondb.net/sprites/black-white/anim/normal/pikachu.gif" class="sprite-panel pika-in" alt="Pikachu">
-  <img src="https://img.pokemondb.net/sprites/black-white/anim/normal/charmander.gif" class="sprite-panel char-in" alt="Charmander">
-
   <div class="cuadro-dialogo main-box">
+    <img src="https://img.pokemondb.net/sprites/black-white/anim/normal/pikachu.gif" class="sprite-panel pika-in" alt="Pikachu">
+    <img src="https://img.pokemondb.net/sprites/black-white/anim/normal/charmander.gif" class="sprite-panel char-in" alt="Charmander">
 
     <div class="header-admin-title">
       <span class="title-text">CATÁLOGO DE ESPECIES - PANEL DE ADMIN</span>
@@ -27,15 +26,17 @@
         </li>
 
         <li *ngFor="let p of listaFiltrada"
-            [class.selected]="pokemonSeleccionado === p.id"
+            [class.selected]="pokemonSeleccionado === p.pokeApiId"
             (click)="seleccionarPokemon(p)">
-          <span class="p-id">#{{ p.id }}</span>
+
+          <span class="p-id">#{{ p.pokeApiId }}</span>
           <span class="p-gender" [class.macho]="p.genero === '♂'" [class.hembra]="p.genero === '♀'">
             {{ p.genero }}
           </span>
           <span class="p-name">{{ p.nombre }}</span>
+
           <div class="p-types">
-            <span class="type-tag" *ngFor="let t of p.tipos">[{{ t }}]</span>
+            <span class="type-tag" *ngFor="let t of p.tipos">[{{ t | uppercase }}]</span>
           </div>
         </li>
       </ul>
