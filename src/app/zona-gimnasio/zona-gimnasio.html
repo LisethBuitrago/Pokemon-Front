@@ -1,104 +1,116 @@
 <div class="pantalla-gba">
 
-  <div
-    class="mundo"
-    [style.transform]="'translate(' + -camaraX + 'px, ' + -camaraY + 'px)'"
-  >
-
-    <img [src]="mapaGimnasio" class="imagen-mapa">
-
-    <!-- DEBUG OBSTÁCULOS -->
-    <ng-container *ngIf="debug">
-
-      <div
-        class="debug-box obstacle"
-        *ngFor="let obs of obstaculos"
-        [style.left.px]="obs.x"
-        [style.top.px]="obs.y"
-        [style.width.px]="obs.ancho"
-        [style.height.px]="obs.alto"
-      ></div>
-
-    </ng-container>
-
-    <!-- DEBUG SALIDA -->
-    <div
-      *ngIf="debug"
-      class="debug-box salida"
-      [style.left.px]="zonaSalida.x"
-      [style.top.px]="zonaSalida.y"
-      [style.width.px]="zonaSalida.ancho"
-      [style.height.px]="zonaSalida.alto"
-    ></div>
-
-    <!-- DEBUG LÍDER -->
-    <div
-      *ngIf="debug"
-      class="debug-box lider"
-      [style.left.px]="zonaLider.x"
-      [style.top.px]="zonaLider.y"
-      [style.width.px]="zonaLider.ancho"
-      [style.height.px]="zonaLider.alto"
-    ></div>
-
-  </div>
-
-  <div
-    class="personaje"
-    [style.left.px]="spriteX"
-    [style.top.px]="spriteY"
-    [style.background-image]="'url(' + spriteActual + ')'"
-    [style.background-position]="posicionFondo"
-  ></div>
-
-  <!-- TRANSICIÓN -->
-  <div class="telon-negro" [class.activo]="transicionActiva">
-    <div class="mensaje-transicion">
-      Saliendo...
+  <ng-container *ngIf="faseActual === 'exploracion'">
+    <div class="mundo" [style.--camaraX]="camaraX + 'px'" [style.--camaraY]="camaraY + 'px'">
+      <img [src]="mapaGimnasio" class="imagen-mapa">
+      <ng-container *ngIf="debug">
+        <ng-container *ngFor="let fila of matrizZona; let y = index">
+          <div *ngFor="let celda of fila; let x = index" class="debug-box" [ngClass]="obtenerClaseDebug(celda)"
+               [style.left.px]="x * paso" [style.top.px]="y * paso" [style.width.px]="paso"
+               [style.height.px]="paso"></div>
+        </ng-container>
+      </ng-container>
     </div>
-  </div>
 
-  <!-- CONTROLES -->
-  <div class="d-pad-contenedor">
+    <div class="personaje" [style.left.px]="spriteX" [style.top.px]="spriteY"
+         [style.background-image]="'url(' + spriteActual + ')'" [style.background-position]="posicionFondo"></div>
 
-    <div></div>
+    <div class="d-pad-contenedor">
+      <div></div>
+      <button class="d-pad-boton" (mousedown)="iniciarMovimientoCelular('w')" (mouseup)="detenerMovimientoCelular()"
+              (mouseleave)="detenerMovimientoCelular()">▲
+      </button>
+      <div></div>
+      <button class="d-pad-boton" (mousedown)="iniciarMovimientoCelular('a')" (mouseup)="detenerMovimientoCelular()"
+              (mouseleave)="detenerMovimientoCelular()">◀
+      </button>
+      <div></div>
+      <button class="d-pad-boton" (mousedown)="iniciarMovimientoCelular('d')" (mouseup)="detenerMovimientoCelular()"
+              (mouseleave)="detenerMovimientoCelular()">▶
+      </button>
+      <div></div>
+      <button class="d-pad-boton" (mousedown)="iniciarMovimientoCelular('s')" (mouseup)="detenerMovimientoCelular()"
+              (mouseleave)="detenerMovimientoCelular()">▼
+      </button>
+      <div></div>
+    </div>
+  </ng-container>
 
-    <button class="d-pad-boton"
-            (mousedown)="iniciarMovimientoCelular('w')"
-            (mouseup)="detenerMovimientoCelular()"
-            (mouseleave)="detenerMovimientoCelular()">
-      ▲
-    </button>
+  <ng-container *ngIf="faseActual === 'batalla'">
+    <div class="arena-combate">
 
-    <div></div>
+      <div class="info-rival cuadro-retro-pequeno" *ngIf="pokemonRival">
+        <div class="nombre-nivel">{{ pokemonRival.nombre }} <span>Lv.{{ pokemonRival.nivel }}</span></div>
+        <div class="barra-vida-contenedor">
+          <div class="barra-vida-progreso" [style.width.%]="(pokemonRival.hpActual / pokemonRival.hpMax) * 100"></div>
+        </div>
+        <div class="hp-texto">{{ pokemonRival.hpActual }} / {{ pokemonRival.hpMax }}</div>
+      </div>
 
-    <button class="d-pad-boton"
-            (mousedown)="iniciarMovimientoCelular('a')"
-            (mouseup)="detenerMovimientoCelular()"
-            (mouseleave)="detenerMovimientoCelular()">
-      ◀
-    </button>
+      <div class="info-jugador cuadro-retro-pequeno" *ngIf="pokemonActivo">
+        <div class="nombre-nivel">{{ pokemonActivo.nombre }} <span>Lv.{{ pokemonActivo.nivel }}</span></div>
+        <div class="barra-vida-contenedor">
+          <div class="barra-vida-progreso" [style.width.%]="(pokemonActivo.hpActual / pokemonActivo.hpMax) * 100"></div>
+        </div>
+        <div class="hp-texto">{{ pokemonActivo.hpActual }} / {{ pokemonActivo.hpMax }}</div>
+      </div>
 
-    <div></div>
+      <div class="flash-captura" *ngIf="animacionCaptura"></div>
 
-    <button class="d-pad-boton"
-            (mousedown)="iniciarMovimientoCelular('d')"
-            (mouseup)="detenerMovimientoCelular()"
-            (mouseleave)="detenerMovimientoCelular()">
-      ▶
-    </button>
+      <div class="contenedor-sprite-rival"
+           style="position: absolute; top: 80px; right: 100px; width: 200px; height: 200px;">
+        <img *ngIf="pokemonRival" [class.capturado]="animacionCaptura"
+             [src]="'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/' + pokemonRival?.pokeApiId + '.png'"
+             style="width: 100%; height: 100%; image-rendering: pixelated;">
+      </div>
 
-    <div></div>
+      <div class="captura-overlay" *ngIf="animacionCaptura">
+        <img [src]="pokeball" class="pokeball-captura">
+      </div>
 
-    <button class="d-pad-boton"
-            (mousedown)="iniciarMovimientoCelular('s')"
-            (mouseup)="detenerMovimientoCelular()"
-            (mouseleave)="detenerMovimientoCelular()">
-      ▼
-    </button>
+      <div class="contenedor-sprite-jugador"
+           style="position: absolute; bottom: 130px; left: 80px; width: 250px; height: 250px;">
+        <img *ngIf="pokemonActivo"
+             [src]="'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/' + pokemonActivo?.pokeApiId + '.png'"
+             style="width: 100%; height: 100%; image-rendering: pixelated;">
+      </div>
 
-    <div></div>
+      <div class="interfaz-consola cuadro-retro-batalla">
+        <div class="caja-logs">
+          <div *ngFor="let log of logsBatalla; let i = index" [class.log-reciente]="i === 0">
+            <span *ngIf="i === 0">▶ </span>{{ log }}
+          </div>
+        </div>
 
-  </div>
+        <div class="caja-comandos"
+             *ngIf="subFaseBatalla === 'menu' && turnoJugador && !animacionCaptura && !pokemonCapturadoExitosamente">
+          <button class="btn-gba" (click)="cambiarSubFase('ataques')">LUCHA</button>
+
+          <button class="btn-gba btn-huir" (click)="intentarHuida()">SALIR</button>
+
+          <button class="btn-gba btn-capturar" style="grid-column: span 2;" (click)="lanzarPokeball()">
+            <img [src]="pokeball" style="width: 18px; margin-right: 5px; vertical-align: middle;"> CAPTURAR
+          </button>
+        </div>
+
+        <div class="caja-comandos"
+             *ngIf="subFaseBatalla === 'ataques' && turnoJugador && !animacionCaptura && !pokemonCapturadoExitosamente">
+          <button class="btn-gba" *ngFor="let ataque of (pokemonActivo?.ataques || [])"
+                  (click)="ejecutarMovimientoAtaque(ataque)">
+            {{ ataque }}
+          </button>
+          <button class="btn-gba btn-cancelar" (click)="cambiarSubFase('menu')">VOLVER</button>
+        </div>
+      </div>
+
+      <div class="mensaje-captura cuadro-retro-pequeno" *ngIf="pokemonCapturadoExitosamente">
+        <p style="margin-top: 0;">¡{{ pokemonRival?.nombre }} fue capturado!</p>
+        <button class="btn-gba" (click)="finalizarCombate()">ACEPTAR</button>
+      </div>
+
+    </div>
+  </ng-container>
+
+  <div class="telon-negro" [class.activo]="transicionActiva"></div>
 
 </div>
