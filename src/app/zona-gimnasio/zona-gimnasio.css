@@ -5,6 +5,7 @@
   min-height: 100vh;
   background-image: url('/fondologinusuario.jpg');
   background-size: cover;
+  font-family: 'Press Start 2P', monospace;
 }
 
 .pantalla-gba {
@@ -15,18 +16,14 @@
   border: 12px solid #333;
   border-radius: 15px;
   background-color: black;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
 }
 
 .mundo {
   position: absolute;
-
   left: 50%;
   top: 50%;
-
-  transform: translate(
-    calc(-50% - var(--camaraX, 0px)),
-    calc(-50% - var(--camaraY, 0px))
-  );
+  transform: translate(calc(-50% - var(--camaraX, 0px)), calc(-50% - var(--camaraY, 0px)));
 }
 
 .imagen-mapa {
@@ -82,30 +79,23 @@
   background: black;
   opacity: 0;
   transition: opacity .8s;
-  z-index: 999;
+  z-index: 9999;
+  pointer-events: none;
 }
 
 .telon-negro.activo {
   opacity: 1;
-}
-
-.mensaje-transicion {
-  color: white;
-  font-size: 2rem;
-  text-align: center;
-  margin-top: 250px;
+  pointer-events: all;
 }
 
 .d-pad-contenedor {
   position: absolute;
   bottom: 20px;
   right: 20px;
-
   display: grid;
   grid-template-columns: repeat(3, 45px);
   grid-template-rows: repeat(3, 45px);
   gap: 5px;
-
   z-index: 1000;
 }
 
@@ -115,4 +105,253 @@
   border-radius: 8px;
   font-weight: bold;
   cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.d-pad-boton:active {
+  background: #328578;
+}
+
+.arena-combate {
+  background-image: url('/campo_batalla.jpeg');
+  background-size: cover;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.cuadro-retro-batalla {
+  background-color: #fff;
+  border: 6px solid #606060;
+  box-shadow: inset 0 0 0 4px #d0d0d0, 0 0 0 4px #000;
+  border-radius: 8px;
+  margin: 10px;
+  width: calc(100% - 20px) !important;
+  height: 130px !important;
+  bottom: 5px !important;
+  position: absolute;
+  display: flex;
+  z-index: 1500;
+}
+
+.cuadro-retro-pequeno {
+  background-color: #fff;
+  border: 4px solid #606060;
+  box-shadow: inset 0 0 0 2px #d0d0d0, 0 0 0 2px #000;
+  border-radius: 6px;
+  z-index: 1500;
+}
+
+.caja-logs {
+  width: 55%;
+  padding: 15px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #333;
+  overflow-y: hidden;
+}
+
+.log-reciente {
+  color: #000;
+  font-weight: bold;
+}
+
+.caja-comandos {
+  width: 45%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 10px 15px 10px 0;
+}
+
+.btn-gba {
+  background: linear-gradient(to bottom, #ffffff, #e0e0e0);
+  border: 3px solid #555;
+  border-radius: 8px;
+  padding: 8px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 10px;
+  color: #202020;
+  cursor: pointer;
+  box-shadow: inset -2px -2px 0 rgba(0, 0, 0, 0.2), inset 2px 2px 0 rgba(255, 255, 255, 0.8);
+}
+
+.btn-gba:hover {
+  background: #fff;
+}
+
+.btn-gba:active {
+  transform: translateY(2px);
+  box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+.btn-capturar {
+  background: linear-gradient(to bottom, #ffcccc, #ff9999);
+}
+
+.btn-huir {
+  background: linear-gradient(to bottom, #e0f7fa, #b2ebf2);
+}
+
+.btn-cancelar {
+  background: linear-gradient(to bottom, #ffecb3, #ffe082);
+  grid-column: span 2;
+}
+
+.info-rival, .info-jugador {
+  position: absolute;
+  width: 240px;
+  padding: 10px;
+  font-size: 10px;
+  color: #000;
+}
+
+.info-rival {
+  top: 20px;
+  left: 20px;
+}
+
+.info-jugador {
+  bottom: 160px;
+  right: 20px;
+}
+
+.nombre-nivel {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.barra-vida-contenedor {
+  width: 100%;
+  height: 12px;
+  background: #444;
+  margin: 5px 0;
+  border: 2px solid #d0d0d0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.barra-vida-progreso {
+  height: 100%;
+  background: #4caf50;
+  transition: width 0.4s ease;
+}
+
+.hp-texto {
+  text-align: right;
+  font-size: 9px;
+}
+
+.captura-overlay {
+  position: absolute;
+  top: 140px;
+  right: 170px;
+  width: 120px;
+  height: 120px;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pokeball-captura {
+  width: 80px;
+  image-rendering: pixelated;
+  animation: capturaEntrada 0.5s ease, capturaShake 1.2s ease-in-out infinite;
+}
+
+@keyframes capturaEntrada {
+  0% {
+    transform: scale(0.3) translateY(-200px);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes capturaShake {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-12deg);
+  }
+  40% {
+    transform: rotate(12deg);
+  }
+  60% {
+    transform: rotate(-8deg);
+  }
+  80% {
+    transform: rotate(8deg);
+  }
+}
+
+.capturado {
+  animation: desaparecerPokemon 1.2s forwards;
+}
+
+@keyframes desaparecerPokemon {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.5);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+.flash-captura {
+  position: absolute;
+  inset: 0;
+  background: white;
+  z-index: 1400;
+  opacity: 0;
+  pointer-events: none;
+  animation: flashCaptura 0.5s ease;
+}
+
+@keyframes flashCaptura {
+  0% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.mensaje-captura {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 20px;
+  text-align: center;
+  line-height: 1.5;
+  animation: aparecerMensaje 0.4s ease;
+  font-size: 11px;
+}
+
+@keyframes aparecerMensaje {
+  0% {
+    transform: translate(-50%, -60%) scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
 }
