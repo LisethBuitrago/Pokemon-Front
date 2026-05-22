@@ -46,13 +46,6 @@ export class PokemonService {
     });
   }
 
-  mostrarTodosAdmin(): Observable<any> {
-    return this.cliente.get<any[]>(this.urlbase + '/pokemon/admin/todos', {
-      headers: this.obtenerCabecerasAdmin(),
-      observe: 'response',
-    });
-  }
-
   actualizarPokemon(
     id: number,
     apodo: string,
@@ -186,4 +179,33 @@ export class PokemonService {
       headers: this.obtenerCabecerasUsuario(),
     });
   }
+
+   mostrarTodosAdmin(): Observable<any> {
+    return this.cliente.get<any[]>(this.urlbase + '/pokemon/admin/todos', {
+      headers: this.obtenerCabecerasAdmin(),
+      observe: 'response',
+    });
+  }
+
+  obtenerEspecieAdmin(pokeApiId: number): Observable<any> {
+    return this.cliente.get(`${this.urlbase}/pokemon/admin/especie/${pokeApiId}`, {
+      headers: this.obtenerCabecerasAdmin(),
+      observe: 'response'
+    });
+  }
+
+  getSpriteFrenteAdmin(pokeApiId: number): Observable<any> {
+    return this.cliente.get<SpriteItemModel>(`${this.urlbase}/pokemon/admin/especie/${pokeApiId}/sprites/front`, {
+      headers: this.obtenerCabecerasAdmin(),
+      observe: 'response'
+    });
+  }
+
+  getGritoAdmin(pokeApiId: number): Observable<any> {
+    return this.cliente.get<GritoPokemonModel>(`${this.urlbase}/pokemon/admin/especie/${pokeApiId}/grito`, {
+      headers: this.obtenerCabecerasAdmin(),
+      observe: 'response'
+    });
+  }
+
 }
