@@ -16,6 +16,8 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   private usuarioService = inject(UsuarioService);
   private cd = inject(ChangeDetectorRef);
   private pokemonService = inject(PokemonService);
+  
+  pokemonRival: any = null;
 
   pokeball: string = '/pokeball.png';
   faseActual: 'exploracion' | 'batalla' = 'exploracion';
@@ -75,9 +77,10 @@ export class ZonaCaptura implements OnInit, OnDestroy {
 
   cargarEquipoLocal() {
     this.equipoJugador = JSON.parse(localStorage.getItem('equipoPokemonActive') || '[]') || [
-      { pokeApiId: 25, nombre: 'Pikachu', nivel: 16, hpMax: 48, hpActual: 48, ataques: ['Impactrueno', 'Rayo', 'Gruñido', 'Ataque Rápido'] },
+      { pokeApiId: 25, nombre: 'Pikachu', nivel: 20, hpMax: 60, hpActual: 60, ataques: ['Impactrueno', 'Rayo', 'Gruñido', 'Ataque Rápido'] },
     ];
-    this.pokemonActivo = this.equipoJugador[0];
+    const primerPokemonVivo = this.equipoJugador.find(p => p.hpActual > 0);
+    this.pokemonActivo = primerPokemonVivo ? primerPokemonVivo : this.equipoJugador[0];
   }
 
   @HostListener('window:keydown', ['$event'])
@@ -159,30 +162,55 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   ejecutarMovimientoAtaque(ataque: string) {
     if (!this.turnoJugador) return;
     this.logsBatalla.unshift(`¡${this.pokemonActivo.nombre} usó ${ataque}!`);
-    this.pokemonSalvaje.hpActual = Math.max(0, this.pokemonSalvaje.hpActual - 10);
+
+    this.pokemonRival.hpActual = Math.max(0, this.pokemonRival.hpActual - 15);
     this.cd.detectChanges();
 
     this.turnoJugador = false;
 
-    if (this.pokemonSalvaje.hpActual <= 0) {
-      this.logsBatalla.unshift(`¡El ${this.pokemonSalvaje.nombre} rival se debilitó!`);
-      setTimeout(() => this.finalizarCombate(), 1500);
+    if (this.pokemonRival.hpActual <= 0) {
+      this.logsBatalla.unshift(`¡${this.pokemonRival.nombre} rival se debilitó! ¡Ganaste!`);
+      setTimeout(() => this.finalizarCombate(), 2000);
     } else {
-      setTimeout(() => this.ejecutarTurnoRival(), 1000);
+      setTimeout(() => this.ejecutarTurnoRival(), 1500);
     }
   }
 
   ejecutarTurnoRival() {
-    const ataquesRival = this.pokemonSalvaje.ataques || ['Placaje'];
+    const ataquesRival = this.pokemonRival.ataques || ['Placaje'];
     const ataqueAleatorio = ataquesRival[Math.floor(Math.random() * ataquesRival.length)];
 
-    this.logsBatalla.unshift(`¡El ${this.pokemonSalvaje.nombre} enemigo usó ${ataqueAleatorio}!`);
-    this.pokemonActivo.hpActual = Math.max(0, this.pokemonActivo.hpActual - 5);
+    this.logsBatalla.unshift(`¡${this.pokemonRival.nombre} enemigo usó ${ataqueAleatorio}!`);
+
+    // El rival te hace daño (10 puntos en este ejemplo)
+    this.pokemonActivo.hpActual = Math.max(0, this.pokemonActivo.hpActual - 10);
+
+    localStorage.setItem('equipoPokemonActive', JSON.stringify(this.equipoJugador));
+
     this.cd.detectChanges();
 
+    // ¿Nuestro  se quedó sin vida?
     if (this.pokemonActivo.hpActual <= 0) {
       this.logsBatalla.unshift(`¡${this.pokemonActivo.nombre} se debilitó!`);
-      setTimeout(() => this.finalizarCombate(), 1500);
+      this.cd.detectChanges();
+      const siguientePokemon = this.equipoJugador.find(p => p.hpActual > 0);
+
+      if (siguientePokemon) {
+        setTimeout(() => {
+          this.pokemonActivo = siguientePokemon;
+          this.logsBatalla.unshift(`¡Adelante, ${this.pokemonActivo.nombre}!`);
+          this.turnoJugador = true;
+          this.cambiarSubFase('menu');
+          this.cd.detectChanges();
+        }, 1500);
+      } else {
+        setTimeout(() => {
+          this.logsBatalla.unshift(`¡No te quedan Pokémon! Has perdido el combate.`);
+          this.cd.detectChanges();
+          setTimeout(() => this.finalizarCombate(), 2000);
+        }, 1500);
+      }
+
     } else {
       this.turnoJugador = true;
       this.cambiarSubFase('menu');
