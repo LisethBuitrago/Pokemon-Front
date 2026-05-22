@@ -59,9 +59,15 @@
     </div>
 
     <div class="footer-actions-detail">
-      <button class="btn-action-gba-detail" (click)="actualizar()">[ APLICAR CAMBIOS GLOBAL ]</button>
-      <button class="btn-action-gba-detail danger" (click)="desactivar()">[ ELIMINAR ESPECIE ]</button>
-      <button class="btn-action-gba-detail" (click)="volver()">[ CANCELAR ]</button>
+      <button class="btn-action-gba-detail" (click)="actualizar()" [disabled]="!pokemon">
+        [ APLICAR CAMBIOS ]
+      </button>
+      <button class="btn-action-gba-detail danger" (click)="desactivar()" [disabled]="!pokemon">
+        [ ELIMINAR ESPECIE ]
+      </button>
+      <button class="btn-action-gba-detail" (click)="volver()">
+        [ CANCELAR ]
+      </button>
     </div>
 
   </div>
