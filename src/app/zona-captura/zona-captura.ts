@@ -16,7 +16,7 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   private usuarioService = inject(UsuarioService);
   private cd = inject(ChangeDetectorRef);
   private pokemonService = inject(PokemonService);
-  
+
   pokemonRival: any = null;
 
   pokeball: string = '/pokeball.png';
@@ -176,23 +176,42 @@ export class ZonaCaptura implements OnInit, OnDestroy {
     }
   }
 
+  actualizarEstadoPokemon(pokemon: any, nuevoEstado: string) {
+    this.pokemonService.actualizarPokemon(
+      pokemon.id,
+      pokemon.nombre,
+      pokemon.nivel,
+      0,
+      pokemon.hpActual,
+      pokemon.hpMax,
+      pokemon.ataques[0] || '',
+      pokemon.ataques[1] || '',
+      pokemon.ataques[2] || '',
+      pokemon.ataques[3] || '',
+      nuevoEstado
+    ).subscribe({
+      next: () => console.log(`Pokémon ${pokemon.nombre} actualizado a ${nuevoEstado}`),
+      error: (err) => console.error('Error al actualizar estado:', err)
+    });
+  }
+
   ejecutarTurnoRival() {
     const ataquesRival = this.pokemonRival.ataques || ['Placaje'];
     const ataqueAleatorio = ataquesRival[Math.floor(Math.random() * ataquesRival.length)];
 
     this.logsBatalla.unshift(`¡${this.pokemonRival.nombre} enemigo usó ${ataqueAleatorio}!`);
 
-    // El rival te hace daño (10 puntos en este ejemplo)
     this.pokemonActivo.hpActual = Math.max(0, this.pokemonActivo.hpActual - 10);
-
     localStorage.setItem('equipoPokemonActive', JSON.stringify(this.equipoJugador));
-
     this.cd.detectChanges();
 
-    // ¿Nuestro  se quedó sin vida?
     if (this.pokemonActivo.hpActual <= 0) {
       this.logsBatalla.unshift(`¡${this.pokemonActivo.nombre} se debilitó!`);
+
+      this.actualizarEstadoPokemon(this.pokemonActivo, 'DEBILITADO');
+
       this.cd.detectChanges();
+
       const siguientePokemon = this.equipoJugador.find(p => p.hpActual > 0);
 
       if (siguientePokemon) {
@@ -205,12 +224,11 @@ export class ZonaCaptura implements OnInit, OnDestroy {
         }, 1500);
       } else {
         setTimeout(() => {
-          this.logsBatalla.unshift(`¡No te quedan Pokémon! Has perdido el combate.`);
+          this.logsBatalla.unshift(`¡No te quedan Pokémon! Has perdido.`);
           this.cd.detectChanges();
           setTimeout(() => this.finalizarCombate(), 2000);
         }, 1500);
       }
-
     } else {
       this.turnoJugador = true;
       this.cambiarSubFase('menu');
