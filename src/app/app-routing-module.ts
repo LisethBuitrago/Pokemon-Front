@@ -17,16 +17,16 @@ import { CentroPokemon } from './centro-pokemon/centro-pokemon';
 import { ZonaCaptura } from './zona-captura/zona-captura';
 import { ZonaGimnasio } from './zona-gimnasio/zona-gimnasio';
 import { PokemonDetalle } from './pokemon-detalle/pokemon-detalle';
+import { Tienda } from './tienda/tienda';
 
 const routes: Routes = [
-
   { path: '', component: Inicio },
   { path: 'inicio', component: Inicio },
   { path: 'idioma', component: Idioma },
   { path: 'login-administrador', component: LoginAdministrador },
-  { path: 'login-usuario', component: LoginUsuario},
-  { path: 'crearcuenta-usuario', component: CrearCuentaUsuario},
-  { path: 'mapa-principal', component: MapaPrincipal},
+  { path: 'login-usuario', component: LoginUsuario },
+  { path: 'crearcuenta-usuario', component: CrearCuentaUsuario },
+  { path: 'mapa-principal', component: MapaPrincipal },
   { path: 'admin-pokemon', component: AdminPokemon },
   { path: 'admin-entrenadores', component: AdminEntrenadores },
   { path: 'admin-ataques', component: AdminAtaques },
@@ -38,6 +38,7 @@ const routes: Routes = [
   { path: 'zona-captura', component: ZonaCaptura},
   { path: 'zona-gimnasio', component: ZonaGimnasio },
   { path: 'pokemon-detalle', component: PokemonDetalle },
+  { path: 'tienda', component: Tienda },
   { path: '**', redirectTo: '' }, //esta linea siempre va a lo ultimo att:lis
 ];
 

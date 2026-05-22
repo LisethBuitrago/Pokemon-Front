@@ -1,0 +1,158 @@
+<div class="pantalla-gba">
+  <div class="mundo" [style.transform]="'translate(' + -camaraX + 'px, ' + -camaraY + 'px)'">
+    <img [src]="imgTienda" class="imagen-mapa">
+  </div>
+
+  <div class="personaje"
+       [style.left.px]="spriteX"
+       [style.top.px]="spriteY"
+       [style.background-image]="'url(' + spriteActual + ')'"
+       [style.background-position]="posicionFondo">
+  </div>
+
+  <div class="contenedor-dialogo" *ngIf="dialogoVisible" (click)="estadoDialogo === 'saludo' ? siguienteMensajeSaludo() : clickDialogo()">
+    <app-caja-dialogo>
+      <p class="texto-dialogo">{{ textoDialogoActual }}</p>
+    </app-caja-dialogo>
+  </div>
+
+  <div class="menu-opciones-gba" *ngIf="mostrarMenuPrincipal">
+    <div class="opcion-item"
+         *ngFor="let opcion of opcionesMenuPrincipal; let i = index"
+         [class.seleccionada]="i === opcionMenuPrincipalIndex"
+         (mouseenter)="opcionMenuPrincipalIndex = i"
+         (click)="elegirMenuPrincipal(opcion.id); $event.stopPropagation()">
+      <span class="flecha-retro" *ngIf="i === opcionMenuPrincipalIndex"></span>
+      <span class="texto-opcion">{{ opcion.texto }}</span>
+    </div>
+  </div>
+
+  <div class="pantalla-compra" *ngIf="mostrarPantallaCompra">
+    <!-- Panel izquierdo: dinero + mini-mapa -->
+    <div class="panel-dinero">
+      <div class="etiqueta-dinero">DINERO</div>
+      <div class="cantidad-dinero">{{ dinero | number:'1.0-0' }}<span class="simbolo-p">₽</span></div>
+    </div>
+
+    <div class="panel-productos">
+      <div class="scroll-indicator arriba" *ngIf="mostrarScrollArriba">▲</div>
+
+      <div class="lista-productos">
+        <div class="fila-producto"
+             *ngFor="let prod of productosVisibles; let i = index"
+             [class.seleccionado]="i === productoSeleccionadoIndex"
+             (mouseenter)="productoSeleccionadoIndex = i"
+             (click)="confirmarCompra()">
+          <span class="flecha-producto" *ngIf="i === productoSeleccionadoIndex"></span>
+          <span class="nombre-producto">{{ prod.nombre }}</span>
+          <span class="precio-producto">{{ prod.precio }}<span class="simbolo-p-small">₽</span></span>
+        </div>
+
+        <div class="fila-producto fila-salir"
+             [class.seleccionado]="productoSeleccionadoIndex >= productosVisibles.length"
+             (mouseenter)="productoSeleccionadoIndex = productosVisibles.length"
+             (click)="cerrarCompra()">
+          <span class="flecha-producto" *ngIf="productoSeleccionadoIndex >= productosVisibles.length"></span>
+          <span class="nombre-producto">SALIR</span>
+        </div>
+      </div>
+
+      <div class="scroll-indicator abajo" *ngIf="mostrarScrollAbajo">▼</div>
+    </div>
+
+    <div class="panel-descripcion" *ngIf="productoActual">
+      <p class="texto-descripcion">{{ productoActual.descripcion }}</p>
+    </div>
+  </div>
+
+  <div class="pantalla-compra" *ngIf="mostrarPantallaVenta">
+    <div class="panel-dinero">
+      <div class="etiqueta-dinero">DINERO</div>
+      <div class="cantidad-dinero">{{ dinero | number:'1.0-0' }}<span class="simbolo-p">₽</span></div>
+    </div>
+
+    <div class="panel-productos">
+      <div class="scroll-indicator arriba" *ngIf="mostrarScrollArribaVenta">▲</div>
+
+      <div class="lista-productos">
+        <div class="fila-producto"
+             *ngFor="let item of itemsVentaVisibles; let i = index"
+             [class.seleccionado]="i === productoVentaSeleccionadoIndex"
+             (mouseenter)="productoVentaSeleccionadoIndex = i"
+             (click)="confirmarVenta()">
+          <span class="flecha-producto" *ngIf="i === productoVentaSeleccionadoIndex"></span>
+          <span class="nombre-producto">{{ item.nombre }}</span>
+          <span class="precio-producto cantidad-poseida">x{{ item.cantidadPoseida }}</span>
+          <span class="precio-producto">{{ item.precio }}<span class="simbolo-p-small">₽</span></span>
+        </div>
+
+        <div class="fila-producto fila-salir"
+             [class.seleccionado]="productoVentaSeleccionadoIndex >= itemsVentaVisibles.length"
+             (mouseenter)="productoVentaSeleccionadoIndex = itemsVentaVisibles.length"
+             (click)="cerrarVenta()">
+          <span class="flecha-producto" *ngIf="productoVentaSeleccionadoIndex >= itemsVentaVisibles.length"></span>
+          <span class="nombre-producto">SALIR</span>
+        </div>
+      </div>
+
+      <div class="scroll-indicator abajo" *ngIf="mostrarScrollAbajoVenta">▼</div>
+    </div>
+
+    <div class="panel-descripcion" *ngIf="itemVentaActual">
+      <p class="texto-descripcion">{{ itemVentaActual.descripcion }}</p>
+    </div>
+  </div>
+
+  <div class="panel-cantidad-gba" *ngIf="mostrarPanelCantidad">
+    <div class="cantidad-etiqueta">CANTIDAD</div>
+    <div class="cantidad-controles">
+      <span class="flecha-cantidad izquierda" (click)="cambiarCantidad(-1)"></span>
+      <span class="cantidad-valor">{{ cantidadSeleccionada }}</span>
+      <span class="flecha-cantidad derecha" (click)="cambiarCantidad(1)"></span>
+    </div>
+  </div>
+
+  <div class="panel-cantidad-gba" *ngIf="mostrarPanelSiNo">
+    <div class="cantidad-etiqueta">¿DE ACUERDO?</div>
+    <div class="sino-opciones">
+      <div class="sino-opcion" [class.seleccionada]="siNoIndex === 0"
+           (mouseenter)="siNoIndex = 0" (click)="elegirSiNo('si')">
+        <span class="flecha-producto" *ngIf="siNoIndex === 0"></span>
+        <span class="sino-texto">SÍ</span>
+      </div>
+      <div class="sino-opcion" [class.seleccionada]="siNoIndex === 1"
+           (mouseenter)="siNoIndex = 1" (click)="elegirSiNo('no')">
+        <span class="flecha-producto" *ngIf="siNoIndex === 1"></span>
+        <span class="sino-texto">NO</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="telon-negro" [class.activo]="transicionActiva">
+    <div class="mensaje-transicion" *ngIf="transicionActiva">Saliendo...</div>
+  </div>
+
+  <div class="d-pad-contenedor">
+    <div></div>
+    <button class="d-pad-boton arriba"
+            (mousedown)="iniciarMovimientoCelular('w')"
+            (touchstart)="$event.preventDefault(); iniciarMovimientoCelular('w')"
+            (mouseup)="detenerMovimientoCelular()" (touchend)="detenerMovimientoCelular()" (mouseleave)="detenerMovimientoCelular()">▲</button>
+    <div></div>
+    <button class="d-pad-boton izquierda"
+            (mousedown)="iniciarMovimientoCelular('a')"
+            (touchstart)="$event.preventDefault(); iniciarMovimientoCelular('a')"
+            (mouseup)="detenerMovimientoCelular()" (touchend)="detenerMovimientoCelular()" (mouseleave)="detenerMovimientoCelular()">◀</button>
+    <button class="d-pad-action-a" (click)="procesarBotonA()">A</button>
+    <button class="d-pad-boton derecha"
+            (mousedown)="iniciarMovimientoCelular('d')"
+            (touchstart)="$event.preventDefault(); iniciarMovimientoCelular('d')"
+            (mouseup)="detenerMovimientoCelular()" (touchend)="detenerMovimientoCelular()" (mouseleave)="detenerMovimientoCelular()">▶</button>
+    <div></div>
+    <button class="d-pad-boton abajo"
+            (mousedown)="iniciarMovimientoCelular('s')"
+            (touchstart)="$event.preventDefault(); iniciarMovimientoCelular('s')"
+            (mouseup)="detenerMovimientoCelular()" (touchend)="detenerMovimientoCelular()" (mouseleave)="detenerMovimientoCelular()">▼</button>
+    <div></div>
+  </div>
+</div>
