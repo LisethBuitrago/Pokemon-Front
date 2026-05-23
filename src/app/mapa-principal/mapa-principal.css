@@ -330,121 +330,316 @@
   font-weight: bold;
 }
 
-.interfaz-pc-bill {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 800px;
-  height: 600px;
-  background-color: #385a7c;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  padding-top: 30px;
-  z-index: 3500;
-  box-sizing: border-box;
-  font-family: 'Courier New', Courier, monospace;
+/* ===========================
+   PC / POKEDEX ESTILO RETRO
+=========================== */
+
+.interfaz-pc-bill{
+  position:absolute;
+  top:0;
+  left:0;
+  width:800px;
+  height:600px;
+  background-color:#385a7c;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  z-index:3500;
+  font-family:'Courier New', Courier, monospace;
 }
 
-.contenedor-pc {
-  width: 520px;
-  background-color: #e0e8f0;
-  border: 6px solid #283848;
-  border-radius: 8px;
-  padding: 10px;
-  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.5);
-  margin-left: -150px;
+.contenedor-pc{
+
+  width:860px;
+  height:520px;
+
+  background-color:#e0e8f0;
+
+  border:6px solid #283848;
+
+  border-radius:8px;
+
+  padding:12px;
+
+  box-shadow:
+    0 10px 20px rgba(0,0,0,.5);
+
+  display:flex;
+  flex-direction:column;
+
 }
 
-.pestañas-cajas {
-  display: flex;
-  gap: 5px;
-  margin-bottom: 10px;
+.pestañas-cajas{
+
+  display:flex;
+
+  gap:10px;
+
+  margin-bottom:10px;
+
+  align-items:center;
+
+  flex-wrap:wrap;
+
+  padding-right:120px;
+
+  position:relative;
+
 }
 
-.pestañas-cajas button {
-  padding: 8px 12px;
-  background-color: #a0b0c0;
-  border: 3px solid #283848;
-  font-family: 'Courier New', Courier, monospace;
-  font-weight: bold;
-  cursor: pointer;
-  border-radius: 4px 4px 0 0;
+.pestañas-cajas button{
+
+  padding:6px 9px;
+
+  background-color:#a0b0c0;
+  border:3px solid #283848;
+  font-family:'Press Start 2P', monospace;
+  font-size:12px;
+  font-weight:bold;
+
+  border-radius:5px 5px 0 0;
+
+  cursor:pointer;
+
+  transition:.1s;
 }
 
-.pestañas-cajas button.activa {
-  background-color: #f8f8f8;
-  border-bottom: 3px solid #f8f8f8;
-  transform: translateY(3px);
+.pestañas-cajas button:hover{
+
+  transform:translateY(-2px);
 }
 
-.btn-cerrar-pc {
-  margin-left: auto;
-  background-color: #e74c3c !important;
-  color: white;
-  border-color: #c0392b !important;
+.pestañas-cajas button.activa{
+
+  background-color:#f8f8f8;
+
+  border-bottom:3px solid #f8f8f8;
+
+  transform:translateY(2px);
 }
 
-.cuadricula-almacenamiento {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(5, 1fr);
-  gap: 12px;
-  background-color: #f8f8f8;
-  border: 4px inset #586878;
-  padding: 15px;
-  height: 400px;
-  box-sizing: border-box;
+.btn-cerrar-pc{
+
+  position:absolute;
+
+  right:10px;
+
+  top:8px;
+
+  width:90px;
+
+  height:45px;
+
+  background-color:#e74c3c !important;
+
+  color:white;
+
+  border-color:#c0392b !important;
+
+  font-size:10px !important;
+
+  z-index:10;
+
 }
 
-.slot-pc {
-  background-color: #d8e0e8;
-  border: 3px solid #a0a8b0;
-  width: 80px;
-  height: 80px;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 6px;
-  transition: all 0.1s ease;
+/* ======================
+   CUADRICULA 10 SLOTS
+====================== */
+
+.cuadricula-almacenamiento{
+
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  grid-template-rows:repeat(3,1fr);
+
+  gap:15px;
+
+  flex:1;
+
+  background-color:#f8f8f8;
+
+  border:5px inset #586878;
+
+  padding:30px;
+
+  justify-items:center;
+
+  align-items:center;
+
+  box-sizing:border-box;
+
+  overflow:hidden;
+
+}
+.slot-pc{
+
+  width:105px;
+
+  height:105px;
+
+  background-color:#d8e0e8;
+
+  border:3px solid #a0a8b0;
+
+  border-radius:10px;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  position:relative;
+
+  transition:.2s;
+
+}
+.slot-pc:hover{
+
+  transform:scale(1.05);
 }
 
-.slot-pc.bajo-cursor {
-  border: 3px solid #ff3333;
-  background-color: #ffcccc;
-  box-shadow: inset 0 0 8px rgba(255, 0, 0, 0.5);
-  transform: scale(1.05);
-  z-index: 10;
+.slot-pc.bajo-cursor{
+
+  border:3px solid #ff3333;
+
+  background-color:#ffd6d6;
+
+  box-shadow:
+    0 0 10px rgba(255,0,0,.5);
+
+  transform:scale(1.08);
 }
 
-.sprite-mini-pixel {
-  width: 50px;
-  height: 50px;
-  image-rendering: pixelated;
+/* ======================
+   TARJETA POKEMON
+====================== */
+
+.pokemon-card-pc{
+
+  width:100%;
+
+  height:100%;
+
+  display:flex;
+
+  flex-direction:column;
+
+  justify-content:center;
+
+  align-items:center;
+
+  position:relative;
+
+  overflow:hidden;
 }
 
-.lvl-tag {
-  position: absolute;
-  bottom: 2px;
-  right: 2px;
-  font-size: 10px;
-  font-weight: bold;
-  background-color: rgba(255, 255, 255, 0.9);
-  padding: 0 3px;
-  border-radius: 3px;
-  color: #333;
+/* ======================
+   SPRITE
+====================== */
+
+.sprite-mini-pixel{
+
+  width:90px;
+  height:90px;
+  top:-20px;
+  image-rendering:pixelated;
+  position:relative;
+
 }
 
-.detalles-seleccion {
-  margin-top: 15px;
-  background-color: #283848;
-  color: #5cd65c;
-  padding: 10px;
-  border-radius: 4px;
-  text-align: center;
-  font-weight: bold;
-  font-size: 16px;
-  border: 2px solid #1a252f;
+/* ======================
+   NOMBRE
+====================== */
+
+.pokemon-nombre{
+
+  position:absolute;
+
+  top:3px;
+
+  left:50%;
+  transform:translateX(-50%);
+  font-family:'Press Start 2P', monospace;
+
+  font-size:6px;
+
+  font-weight:bold;
+
+  color:#222;
+
+  text-transform:uppercase;
+
+  max-width:85px;
+
+  overflow:hidden;
+
+  white-space:nowrap;
+
+  text-overflow:ellipsis;
+
+  text-align:center;
+
+  background:rgba(255,255,255,.85);
+
+  padding:1px 4px;
+
+  border-radius:4px;
+
+  z-index:2;
+
+}
+
+/* ======================
+   NIVEL
+====================== */
+
+.lvl-tag{
+
+  position:absolute;
+
+  bottom:3px;
+
+  right:3px;
+
+  font-size:9px;
+
+  font-weight:bold;
+
+  background:white;
+
+  color:#333;
+
+  padding:2px 4px;
+
+  border-radius:4px;
+
+  border:1px solid #ccc;
+}
+
+/* ======================
+   PANEL INFERIOR
+====================== */
+
+.detalles-seleccion{
+
+  margin-top:15px;
+
+  background-color:#283848;
+
+  color:#5cd65c;
+
+  padding:12px;
+
+  border-radius:5px;
+
+  text-align:center;
+
+  font-size:15px;
+
+  font-weight:bold;
+
+  border:2px solid #1a252f;
 }
