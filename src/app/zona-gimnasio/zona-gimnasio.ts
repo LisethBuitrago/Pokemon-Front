@@ -32,12 +32,14 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
   transicionActiva = false;
 
   paso = 32;
-  anchoMapa = 500;
-  altoMapa = 602;
+  anchoMapa = 512;
+  altoMapa = 608;
   anchoVista = 800;
   altoVista = 600;
+
   pX = 224;
-  pY = 544;
+  pY = 512;
+
   camaraX = 0;
   camaraY = 0;
   spriteX = 0;
@@ -66,9 +68,9 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
     [1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1],
     [1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1],
     [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1],
-    [1, 1, 1, 1, 1, 4, 4, 1, 0, 1, 1, 1, 1, 1, 1, 1],
-    [1, 1, 1, 1, 1, 4, 0, 0, 0, 4, 1, 1, 1, 1, 1, 1],
-    [1, 1, 1, 1, 1, 1, 1, 2, 2, 4, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 4, 0, 0, 0, 0, 4, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 4, 1, 0, 0, 0, 4, 1, 1, 1, 1, 1],
     [1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1],
   ];
 
@@ -110,7 +112,8 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
         ataques: ['Impactrueno', 'Rayo', 'Gruñido', 'Ataque Rápido'],
       },
     ];
-    this.pokemonActivo = this.equipoJugador[0];
+    const primerVivo = this.equipoJugador.find((p) => p.hpActual > 0);
+    this.pokemonActivo = primerVivo ? primerVivo : this.equipoJugador[0];
   }
 
   @HostListener('window:keydown', ['$event'])
@@ -205,6 +208,12 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
 
   generarCombate(tipo: 'lider' | 'ia') {
     this.tipoCombateActual = tipo;
+
+    if (!this.pokemonActivo || this.pokemonActivo.hpActual <= 0) {
+      const primerPokemonVivo = this.equipoJugador.find(p => p.hpActual > 0);
+      this.pokemonActivo = primerPokemonVivo ? primerPokemonVivo : this.equipoJugador[0];
+    }
+
     const idAleatorio = Math.floor(Math.random() * 151) + 1;
 
     this.pokemonService.obtenerPokemonSalvaje(idAleatorio).subscribe({
@@ -218,12 +227,7 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
             .map((mov: any) => mov.informacionMovimiento.nombre);
         }
 
-        let hpMax = 50,
-          atk = 10,
-          def = 10,
-          spAtk = 10,
-          spDef = 10,
-          vel = 10;
+        let hpMax = 50, atk = 10, def = 10, spAtk = 10, spDef = 10, vel = 10;
         if (data.estadisticas) {
           data.estadisticas.forEach((e: any) => {
             if (e.informacionEstadistica.nombre === 'hp') hpMax = e.valorBase;
@@ -243,13 +247,7 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
           nivel: tipo === 'lider' ? 25 : 18,
           hpMax: hpMax,
           hpActual: hpMax,
-          estadisticas: {
-            ataque: atk,
-            defensa: def,
-            ataqueEspecial: spAtk,
-            defensaEspecial: spDef,
-            velocidad: vel,
-          },
+          estadisticas: { ataque: atk, defensa: def, ataqueEspecial: spAtk, defensaEspecial: spDef, velocidad: vel, },
           ataques: ataques,
           estado: null,
         };
@@ -272,11 +270,31 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
     this.subFaseBatalla = fase;
   }
 
+  actualizarEstadoPokemon(pokemon: any, nuevoEstado: string) {
+    if (!pokemon.id) return;
+    this.pokemonService.actualizarPokemon(
+      pokemon.id, pokemon.nombre, pokemon.nivel, 0,
+      pokemon.hpActual, pokemon.hpMax,
+      pokemon.ataques[0] || '', pokemon.ataques[1] || '',
+      pokemon.ataques[2] || '', pokemon.ataques[3] || '',
+      nuevoEstado
+    ).subscribe({
+      next: () => console.log(`Pokémon ${pokemon.nombre} actualizado a ${nuevoEstado}`),
+      error: (err) => console.error('Error al actualizar estado:', err)
+    });
+  }
+
   ejecutarMovimientoAtaque(ataque: string) {
-    if (!this.turnoJugador) return;
+    if (!this.turnoJugador || !this.pokemonActivo || !this.pokemonRival) return;
+
     this.logsBatalla.unshift(`¡${this.pokemonActivo.nombre} usó ${ataque}!`);
 
-    this.pokemonRival.hpActual = Math.max(0, this.pokemonRival.hpActual - 15);
+    const atk = this.pokemonActivo.estadisticas?.ataque || 20;
+    const def = this.pokemonRival.estadisticas?.defensa || 20;
+    const nivel = this.pokemonActivo.nivel || 10;
+    let danio = Math.floor((((2 * nivel / 5 + 2) * atk * 50 / def) / 50) + 2);
+
+    this.pokemonRival.hpActual = Math.max(0, this.pokemonRival.hpActual - danio);
     this.cd.detectChanges();
 
     this.turnoJugador = false;
@@ -290,17 +308,45 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
   }
 
   ejecutarTurnoRival() {
+    if (!this.pokemonActivo || !this.pokemonRival) return;
+
     const ataquesRival = this.pokemonRival.ataques || ['Placaje'];
     const ataqueAleatorio = ataquesRival[Math.floor(Math.random() * ataquesRival.length)];
 
     this.logsBatalla.unshift(`¡${this.pokemonRival.nombre} enemigo usó ${ataqueAleatorio}!`);
 
-    this.pokemonActivo.hpActual = Math.max(0, this.pokemonActivo.hpActual - 10);
+    const atkRival = this.pokemonRival.estadisticas?.ataque || 20;
+    const defTuya = this.pokemonActivo.estadisticas?.defensa || 20;
+    const nivelRival = this.pokemonRival.nivel || 10;
+    let danioRecibido = Math.floor((((2 * nivelRival / 5 + 2) * atkRival * 50 / defTuya) / 50) + 2);
+
+    this.pokemonActivo.hpActual = Math.max(0, this.pokemonActivo.hpActual - danioRecibido);
+    localStorage.setItem('equipoPokemonActive', JSON.stringify(this.equipoJugador));
     this.cd.detectChanges();
 
     if (this.pokemonActivo.hpActual <= 0) {
-      this.logsBatalla.unshift(`¡${this.pokemonActivo.nombre} se debilitó! Has perdido.`);
-      setTimeout(() => this.finalizarCombate(), 2000);
+      this.logsBatalla.unshift(`¡${this.pokemonActivo.nombre} se debilitó!`);
+
+      this.actualizarEstadoPokemon(this.pokemonActivo, 'DEBILITADO');
+      this.cd.detectChanges();
+
+      const siguientePokemon = this.equipoJugador.find((p) => p.hpActual > 0);
+
+      if (siguientePokemon) {
+        setTimeout(() => {
+          this.pokemonActivo = siguientePokemon;
+          this.logsBatalla.unshift(`¡Adelante, ${this.pokemonActivo.nombre}!`);
+          this.turnoJugador = true;
+          this.cambiarSubFase('menu');
+          this.cd.detectChanges();
+        }, 1500);
+      } else {
+        setTimeout(() => {
+          this.logsBatalla.unshift(`¡No te quedan Pokémon! Has perdido.`);
+          this.cd.detectChanges();
+          setTimeout(() => this.finalizarCombate(), 2000);
+        }, 1500);
+      }
     } else {
       this.turnoJugador = true;
       this.cambiarSubFase('menu');
@@ -390,14 +436,9 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
   }
 
   actualizarPosicion() {
-    this.camaraX = Math.max(
-      0,
-      Math.min(this.anchoMapa - this.anchoVista, this.pX - this.anchoVista / 2),
-    );
-    this.camaraY = Math.max(
-      0,
-      Math.min(this.altoMapa - this.altoVista, this.pY - this.altoVista / 2),
-    );
+    this.camaraX = Math.max(0, Math.min(this.anchoMapa - this.anchoVista, this.pX - this.anchoVista / 2));
+    this.camaraY = Math.max(0, Math.min(this.altoMapa - this.altoVista, this.pY - this.altoVista / 2));
+
     this.spriteX = this.pX - this.camaraX;
     this.spriteY = this.pY - this.camaraY;
   }
@@ -405,6 +446,7 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
   actualizarSprite() {
     this.posicionFondo = `${-(this.frameX * this.anchoFrame)}px ${-(this.frameY * this.altoFrame)}px`;
   }
+
   obtenerClaseDebug(valor: number): string {
     if (valor === 1) return 'obstacle';
     if (valor === 2) return 'salida';

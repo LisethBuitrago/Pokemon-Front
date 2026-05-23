@@ -80,18 +80,16 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   }
 
   cargarEquipoLocal() {
-    this.equipoJugador = JSON.parse(localStorage.getItem('equipoPokemonActive') || '[]') || [
-      {
-        pokeApiId: 25,
-        nombre: 'Pikachu',
-        nivel: 20,
-        hpMax: 60,
-        hpActual: 60,
-        ataques: ['Impactrueno', 'Rayo', 'Gruñido', 'Ataque Rápido'],
-        estadisticas: { ataque: 55, defensa: 40, ataqueEspecial: 50, defensaEspecial: 50, velocidad: 90 },
-        estado: null
-      },
-    ];
+    const rawData = localStorage.getItem('equipoPokemonActive');
+    if (rawData) {
+      this.equipoJugador = JSON.parse(rawData).map((p: any) => ({
+        ...p,
+        pokeApiId: p.pokeApiId || p.pokeApild,
+        estadisticas: p.estadisticas || { ataque: 50, defensa: 50, velocidad: 50 }
+      }));
+    } else {
+      this.equipoJugador = [{ pokeApiId: 25, nombre: 'Pikachu', nivel: 20, hpMax: 60, hpActual: 60, ataques: ['Impactrueno', 'Rayo', 'Gruñido', 'Ataque Rápido'], estadisticas: { ataque: 55, defensa: 40 } }];
+    }
     const primerPokemonVivo = this.equipoJugador.find(p => p.hpActual > 0);
     this.pokemonActivo = primerPokemonVivo ? primerPokemonVivo : this.equipoJugador[0];
   }
@@ -195,27 +193,18 @@ export class ZonaCaptura implements OnInit, OnDestroy {
 
     this.logsBatalla.unshift(`¡${this.pokemonActivo.nombre} usó ${ataque}!`);
 
-    // FÓRMULA DE DAÑO BASADA EN ESTADÍSTICAS (Estilo PokeWiki)
     const atk = this.pokemonActivo.estadisticas?.ataque || 20;
     const def = this.pokemonSalvaje.estadisticas?.defensa || 20;
     const nivel = this.pokemonActivo.nivel || 10;
+
     let danio = Math.floor((((2 * nivel / 5 + 2) * atk * 50 / def) / 50) + 2);
-
     this.pokemonSalvaje.hpActual = Math.max(0, this.pokemonSalvaje.hpActual - danio);
-
-    // ESTADOS ALTERADOS (10% de probabilidad de aplicar un estado si no tiene)
-    if (Math.random() < 0.1 && !this.pokemonSalvaje.estado) {
-      const estados = ['QUEMADO', 'PARALIZADO', 'ENVENENADO'];
-      const estadoAleatorio = estados[Math.floor(Math.random() * estados.length)];
-      this.pokemonSalvaje.estado = estadoAleatorio;
-      this.logsBatalla.unshift(`¡El ${this.pokemonSalvaje.nombre} salvaje fue ${estadoAleatorio}!`);
-    }
 
     this.cd.detectChanges();
     this.turnoJugador = false;
 
     if (this.pokemonSalvaje.hpActual <= 0) {
-      this.logsBatalla.unshift(`¡El ${this.pokemonSalvaje.nombre} salvaje fue derrotado!`);
+      this.logsBatalla.unshift(`¡El ${this.pokemonSalvaje.nombre} fue derrotado!`);
       setTimeout(() => this.finalizarCombate(), 2000);
     } else {
       setTimeout(() => this.ejecutarTurnoRival(), 1500);
