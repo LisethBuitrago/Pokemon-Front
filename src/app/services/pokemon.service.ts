@@ -207,5 +207,12 @@ export class PokemonService {
       observe: 'response'
     });
   }
+  actualizarConfiguracion(pokemon: any) {
+    const token = localStorage.getItem('token');
+    console.log("Token enviado en el servicio:", token); // <-- MIRA LA CONSOLA DEL NAVEGADOR
+
+    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    return this.cliente.put(`${this.urlbase}/pokemon/actualizar-configuracion`, pokemon, { headers });
+  }
 
 }

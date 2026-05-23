@@ -59,13 +59,11 @@
     </div>
 
     <div class="footer-actions-detail">
-      <button class="btn-action-gba-detail" (click)="actualizar()" [disabled]="!pokemon">
+      <button class="btn-action-gba-detail " (click)="actualizar()" [disabled]="!pokemon">
         [ APLICAR CAMBIOS ]
       </button>
-      <button class="btn-action-gba-detail danger" (click)="desactivar()" [disabled]="!pokemon">
-        [ ELIMINAR ESPECIE ]
-      </button>
-      <button class="btn-action-gba-detail" (click)="volver()">
+
+      <button class="btn-action-gba-detail danger" (click)="volver()">
         [ CANCELAR ]
       </button>
     </div>
