@@ -122,14 +122,20 @@ export class LoginUsuario implements OnInit {
             response.id,
             response.nombre,
           );
-          if (response.genero) {
 
+          if (response.genero) {
+            localStorage.setItem('generoUsuario', response.genero);
             this.juegoService.generoSeleccionado = response.genero;
+
             this.router.navigate(['/mapa-principal']);
+
           } else {
+
             this.router.navigate(['/profesor-oak-presentacion']);
+
           }
         },
+
         error: (err) => {
           console.error(err);
           this.mostrarError('Correo o contraseña incorrectos. ¡Intenta de nuevo!');

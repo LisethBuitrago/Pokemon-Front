@@ -96,114 +96,43 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   menuSeleccionado: number = 0;
 
   colisiones: number[][] = [
-    [
-      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-      1,
-    ],
-    [
-      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-      1,
-    ],
-    [
-      1, 1, 1, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1,
-      1,
-    ],
-    [
-      1, 1, 1, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1,
-      1,
-    ],
-    [
-      1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1,
-      1,
-    ],
-    [
-      3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1,
-      1,
-    ],
-    [
-      3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1,
-      1,
-    ],
-    [
-      1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2,
-      1,
-    ],
-    [
-      1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2,
-      1,
-    ],
-    [
-      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2,
-      1,
-    ],
-    [
-      1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2,
-      1,
-    ],
-    [
-      1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2,
-      1,
-    ],
-    [
-      1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2,
-      1,
-    ],
-    [
-      1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2,
-      1,
-    ],
-    [
-      1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2,
-      1,
-    ],
-    [
-      1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2,
-      1,
-    ],
-    [
-      1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1,
-      1,
-    ],
-    [
-      3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 1, 1,
-      1,
-    ],
-    [
-      3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 1, 1,
-      1,
-    ],
-    [
-      1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-      1,
-    ],
-    [
-      1, 1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-      1,
-    ],
-    [
-      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-      1,
-    ],
-    [
-      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-      1,
-    ],
-    [
-      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 4, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-      1,
-    ],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,],
+    [1, 1, 1, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1,],
+    [1, 1, 1, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1,],
+    [1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1,],
+    [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 1,],
+    [3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 1,],
+    [1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1, 1,],
+    [3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1,],
+    [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1,],
+    [1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,],
+    [1, 1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 4, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,],
   ];
 
   ngOnInit(): void {
+
+    const generoGuardado = localStorage.getItem('generoUsuario');
+
     this.spriteActual =
-      this.juegoService.generoSeleccionado === 'mujer'
+      generoGuardado === 'mujer'
         ? this.spritePersonajeMujer
         : this.spritePersonajeHombre;
 
     this.actualizarPosicion();
-
     this.actualizarSprite();
-
     this.cargarEquipoLocal();
   }
 
@@ -242,10 +171,6 @@ export class ZonaCaptura implements OnInit, OnDestroy {
 
         this.pokemonActivo =
           this.equipoJugador.find((p) => p.saludActual > 0) || this.equipoJugador[0];
-
-        console.log('EQUIPO BACK:', this.equipoJugador);
-
-        console.log('POKEMON ACTIVO:', this.pokemonActivo);
 
         this.cd.detectChanges();
       },
@@ -309,8 +234,16 @@ export class ZonaCaptura implements OnInit, OnDestroy {
 
     this.actualizarPosicion();
 
-    if (Math.random() < 0.12) {
+    const fila = Math.floor(this.pY / this.paso);
+    const columna = Math.floor(this.pX / this.paso);
+
+    const valorZona = this.colisiones[fila]?.[columna];
+
+    if (valorZona === 3 && Math.random() < 0.12) {
       this.generarCombateSalvaje();
+    }
+    if (valorZona === 4) {
+      this.router.navigate(['/mapa-principal']);
     }
 
     setTimeout(() => {
@@ -366,10 +299,18 @@ export class ZonaCaptura implements OnInit, OnDestroy {
           });
         }
 
+        const nombrePokemon =
+          data.nombre ||
+          data.name ||
+          data.apodo ||
+          'Pokemon';
+
         this.pokemonSalvaje = {
           pokeApiId: data.id,
 
-          apodo: data.nombre.charAt(0).toUpperCase() + data.nombre.slice(1),
+          apodo:
+            nombrePokemon.charAt(0).toUpperCase() +
+            nombrePokemon.slice(1),
 
           nivel: Math.floor(Math.random() * 10) + 5,
 
@@ -387,11 +328,14 @@ export class ZonaCaptura implements OnInit, OnDestroy {
           defensa: def,
           velocidad: vel,
 
-          tipos: data.listaTipos?.map((t: any) => t.informacionTipo.nombreTipo.toUpperCase()) || [
-            'NORMAL',
-          ],
+          tipos:
+            data.listaTipos?.map((t: any) =>
+              t.informacionTipo.nombreTipo.toUpperCase(),
+            ) || ['NORMAL'],
 
           estado: 'OK',
+
+          estadoAlterado: 'NORMAL',
         };
 
         if (!this.pokemonActivo) {
@@ -408,10 +352,6 @@ export class ZonaCaptura implements OnInit, OnDestroy {
           `¡Un ${this.pokemonSalvaje.apodo} salvaje apareció!`,
           `¡Adelante, ${this.pokemonActivo?.apodo || 'Pokémon'}!`,
         ];
-
-        console.log('POKEMON ACTIVO:', this.pokemonActivo);
-
-        console.log('ATAQUES JUGADOR:', this.obtenerAtaques(this.pokemonActivo));
 
         this.estaMoviendose = false;
 
@@ -464,12 +404,8 @@ export class ZonaCaptura implements OnInit, OnDestroy {
 
     this.combateService.calcularDanio(payload).subscribe({
       next: (danio: number) => {
-        console.log('DAÑO REAL:', danio);
-
         this.pokemonSalvaje.saludActual = Math.max(0, this.pokemonSalvaje.saludActual - danio);
-
         this.logsBatalla.unshift(`¡Hiciste ${danio} puntos de daño!`);
-
         this.cd.detectChanges();
 
         if (this.pokemonSalvaje.saludActual <= 0) {
@@ -518,12 +454,8 @@ export class ZonaCaptura implements OnInit, OnDestroy {
 
     this.combateService.calcularDanio(payload).subscribe({
       next: (danio: number) => {
-        console.log('DAÑO REAL:', danio);
-
         this.pokemonActivo.saludActual = Math.max(0, this.pokemonActivo.saludActual - danio);
-
         this.logsBatalla.unshift(`¡Recibiste ${danio} puntos de daño!`);
-
         this.cd.detectChanges();
 
         if (this.pokemonActivo.saludActual <= 0) {
