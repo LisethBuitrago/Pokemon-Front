@@ -58,39 +58,67 @@
     <div class="footer-instrucciones"><span class="btn-leyenda">🔄 Tecla B o Retroceso: REGRESAR</span></div>
   </div>
 
-  <div class="interfaz-pc-bill" *ngIf="menuPcAbierto">
+  <div class="interfaz-pc-bill" *ngIf="menuPokedexAbierto">
     <div class="contenedor-pc">
 
       <div class="pestañas-cajas">
-        <button [class.activa]="cajaActiva === 1" (click)="cambiarCaja(1)">CAJA 1</button>
-        <button [class.activa]="cajaActiva === 2" (click)="cambiarCaja(2)">CAJA 2</button>
-        <button class="btn-cerrar-pc" (click)="togglePcBill()">SALIR</button>
+
+        <button
+          *ngFor="let n of [1,2,3,4,5,6,7,8,9,10]"
+          [class.activa]="cajaActiva===n-1"
+          (click)="cambiarCaja(n)">
+
+          Caja {{n}}
+
+        </button>
+
+        <button
+          class="btn-cerrar-pc"
+          (click)="togglePcBill()">
+
+          SALIR
+
+        </button>
+
       </div>
 
       <div class="cuadricula-almacenamiento">
-        <div class="slot-pc"
-             *ngFor="let slot of [].constructor(30); let i = index"
-             [class.bajo-cursor]="i === indexSeleccionado">
 
-          <ng-container *ngIf="cajaActiva === 1 ? caja1[i] : caja2[i]; let pokemon">
-            <img [src]="obtenerSpriteMini(pokemon.pokeApiId)" class="sprite-mini-pixel" [alt]="pokemon.nombre">
-            <span class="lvl-tag">Nv.{{ pokemon.nivel }}</span>
+        <div class="slot-pc"
+             *ngFor="let slot of [].constructor(15); let i=index"
+             [class.bajo-cursor]="i===indexSeleccionado">
+
+          <ng-container *ngIf="cajas[cajaActiva][i] as pokemon">
+
+            <div class="pokemon-card-pc">
+
+              <img
+                [src]="obtenerSpriteMini(pokemon.pokeApiId)"
+                class="sprite-mini-pixel"
+                [alt]="pokemon.nombre">
+
+              <span class="pokemon-nombre">
+          {{pokemon.nombre}}
+        </span>
+
+              <span class="lvl-tag">
+          Nv.{{pokemon.nivel}}
+        </span>
+
+            </div>
+
           </ng-container>
 
-          <div *ngIf="!(cajaActiva === 1 ? caja1[i] : caja2[i])" class="vacio-pixel"></div>
+          <div
+            *ngIf="!cajas[cajaActiva][i]"
+            class="vacio-pixel">
+
+          </div>
+
         </div>
+
       </div>
 
-      <div class="detalles-seleccion">
-        <p *ngIf="cajaActiva === 1 ? caja1[indexSeleccionado] : caja2[indexSeleccionado]; let seleccionado">
-          SELECCIONADO: <strong>{{ seleccionado.nombre }}</strong>
-        </p>
-        <p *ngIf="!(cajaActiva === 1 ? caja1[indexSeleccionado] : caja2[indexSeleccionado])">
-          SLOT VACÍO (POS: {{ indexSeleccionado + 1 }})
-        </p>
-      </div>
-    </div>
-  </div>
 
   <div class="telon-negro" [class.activo]="transicionActiva">
     <div class="mensaje-transicion" *ngIf="transicionActiva">Entrando...</div>
