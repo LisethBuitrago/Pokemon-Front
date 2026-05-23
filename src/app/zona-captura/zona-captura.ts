@@ -95,7 +95,104 @@ export class ZonaCaptura implements OnInit, OnDestroy {
 
   menuSeleccionado: number = 0;
 
-  colisiones: number[][] = [];
+  colisiones: number[][] = [
+    [
+      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+      1,
+    ],
+    [
+      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+      1,
+    ],
+    [
+      1, 1, 1, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1,
+      1,
+    ],
+    [
+      1, 1, 1, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1,
+      1,
+    ],
+    [
+      1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1,
+      1,
+    ],
+    [
+      3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1,
+      1,
+    ],
+    [
+      3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1,
+      1,
+    ],
+    [
+      1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2,
+      1,
+    ],
+    [
+      1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1,
+      1,
+    ],
+    [
+      3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 1, 1,
+      1,
+    ],
+    [
+      3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 1, 1,
+      1,
+    ],
+    [
+      1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+      1,
+    ],
+    [
+      1, 1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+      1,
+    ],
+    [
+      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+      1,
+    ],
+    [
+      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+      1,
+    ],
+    [
+      1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 4, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+      1,
+    ],
+  ];
 
   ngOnInit(): void {
     this.spriteActual =
@@ -111,77 +208,52 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   }
 
   cargarEquipoLocal() {
-    const rawData = localStorage.getItem('equipoPokemonActive');
+    const idUsuario = Number(localStorage.getItem('idUsuario')) || 1;
 
-    if (rawData) {
-      this.equipoJugador = JSON.parse(rawData);
-    } else {
-      this.equipoJugador = [
-        {
-          pokeApiId: 25,
-          apodo: 'Pikachu',
-          nivel: 20,
-          experienciaAcumulada: 0,
-          saludActual: 60,
-          saludMaxima: 60,
-          nombreAtaque1: 'Impactrueno',
-          nombreAtaque2: 'Rayo',
-          nombreAtaque3: 'Gruñido',
-          nombreAtaque4: 'Ataque Rápido',
-          estado: 'OK',
-          ataque: 55,
-          defensa: 40,
-          velocidad: 90,
-          tipos: ['ELECTRIC'],
-        },
-      ];
+    this.pokemonService.buscarPorEntrenador(idUsuario).subscribe({
+      next: (respuesta: any) => {
+        this.equipoJugador = (respuesta.body || []).map((p: any) => ({
+          ...p,
 
-      localStorage.setItem('equipoPokemonActive', JSON.stringify(this.equipoJugador));
-    }
+          apodo: p.apodo || 'Pokémon',
 
-    this.equipoJugador = this.equipoJugador.map((p: any) => ({
-      ...p,
+          nombreAtaque1: p.nombreAtaque1 || 'Placaje',
 
-      apodo: p.apodo || p.nombre || 'Pokémon',
+          nombreAtaque2: p.nombreAtaque2 || 'Gruñido',
 
-      nombreAtaque1: p.nombreAtaque1 || 'Placaje',
+          nombreAtaque3: p.nombreAtaque3 || 'Ataque Rápido',
 
-      nombreAtaque2: p.nombreAtaque2 || 'Gruñido',
+          nombreAtaque4: p.nombreAtaque4 || 'Protección',
 
-      nombreAtaque3: p.nombreAtaque3 || 'Ataque Rápido',
+          ataque: p.ataque || 15,
 
-      nombreAtaque4: p.nombreAtaque4 || 'Protección',
+          defensa: p.defensa || 15,
 
-      ataque: p.ataque || 10,
+          velocidad: p.velocidad || 15,
 
-      defensa: p.defensa || 10,
+          saludActual: p.saludActual ?? 100,
 
-      velocidad: p.velocidad || 10,
+          saludMaxima: p.saludMaxima ?? 100,
 
-      saludActual:
-        p.saludActual ??
-        p.hpActual ??
-        50,
+          estado: p.estado || 'OK',
 
-      saludMaxima:
-        p.saludMaxima ??
-        p.hpMax ??
-        50,
+          tipos: p.tipos || ['NORMAL'],
+        }));
 
-      estado: p.estado || 'OK',
+        this.pokemonActivo =
+          this.equipoJugador.find((p) => p.saludActual > 0) || this.equipoJugador[0];
 
-      tipos: p.tipos || ['NORMAL'],
-    }));
+        console.log('EQUIPO BACK:', this.equipoJugador);
 
-    const primerPokemonVivo = this.equipoJugador.find((p) => p.saludActual > 0);
+        console.log('POKEMON ACTIVO:', this.pokemonActivo);
 
-    this.pokemonActivo = primerPokemonVivo || this.equipoJugador[0];
+        this.cd.detectChanges();
+      },
 
-    console.log('EQUIPO:', this.equipoJugador);
-
-    console.log('POKEMON ACTIVO:', this.pokemonActivo);
-
-    console.log('ATAQUES:', this.obtenerAtaques(this.pokemonActivo));
+      error: (err) => {
+        console.error('ERROR CARGANDO EQUIPO:', err);
+      },
+    });
   }
 
   @HostListener('window:keydown', ['$event'])
@@ -372,11 +444,7 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   }
 
   ejecutarMovimientoAtaque(ataque: string) {
-    if (
-      !this.turnoJugador ||
-      !this.pokemonActivo ||
-      !this.pokemonSalvaje
-    ) {
+    if (!this.turnoJugador || !this.pokemonActivo || !this.pokemonSalvaje) {
       return;
     }
 
@@ -395,9 +463,8 @@ export class ZonaCaptura implements OnInit, OnDestroy {
     };
 
     this.combateService.calcularDanio(payload).subscribe({
-      next: (respuesta: any) => {
-        const danio =
-          typeof respuesta === 'number' ? respuesta : respuesta.danio || respuesta.damage || 10;
+      next: (danio: number) => {
+        console.log('DAÑO REAL:', danio);
 
         this.pokemonSalvaje.saludActual = Math.max(0, this.pokemonSalvaje.saludActual - danio);
 
@@ -450,15 +517,12 @@ export class ZonaCaptura implements OnInit, OnDestroy {
     };
 
     this.combateService.calcularDanio(payload).subscribe({
-      next: (respuesta: any) => {
-        const danio =
-          typeof respuesta === 'number' ? respuesta : respuesta.danio || respuesta.damage || 10;
+      next: (danio: number) => {
+        console.log('DAÑO REAL:', danio);
 
         this.pokemonActivo.saludActual = Math.max(0, this.pokemonActivo.saludActual - danio);
 
         this.logsBatalla.unshift(`¡Recibiste ${danio} puntos de daño!`);
-
-        localStorage.setItem('equipoPokemonActive', JSON.stringify(this.equipoJugador));
 
         this.cd.detectChanges();
 
@@ -527,45 +591,67 @@ export class ZonaCaptura implements OnInit, OnDestroy {
 
       const idUsuario = Number(localStorage.getItem('idUsuario')) || 1;
 
-      this.pokemonService
-        .capturarPokemon(
-          this.pokemonSalvaje.pokeApiId,
-          this.pokemonSalvaje.apodo,
-          this.pokemonSalvaje.nivel,
-          0,
-          this.pokemonSalvaje.saludActual,
-          this.pokemonSalvaje.saludMaxima,
-          this.pokemonSalvaje.nombreAtaque1,
-          this.pokemonSalvaje.nombreAtaque2,
-          this.pokemonSalvaje.nombreAtaque3,
-          this.pokemonSalvaje.nombreAtaque4,
-          'OK',
-          idUsuario,
-          this.pokemonSalvaje.ataque,
-          this.pokemonSalvaje.defensa,
-          this.pokemonSalvaje.velocidad,
-        )
-        .subscribe({
-          next: () => {
-            this.equipoJugador.push(this.pokemonSalvaje);
+      const pokemonCapturado: PokemonModel = {
+        pokeApiId: this.pokemonSalvaje.pokeApiId,
 
-            localStorage.setItem('equipoPokemonActive', JSON.stringify(this.equipoJugador));
+        apodo: this.pokemonSalvaje.apodo,
 
-            this.pokemonCapturadoExitosamente = true;
+        nivel: this.pokemonSalvaje.nivel,
 
-            this.logsBatalla.unshift(`¡${this.pokemonSalvaje.apodo} fue capturado exitosamente!`);
+        experienciaAcumulada: 0,
 
-            this.cd.detectChanges();
-          },
+        saludActual: this.pokemonSalvaje.saludActual,
 
-          error: () => {
-            this.logsBatalla.unshift('¡El Pokémon escapó!');
+        saludMaxima: this.pokemonSalvaje.saludMaxima,
 
-            setTimeout(() => {
-              this.ejecutarTurnoRival();
-            }, 1000);
-          },
-        });
+        nombreAtaque1: this.pokemonSalvaje.nombreAtaque1,
+
+        nombreAtaque2: this.pokemonSalvaje.nombreAtaque2,
+
+        nombreAtaque3: this.pokemonSalvaje.nombreAtaque3,
+
+        nombreAtaque4: this.pokemonSalvaje.nombreAtaque4,
+
+        idUsuarioPropietario: idUsuario,
+
+        estado: 'OK',
+
+        ataque: this.pokemonSalvaje.ataque,
+
+        defensa: this.pokemonSalvaje.defensa,
+
+        velocidad: this.pokemonSalvaje.velocidad,
+
+        tipos: this.pokemonSalvaje.tipos || ['NORMAL'],
+
+        estadoAlterado: this.pokemonSalvaje.estadoAlterado || 'NORMAL',
+      };
+
+      this.pokemonService.capturarPokemon(pokemonCapturado).subscribe({
+        next: () => {
+          this.logsBatalla.unshift(`¡${pokemonCapturado.apodo} fue capturado exitosamente!`);
+
+          this.pokemonCapturadoExitosamente = true;
+
+          this.equipoJugador.push(pokemonCapturado);
+
+          this.cd.detectChanges();
+
+          setTimeout(() => {
+            this.finalizarCombate();
+          }, 2000);
+        },
+
+        error: (err) => {
+          console.error(err);
+
+          this.logsBatalla.unshift('¡El Pokémon escapó!');
+
+          setTimeout(() => {
+            this.ejecutarTurnoRival();
+          }, 1000);
+        },
+      });
     }, 700);
   }
 
