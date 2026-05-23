@@ -17,14 +17,20 @@
     <div class="arena-combate">
 
       <div class="info-rival cuadro-retro-pequeno" *ngIf="pokemonRival">
-        <div class="nombre-nivel">{{ pokemonRival.apodo }} <span>Lv.{{ pokemonRival.nivel }}</span></div>
+        <div class="nombre-nivel">
+          {{ pokemonRival.apodo }} <span>Lv.{{ pokemonRival.nivel }}</span>
+        </div>
+
+        <div style="font-size: 8px; color: #555; text-align: right; margin-bottom: 2px;">
+          Restantes: {{ equipoRival.length - equipoRival.indexOf(pokemonRival) }} / {{ equipoRival.length }}
+        </div>
+
         <div class="barra-vida-contenedor">
           <div class="barra-vida-progreso"
                [style.width.%]="(pokemonRival.saludActual / pokemonRival.saludMaxima) * 100"></div>
         </div>
         <div class="hp-texto">{{ pokemonRival.saludActual }} / {{ pokemonRival.saludMaxima }}</div>
       </div>
-
       <div class="info-jugador cuadro-retro-pequeno" *ngIf="pokemonActivo">
         <div class="nombre-nivel">{{ pokemonActivo.apodo }} <span>Lv.{{ pokemonActivo.nivel }}</span></div>
         <div class="barra-vida-contenedor">
