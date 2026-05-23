@@ -1,7 +1,7 @@
 <div class="pantalla-gba">
 
   <ng-container *ngIf="faseActual === 'exploracion'">
-    <div class="mundo" [style.--camaraX]="camaraX + 'px'" [style.--camaraY]="camaraY + 'px'">
+    <div class="mundo" [style.left.px]="-camaraX" [style.top.px]="-camaraY">
       <img [src]="mapaGimnasio" class="imagen-mapa">
     </div>
 
@@ -78,5 +78,11 @@
     </div>
   </ng-container>
 
+  <div class="contenedor-alerta-retro" *ngIf="mostrarAlerta" (click)="cerrarAlerta()">
+    <div class="cuadro-alerta">
+      <p class="texto-alerta">{{ mensajeAlerta }}</p>
+      <span class="flecha-alerta">▼</span>
+    </div>
+  </div>
   <div class="telon-negro" [class.activo]="transicionActiva"></div>
 </div>
