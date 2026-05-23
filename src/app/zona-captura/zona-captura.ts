@@ -159,47 +159,34 @@ export class ZonaCaptura implements OnInit, OnDestroy {
     this.subFaseBatalla = fase;
   }
 
+  // ... (mantiene tus importaciones y variables iniciales)
+
   ejecutarMovimientoAtaque(ataque: string) {
-    if (!this.turnoJugador) return;
+    if (!this.turnoJugador || !this.pokemonSalvaje) return;
+
     this.logsBatalla.unshift(`¡${this.pokemonActivo.nombre} usó ${ataque}!`);
 
-    this.pokemonRival.hpActual = Math.max(0, this.pokemonRival.hpActual - 15);
+    // Daño al salvaje
+    this.pokemonSalvaje.hpActual = Math.max(0, this.pokemonSalvaje.hpActual - 15);
     this.cd.detectChanges();
 
     this.turnoJugador = false;
 
-    if (this.pokemonRival.hpActual <= 0) {
-      this.logsBatalla.unshift(`¡${this.pokemonRival.nombre} rival se debilitó! ¡Ganaste!`);
+    if (this.pokemonSalvaje.hpActual <= 0) {
+      this.logsBatalla.unshift(`¡El ${this.pokemonSalvaje.nombre} salvaje fue derrotado!`);
       setTimeout(() => this.finalizarCombate(), 2000);
     } else {
       setTimeout(() => this.ejecutarTurnoRival(), 1500);
     }
   }
 
-  actualizarEstadoPokemon(pokemon: any, nuevoEstado: string) {
-    this.pokemonService.actualizarPokemon(
-      pokemon.id,
-      pokemon.nombre,
-      pokemon.nivel,
-      0,
-      pokemon.hpActual,
-      pokemon.hpMax,
-      pokemon.ataques[0] || '',
-      pokemon.ataques[1] || '',
-      pokemon.ataques[2] || '',
-      pokemon.ataques[3] || '',
-      nuevoEstado
-    ).subscribe({
-      next: () => console.log(`Pokémon ${pokemon.nombre} actualizado a ${nuevoEstado}`),
-      error: (err) => console.error('Error al actualizar estado:', err)
-    });
-  }
-
   ejecutarTurnoRival() {
-    const ataquesRival = this.pokemonRival.ataques || ['Placaje'];
+    if (!this.pokemonSalvaje) return;
+
+    const ataquesRival = this.pokemonSalvaje.ataques || ['Placaje'];
     const ataqueAleatorio = ataquesRival[Math.floor(Math.random() * ataquesRival.length)];
 
-    this.logsBatalla.unshift(`¡${this.pokemonRival.nombre} enemigo usó ${ataqueAleatorio}!`);
+    this.logsBatalla.unshift(`¡${this.pokemonSalvaje.nombre} salvaje usó ${ataqueAleatorio}!`);
 
     this.pokemonActivo.hpActual = Math.max(0, this.pokemonActivo.hpActual - 10);
     localStorage.setItem('equipoPokemonActive', JSON.stringify(this.equipoJugador));
@@ -209,7 +196,6 @@ export class ZonaCaptura implements OnInit, OnDestroy {
       this.logsBatalla.unshift(`¡${this.pokemonActivo.nombre} se debilitó!`);
 
       this.actualizarEstadoPokemon(this.pokemonActivo, 'DEBILITADO');
-
       this.cd.detectChanges();
 
       const siguientePokemon = this.equipoJugador.find(p => p.hpActual > 0);
@@ -234,6 +220,20 @@ export class ZonaCaptura implements OnInit, OnDestroy {
       this.cambiarSubFase('menu');
       this.cd.detectChanges();
     }
+  }
+
+  actualizarEstadoPokemon(pokemon: any, nuevoEstado: string) {
+    if (!pokemon.id) return; // Validación básica
+    this.pokemonService.actualizarPokemon(
+      pokemon.id, pokemon.nombre, pokemon.nivel, 0,
+      pokemon.hpActual, pokemon.hpMax,
+      pokemon.ataques[0] || '', pokemon.ataques[1] || '',
+      pokemon.ataques[2] || '', pokemon.ataques[3] || '',
+      nuevoEstado
+    ).subscribe({
+      next: () => console.log(`Estado guardado: ${nuevoEstado}`),
+      error: (err) => console.error('Error al actualizar estado:', err)
+    });
   }
 
   lanzarPokeball() {
