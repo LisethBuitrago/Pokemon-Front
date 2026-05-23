@@ -45,10 +45,30 @@ export class UsuarioService {
 
   // ─── Endpoints solo ADMIN (requieren JWT con rol ADMINISTRADOR) ─────────────
 
-  /** Obtiene todos los usuarios. Solo ADMIN. */
+  /** Obtiene todos los usuarios. Solo ADMIN. Alias: getUsuariosAdmin() */
   getUsuarios() {
     return this.cliente.get<UsuarioModel[]>(`${this.urlbase}/usuario/mostrartodo`, {
       headers: this.authHeaders(),
+      observe: 'response',
+    });
+  }
+
+  /** Alias de getUsuarios() preservado de la rama Natalia. */
+  getUsuariosAdmin() {
+    return this.getUsuarios();
+  }
+
+  /** Busca un usuario por id. Preservado de la rama Natalia. */
+  getUsuarioPorId(id: number) {
+    return this.cliente.get<UsuarioModel>(
+      `${this.urlbase}/usuario/buscarporid?id=${id}`,
+      { headers: this.authHeaders() },
+    );
+  }
+
+  /** Lista pública de usuarios sin autenticación. Preservado de la rama Natalia. */
+  getUsuariosPublico() {
+    return this.cliente.get<UsuarioModel[]>(`${this.urlbase}/usuario/listapublica`, {
       observe: 'response',
     });
   }
@@ -80,7 +100,7 @@ export class UsuarioService {
   /**
    * Crea un nuevo usuario (desde el panel admin).
    * Envía el body como JSON — el controller lo recibe con @RequestBody.
-   * Solo ADMIN.
+   * Solo ADMIN. Alias: adminCrearUsuario()
    */
   crearUsuario(usuario: Partial<UsuarioModel> & { contrasenia: string }) {
     return this.cliente.post(
@@ -90,9 +110,15 @@ export class UsuarioService {
     );
   }
 
+  /** Alias de crearUsuario() preservado de la rama Natalia. */
+  adminCrearUsuario(usuario: UsuarioModel) {
+    return this.crearUsuario(usuario as Partial<UsuarioModel> & { contrasenia: string });
+  }
+
   /**
    * Actualiza un usuario existente. Solo ADMIN.
    * El id debe venir dentro del objeto usuario.
+   * Alias: adminActualizarUsuario()
    */
   actualizarUsuario(usuario: UsuarioModel & { contrasenia?: string }) {
     return this.cliente.put(
@@ -102,7 +128,12 @@ export class UsuarioService {
     );
   }
 
-  /** Elimina un usuario por id. Solo ADMIN. */
+  /** Alias de actualizarUsuario() preservado de la rama Natalia. */
+  adminActualizarUsuario(usuario: UsuarioModel) {
+    return this.actualizarUsuario(usuario);
+  }
+
+  /** Elimina un usuario por id. Solo ADMIN. Preservado de main_copy. */
   eliminarUsuario(id: number) {
     return this.cliente.delete(`${this.urlbase}/usuario/eliminar?id=${id}`, {
       headers: this.authHeaders(),

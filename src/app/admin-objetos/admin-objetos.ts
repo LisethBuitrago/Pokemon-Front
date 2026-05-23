@@ -1,5 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
+import { InventarioService } from '../services/inventario.service';
+import { InventarioModel } from '../models/inventario.model';
 
 @Component({
   selector: 'app-admin-objetos',
@@ -7,47 +9,59 @@ import { Router } from '@angular/router';
   templateUrl: './admin-objetos.html',
   styleUrl: './admin-objetos.css'
 })
-export class AdminObjetos {
+export class AdminObjetos implements OnInit {
   private router = inject(Router);
+  private invService = inject(InventarioService);
+  private cdr = inject(ChangeDetectorRef); // Inyección para forzar actualización
 
   textoBusqueda: string = '';
-  objetoSeleccionado: string = 'I-004'; // Master Ball por defecto
+  objetoSeleccionado: number | null = null;
+  listaObjetos: InventarioModel[] = [];
 
-  // Datos de prueba para el inventario
-  listaObjetos = [
-    { id: 'I-001', nombre: 'POKÉ BALL', categorias: ['ESFÉRICO', 'CAPTURA'] },
-    { id: 'I-002', nombre: 'SUPER BALL', categorias: ['ESFÉRICO', 'CAPTURA'] },
-    { id: 'I-003', nombre: 'ULTRA BALL', categorias: ['ESFÉRICO', 'CAPTURA'] },
-    { id: 'I-004', nombre: 'MASTER BALL', categorias: ['ESFÉRICO', 'CAPTURA'] },
-    { id: 'I-005', nombre: 'POCIÓN', categorias: ['CURACIÓN', 'SALUD'] },
-    { id: 'I-006', nombre: 'SUPERPOCIÓN', categorias: ['CURACIÓN', 'SALUD'] },
-    { id: 'I-007', nombre: 'REVIVIR', categorias: ['CURACIÓN', 'ESTADO'] },
-    { id: 'I-008', nombre: 'PIEDRA FUEGO', categorias: ['EVOLUTIVO', 'FUEGO'] },
-  ];
+  ngOnInit() {
+    this.cargarCatalogo();
+  }
 
-  // Buscador dinámico
+  cargarCatalogo() {
+    // Si ya tienes la lógica de caché en el servicio, esto será instantáneo
+    this.invService.listarCatalogo().subscribe({
+      next: (data) => {
+        this.listaObjetos = data || [];
+        this.cdr.detectChanges(); // Fuerza a Angular a pintar los datos inmediatamente
+      },
+      error: (err) => {
+        console.error("DEBUG: Error al cargar:", err);
+      }
+    });
+  }
+
   get listaFiltrada() {
+    if (!this.listaObjetos || this.listaObjetos.length === 0) return [];
+
+    const busqueda = this.textoBusqueda.toLowerCase();
+
     return this.listaObjetos.filter(obj =>
-      obj.nombre.toLowerCase().includes(this.textoBusqueda.toLowerCase()) ||
-      obj.id.includes(this.textoBusqueda)
+      (obj.nombre && obj.nombre.toLowerCase().includes(busqueda)) ||
+      (obj.id && obj.id.toString().includes(busqueda))
     );
   }
 
-  seleccionarObjeto(id: string) {
+  seleccionarObjeto(id: number) {
     this.objetoSeleccionado = id;
   }
 
-  // Navegación
   irAPokemon() { this.router.navigate(['/admin-pokemon']); }
   irAAtaques() { this.router.navigate(['/admin-ataques']); }
   irAObjetos() { this.router.navigate(['/admin-objetos']); }
   irAEntrenadores() { this.router.navigate(['/admin-entrenadores']); }
 
-  cerrarSesion() {
-    this.router.navigate(['/login-administrador']);
-  }
+  cerrarSesion() { this.router.navigate(['/login-administrador']); }
 
   aceptar() {
-    alert(`Gestionando objeto: ${this.objetoSeleccionado}`);
+    if (this.objetoSeleccionado) {
+      alert(`Gestionando objeto con ID: ${this.objetoSeleccionado}`);
+    } else {
+      alert("Por favor, selecciona un objeto primero.");
+    }
   }
 }
