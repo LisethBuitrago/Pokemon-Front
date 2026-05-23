@@ -417,7 +417,6 @@ export class MapaPrincipal implements OnInit, OnDestroy {
 
   iniciarTransicionMapa(filaDestino: number, colDestino: number) {
     if (this.transicionActiva) return;
-
     this.transicionActiva = true;
 
     setTimeout(() => {
@@ -428,9 +427,10 @@ export class MapaPrincipal implements OnInit, OnDestroy {
       } else if (filaDestino === 0 && (colDestino === 15 || colDestino === 16)) {
         this.router.navigate(['/zona-captura']);
       } else if (filaDestino === 15 && colDestino === 9) {
-        console.log('ENTRANDO AL GIMNASIO');
-
         this.router.navigate(['/zona-gimnasio']);
+      } else if (filaDestino === 10 && colDestino === 19) {
+        this.router.navigate(['/tienda']);
+
       } else {
         if (this.pY < 100) {
           this.pX = 544;
@@ -438,12 +438,8 @@ export class MapaPrincipal implements OnInit, OnDestroy {
         } else {
           this.pY += this.paso;
         }
-
         this.actualizarPosicion();
-
-        setTimeout(() => {
-          this.transicionActiva = false;
-        }, 500);
+        setTimeout(() => { this.transicionActiva = false; }, 500);
       }
     }, 1000);
   }
