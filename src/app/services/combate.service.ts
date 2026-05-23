@@ -23,16 +23,17 @@ export class CombateService {
   }
 
   calcularDanio(payload: any) {
-    const token = localStorage.getItem('token');
 
-    console.log('TOKEN ENVIADO:', token);
+    const token = localStorage.getItem('token');
 
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`,
     });
 
-    return this.cliente.post<number>(`${this.urlbase}/calcular-danio`, payload, {
-      headers,
-    });
+    return this.cliente.post<number>(
+      `${this.urlbase}/calcular-danio`,
+      payload,
+      { headers }
+    );
   }
 }

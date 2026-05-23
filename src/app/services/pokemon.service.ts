@@ -19,15 +19,22 @@ export class PokemonService {
 
   private obtenerCabecerasUsuario(): HttpHeaders {
     const token = localStorage.getItem('token');
-    if (!token) throw new Error('No hay token en localStorage');
-    return new HttpHeaders({ Authorization: `Bearer ${token}` });
+
+    if (!token) {
+      throw new Error('No hay token en localStorage');
+    }
+
+    return new HttpHeaders({
+      Authorization: `Bearer ${token}`,
+    });
   }
 
   obtenerPorId(id: number): Observable<any> {
     const params = new HttpParams().set('id', id.toString());
+
     return this.cliente.get(this.urlbase + '/pokemon/buscarporid', {
       headers: this.obtenerCabecerasAdmin(),
-      params: params,
+      params,
       observe: 'response',
     });
   }
@@ -71,6 +78,7 @@ export class PokemonService {
       .set('nombreAtaque3', at3)
       .set('nombreAtaque4', at4)
       .set('estado', estado);
+
     return this.cliente.put(this.urlbase + '/pokemon/actualizar', null, {
       headers: this.obtenerCabecerasAdmin(),
       params,
@@ -88,14 +96,20 @@ export class PokemonService {
   buscarPorEntrenador(idUsuarioPropietario: number) {
     return this.cliente.get<PokemonModel[]>(
       this.urlbase + '/pokemon/buscarporentrenador?idUsuarioPropietario=' + idUsuarioPropietario,
-      { headers: this.obtenerCabecerasUsuario(), observe: 'response' },
+      {
+        headers: this.obtenerCabecerasUsuario(),
+        observe: 'response',
+      },
     );
   }
 
   buscarPorApodo(apodo: string) {
     return this.cliente.get<PokemonModel[]>(
       this.urlbase + '/pokemon/buscarporapodo?apodo=' + encodeURIComponent(apodo),
-      { headers: this.obtenerCabecerasAdmin(), observe: 'response' },
+      {
+        headers: this.obtenerCabecerasAdmin(),
+        observe: 'response',
+      },
     );
   }
 
@@ -105,12 +119,14 @@ export class PokemonService {
       observe: 'response',
     });
   }
+
   getSpriteAtras(id: number) {
     return this.cliente.get<SpriteItemModel>(this.urlbase + '/pokemon/' + id + '/sprites/back', {
       headers: this.obtenerCabecerasAdmin(),
       observe: 'response',
     });
   }
+
   getGrito(id: number) {
     return this.cliente.get<GritoPokemonModel>(this.urlbase + '/pokemon/' + id + '/grito', {
       headers: this.obtenerCabecerasAdmin(),
@@ -121,13 +137,19 @@ export class PokemonService {
   obtenerHistoriaTraducida(id: number, idioma: string) {
     return this.cliente.get(
       this.urlbase + '/pokemon/' + id + '/historia?idioma=' + encodeURIComponent(idioma),
-      { headers: this.obtenerCabecerasAdmin(), observe: 'response', responseType: 'text' },
+      {
+        headers: this.obtenerCabecerasAdmin(),
+        observe: 'response',
+        responseType: 'text',
+      },
     );
   }
 
   elegirStarter(tipo: string) {
     return this.cliente.post(this.urlbase + '/pokemon/starter?tipo=' + tipo, null, {
-      headers: new HttpHeaders({ Authorization: 'Bearer ' + localStorage.getItem('token') }),
+      headers: new HttpHeaders({
+        Authorization: 'Bearer ' + localStorage.getItem('token'),
+      }),
       responseType: 'text',
     });
   }
@@ -139,43 +161,9 @@ export class PokemonService {
     });
   }
 
-  capturarPokemon(
-    pokeApiId: number,
-    apodo: string,
-    nivel: number,
-    exp: number,
-    hpA: number,
-    hpM: number,
-    at1: string,
-    at2: string,
-    at3: string,
-    at4: string,
-    estado: string,
-    idUsuario: number,
-    ataque: number,
-    defensa: number,
-    velocidad: number
-  ) {
-    const params = new HttpParams()
-      .set('pokeApiId', pokeApiId.toString())
-      .set('apodo', apodo)
-      .set('nivel', nivel.toString())
-      .set('experienciaAcumulada', exp.toString())
-      .set('saludActual', hpA.toString())
-      .set('saludMaxima', hpM.toString())
-      .set('nombreAtaque1', at1)
-      .set('nombreAtaque2', at2)
-      .set('nombreAtaque3', at3)
-      .set('nombreAtaque4', at4)
-      .set('idUsuarioPropietario', idUsuario.toString())
-      .set('estado', estado)
-      .set('ataque', ataque.toString())
-      .set('defensa', defensa.toString())
-      .set('velocidad', velocidad.toString());
-
-    return this.cliente.post(this.urlbase + '/pokemon/capturar', null, {
+  capturarPokemon(pokemon: PokemonModel) {
+    return this.cliente.post(this.urlbase + '/pokemon/capturar', pokemon, {
       headers: this.obtenerCabecerasUsuario(),
-      params: params,
       responseType: 'text',
     });
   }
@@ -186,7 +174,7 @@ export class PokemonService {
     });
   }
 
-   mostrarTodosAdmin(): Observable<any> {
+  mostrarTodosAdmin(): Observable<any> {
     return this.cliente.get<any[]>(this.urlbase + '/pokemon/admin/todos', {
       headers: this.obtenerCabecerasAdmin(),
       observe: 'response',
@@ -196,29 +184,38 @@ export class PokemonService {
   obtenerEspecieAdmin(pokeApiId: number): Observable<any> {
     return this.cliente.get(`${this.urlbase}/pokemon/admin/especie/${pokeApiId}`, {
       headers: this.obtenerCabecerasAdmin(),
-      observe: 'response'
+      observe: 'response',
     });
   }
 
   getSpriteFrenteAdmin(pokeApiId: number): Observable<any> {
-    return this.cliente.get<SpriteItemModel>(`${this.urlbase}/pokemon/admin/especie/${pokeApiId}/sprites/front`, {
-      headers: this.obtenerCabecerasAdmin(),
-      observe: 'response'
-    });
+    return this.cliente.get<SpriteItemModel>(
+      `${this.urlbase}/pokemon/admin/especie/${pokeApiId}/sprites/front`,
+      {
+        headers: this.obtenerCabecerasAdmin(),
+        observe: 'response',
+      },
+    );
   }
 
   getGritoAdmin(pokeApiId: number): Observable<any> {
-    return this.cliente.get<GritoPokemonModel>(`${this.urlbase}/pokemon/admin/especie/${pokeApiId}/grito`, {
-      headers: this.obtenerCabecerasAdmin(),
-      observe: 'response'
-    });
+    return this.cliente.get<GritoPokemonModel>(
+      `${this.urlbase}/pokemon/admin/especie/${pokeApiId}/grito`,
+      {
+        headers: this.obtenerCabecerasAdmin(),
+        observe: 'response',
+      },
+    );
   }
+
   actualizarConfiguracion(pokemon: any) {
     const token = localStorage.getItem('token');
-    console.log("Token enviado en el servicio:", token);
 
     const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
-    return this.cliente.put(`${this.urlbase}/pokemon/actualizar-configuracion`, pokemon, { headers });
+
+    return this.cliente.put(`${this.urlbase}/pokemon/actualizar-configuracion`, pokemon, {
+      headers,
+    });
   }
 
   public get clienteHttp() {
