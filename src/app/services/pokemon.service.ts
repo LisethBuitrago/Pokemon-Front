@@ -88,7 +88,7 @@ export class PokemonService {
   buscarPorEntrenador(idUsuarioPropietario: number) {
     return this.cliente.get<PokemonModel[]>(
       this.urlbase + '/pokemon/buscarporentrenador?idUsuarioPropietario=' + idUsuarioPropietario,
-      { headers: this.obtenerCabecerasAdmin(), observe: 'response' },
+      { headers: this.obtenerCabecerasUsuario(), observe: 'response' },
     );
   }
 
