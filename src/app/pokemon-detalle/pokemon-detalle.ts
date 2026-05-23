@@ -65,14 +65,23 @@ export class PokemonDetalle implements OnInit {
   actualizar() {
     if (!this.pokemon) return;
 
-    console.log("Aplicando configuración global...", this.pokemon);
+    // Mapeamos los campos de tu pantalla al DTO que espera el back
+    const dataEnvio = {
+      pokeApiId: this.pokemon.pokeApiId,
+      apodo: this.pokemon.nombreEspecie,
+      nivel: this.pokemon.nivelBase,
+      estado: this.pokemon.estadoEspecie,
+      // ... agrega los demás campos necesarios
+    };
 
-    // Aquí puedes implementar la llamada al método de actualización de catálogo si la creas en el back.
-    // Por ahora, simulamos la acción exitosa según lo solicitado.
-    alert(`¡Configuración global guardada con éxito para ${this.pokemon.nombreEspecie}!`);
-    this.volver();
+    this.pokemonService.actualizarConfiguracion(dataEnvio).subscribe({
+      next: () => {
+        alert("¡Configuración global guardada con éxito!");
+        this.volver();
+      },
+      error: (err) => alert("Error al guardar: " + err.message)
+    });
   }
-
   desactivar() {
     if (!this.pokemon) return;
 
@@ -90,4 +99,5 @@ export class PokemonDetalle implements OnInit {
       });
     }
   }
+
 }
