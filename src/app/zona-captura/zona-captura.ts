@@ -16,6 +16,7 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   private usuarioService = inject(UsuarioService);
   private cd = inject(ChangeDetectorRef);
   private pokemonService = inject(PokemonService);
+  private combateService = inject(CombateService);
 
   pokeball: string = '/pokeball.png';
   faseActual: 'exploracion' | 'batalla' = 'exploracion';
@@ -188,87 +189,103 @@ export class ZonaCaptura implements OnInit, OnDestroy {
     this.subFaseBatalla = fase;
   }
 
+  calcularDanio(atacante: any, defensor: any): number {
+    const nivel = atacante.nivel || 10;
+    const atk = atacante.estadisticas?.ataque || 20;
+    const def = defensor.estadisticas?.defensa || 20;
+    const poderAtaque = 50;
+
+    let danio = Math.floor((((2 * nivel / 5 + 2) * poderAtaque * (atk / def)) / 50) + 2);
+    const aleatorio = Math.random() * (1 - 0.85) + 0.85;
+    return Math.floor(danio * aleatorio);
+  }
+
   ejecutarMovimientoAtaque(ataque: string) {
     if (!this.turnoJugador || !this.pokemonSalvaje || !this.pokemonActivo) return;
 
     this.logsBatalla.unshift(`¡${this.pokemonActivo.nombre} usó ${ataque}!`);
 
-    const atk = this.pokemonActivo.estadisticas?.ataque || 20;
-    const def = this.pokemonSalvaje.estadisticas?.defensa || 20;
-    const nivel = this.pokemonActivo.nivel || 10;
+    const payload = {
+      nivel: this.pokemonActivo.nivel,
+      atk: this.pokemonActivo.estadisticas.ataque,
+      def: this.pokemonSalvaje.estadisticas.defensa,
+      tipoAtk: this.pokemonActivo.tipo || 'normal',
+      tipoDef: this.pokemonSalvaje.tipo || 'normal'
+    };
 
-    let danio = Math.floor((((2 * nivel / 5 + 2) * atk * 50 / def) / 50) + 2);
-    this.pokemonSalvaje.hpActual = Math.max(0, this.pokemonSalvaje.hpActual - danio);
+    this.combateService.calcularDanio(payload).subscribe({
+      next: (danio) => {
+        this.pokemonSalvaje.hpActual = Math.max(0, this.pokemonSalvaje.hpActual - danio);
+        this.logsBatalla.unshift(`¡Hiciste ${danio} puntos de daño!`);
+        this.cd.detectChanges();
 
-    this.cd.detectChanges();
-    this.turnoJugador = false;
+        this.turnoJugador = false;
 
-    if (this.pokemonSalvaje.hpActual <= 0) {
-      this.logsBatalla.unshift(`¡El ${this.pokemonSalvaje.nombre} fue derrotado!`);
-      setTimeout(() => this.finalizarCombate(), 2000);
-    } else {
-      setTimeout(() => this.ejecutarTurnoRival(), 1500);
-    }
+        if (this.pokemonSalvaje.hpActual <= 0) {
+          this.logsBatalla.unshift(`¡El ${this.pokemonSalvaje.nombre} fue derrotado!`);
+          setTimeout(() => this.finalizarCombate(), 2000);
+        } else {
+          setTimeout(() => this.ejecutarTurnoRival(), 1500);
+        }
+      },
+      error: (err) => {
+        console.error("Error al calcular daño:", err);
+        this.pokemonSalvaje.hpActual -= 10;
+        this.cd.detectChanges();
+        this.turnoJugador = false;
+        setTimeout(() => this.ejecutarTurnoRival(), 1500);
+      }
+    });
   }
 
   ejecutarTurnoRival() {
     if (!this.pokemonSalvaje || !this.pokemonActivo) return;
 
-    if (this.pokemonSalvaje.estado === 'QUEMADO' || this.pokemonSalvaje.estado === 'ENVENENADO') {
-      const danioEstado = Math.max(1, Math.floor(this.pokemonSalvaje.hpMax / 8));
-      this.pokemonSalvaje.hpActual = Math.max(0, this.pokemonSalvaje.hpActual - danioEstado);
-      this.logsBatalla.unshift(`El ${this.pokemonSalvaje.nombre} salvaje sufre por su estado (${this.pokemonSalvaje.estado}).`);
-      this.cd.detectChanges();
+    const payloadRival = {
+      nivel: this.pokemonSalvaje.nivel,
+      atk: this.pokemonSalvaje.estadisticas.ataque,
+      def: this.pokemonActivo.estadisticas.defensa,
+      tipoAtk: this.pokemonSalvaje.tipo || 'normal',
+      tipoDef: this.pokemonActivo.tipo || 'normal'
+    };
 
-      if (this.pokemonSalvaje.hpActual <= 0) {
-        this.logsBatalla.unshift(`¡El ${this.pokemonSalvaje.nombre} salvaje se debilitó por su estado!`);
-        setTimeout(() => this.finalizarCombate(), 2000);
-        return;
-      }
-    }
+    this.pokemonService.cliente.post<number>('http://localhost:8080/combate/calcular-danio', payloadRival)
+      .subscribe((danioRecibido) => {
+        this.pokemonActivo.hpActual = Math.max(0, this.pokemonActivo.hpActual - danioRecibido);
+        this.logsBatalla.unshift(`¡Recibiste ${danioRecibido} puntos de daño!`);
+        localStorage.setItem('equipoPokemonActive', JSON.stringify(this.equipoJugador));
+        this.cd.detectChanges();
 
-    const ataquesRival = this.pokemonSalvaje.ataques || ['Placaje'];
-    const ataqueAleatorio = ataquesRival[Math.floor(Math.random() * ataquesRival.length)];
+        if (this.pokemonActivo.hpActual <= 0) {
+          this.procesarDebilitamiento();
+        } else {
+          this.turnoJugador = true;
+          this.cd.detectChanges();
+        }
+      });
+  }
 
-    this.logsBatalla.unshift(`¡${this.pokemonSalvaje.nombre} salvaje usó ${ataqueAleatorio}!`);
-
-    // FÓRMULA DE DAÑO DEL RIVAL HACIA TI
-    const atkRival = this.pokemonSalvaje.estadisticas?.ataque || 20;
-    const defTuya = this.pokemonActivo.estadisticas?.defensa || 20;
-    const nivelRival = this.pokemonSalvaje.nivel || 10;
-    let danioRecibido = Math.floor((((2 * nivelRival / 5 + 2) * atkRival * 50 / defTuya) / 50) + 2);
-
-    this.pokemonActivo.hpActual = Math.max(0, this.pokemonActivo.hpActual - danioRecibido);
-    localStorage.setItem('equipoPokemonActive', JSON.stringify(this.equipoJugador));
+  procesarDebilitamiento() {
+    this.logsBatalla.unshift(`¡${this.pokemonActivo.nombre} se debilitó!`);
+    this.actualizarEstadoPokemon(this.pokemonActivo, 'DEBILITADO');
     this.cd.detectChanges();
 
-    if (this.pokemonActivo.hpActual <= 0) {
-      this.logsBatalla.unshift(`¡${this.pokemonActivo.nombre} se debilitó!`);
+    const siguientePokemon = this.equipoJugador.find(p => p.hpActual > 0);
 
-      this.actualizarEstadoPokemon(this.pokemonActivo, 'DEBILITADO');
-      this.cd.detectChanges();
-
-      const siguientePokemon = this.equipoJugador.find(p => p.hpActual > 0);
-
-      if (siguientePokemon) {
-        setTimeout(() => {
-          this.pokemonActivo = siguientePokemon;
-          this.logsBatalla.unshift(`¡Adelante, ${this.pokemonActivo.nombre}!`);
-          this.turnoJugador = true;
-          this.cambiarSubFase('menu');
-          this.cd.detectChanges();
-        }, 1500);
-      } else {
-        setTimeout(() => {
-          this.logsBatalla.unshift(`¡No te quedan Pokémon! Has perdido.`);
-          this.cd.detectChanges();
-          setTimeout(() => this.finalizarCombate(), 2000);
-        }, 1500);
-      }
+    if (siguientePokemon) {
+      setTimeout(() => {
+        this.pokemonActivo = siguientePokemon;
+        this.logsBatalla.unshift(`¡Adelante, ${this.pokemonActivo.nombre}!`);
+        this.turnoJugador = true;
+        this.cambiarSubFase('menu');
+        this.cd.detectChanges();
+      }, 1500);
     } else {
-      this.turnoJugador = true;
-      this.cambiarSubFase('menu');
-      this.cd.detectChanges();
+      setTimeout(() => {
+        this.logsBatalla.unshift(`¡No te quedan Pokémon! Has perdido.`);
+        this.cd.detectChanges();
+        setTimeout(() => this.finalizarCombate(), 2000);
+      }, 1500);
     }
   }
 
@@ -330,14 +347,31 @@ export class ZonaCaptura implements OnInit, OnDestroy {
 
   finalizarCombate() {
     this.transicionOscura = true;
+
+    const expGanada = (this.pokemonSalvaje.nivel * 10);
+    const dineroGanado = (this.pokemonSalvaje.nivel * 5);
+    this.pokemonActivo.experiencia = (this.pokemonActivo.experiencia || 0) + expGanada;
+
+    if (this.pokemonActivo.experiencia >= 100) {
+      this.pokemonActivo.nivel += 1;
+      this.pokemonActivo.experiencia -= 100;
+      this.logsBatalla.unshift(`¡${this.pokemonActivo.nombre} subió al nivel ${this.pokemonActivo.nivel}!`);
+    }
+
+    this.actualizarPokemon(this.pokemonActivo, 'OK');
+
+    const dineroActual = Number(localStorage.getItem('dinero') || 0);
+    localStorage.setItem('dinero', (dineroActual + dineroGanado).toString());
+
+    this.logsBatalla.unshift(`¡Ganaste ${expGanada} EXP y $${dineroGanado}!`);
     this.cd.detectChanges();
+
     setTimeout(() => {
       this.faseActual = 'exploracion';
       this.pokemonSalvaje = null;
-      this.pokemonCapturadoExitosamente = false;
       this.transicionOscura = false;
       this.cd.detectChanges();
-    }, 500);
+    }, 2000);
   }
 
   iniciarMovimientoCelular(tecla: string) { this.intervaloCelular = setInterval(() => this.procesarDireccion(tecla), this.velocidadPaso); }

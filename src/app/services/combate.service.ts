@@ -31,4 +31,11 @@ export class CombateService {
       { observe: 'response' }
     );
   }
+
+  calcularDanio(data: {nivel: number, atk: number, def: number, tipoAtk: string, tipoDef: string}) {
+    return this.cliente.post<number>(
+      `${this.urlbase}/calcular-danio`,
+      data
+    );
+  }
 }
