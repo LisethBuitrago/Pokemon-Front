@@ -12,6 +12,8 @@ export class Tienda implements OnInit, OnDestroy {
   private router = inject(Router);
   private juegoService = inject(JuegoService);
 
+  private musicaTienda = new Audio();
+
   imgTienda = 'tienda.png';
   spritePersonajeMujer = "https://res.cloudinary.com/dqmacbgi6/image/upload/f_auto,q_auto/green_manga_by_miused_dfz6h8l_ntt5ih";
   spritePersonajeHombre = "https://res.cloudinary.com/dqmacbgi6/image/upload/f_auto,q_auto/overworld_sprite_template_for_pokemon_games_by_cynthiacelestic_d8h0v36_cpg5j4";
@@ -169,8 +171,8 @@ export class Tienda implements OnInit, OnDestroy {
     { x:  590, y:   11, ancho:   40, alto:  380 },
   ];
 
-  zonaSalida    = { x: 174, y: 387, ancho:  88, alto: 25 };
-  zonaDependiente = { x: 153, y:   2, ancho:  82, alto:  160 };
+  zonaSalida      = { x: 174, y: 387, ancho:  88, alto: 25 };
+  zonaDependiente = { x: 153, y:   2, ancho:  82, alto: 160 };
 
   yaSaludoDependiente = false;
 
@@ -184,10 +186,18 @@ export class Tienda implements OnInit, OnDestroy {
 
     this.actualizarPosicion();
     this.actualizarSprite();
+
+    this.musicaTienda.src = 'tienda.mp3';
+    this.musicaTienda.loop = true;
+    this.musicaTienda.volume = 0.1;
+    this.musicaTienda.load();
+    this.musicaTienda.play().catch(error => console.log('Esperando interacción:', error));
   }
 
   ngOnDestroy() {
     this.detenerMovimiento();
+    this.musicaTienda.pause();
+    this.musicaTienda.currentTime = 0;
   }
 
   @HostListener('window:keydown', ['$event'])
@@ -284,7 +294,6 @@ export class Tienda implements OnInit, OnDestroy {
     this.estadoDialogo = 'menu_principal';
   }
 
-
   elegirMenuPrincipal(opcion: string) {
     if (opcion === 'comprar') {
       this.mostrarMenuPrincipal = false;
@@ -299,7 +308,7 @@ export class Tienda implements OnInit, OnDestroy {
 
   clickDialogo() {
     if (this.estadoDialogo === 'confirmar_total') {
-      this.textoDialogoActual = '¡Aquí tienes! Muchas gracias por tu compra. 😊';
+      this.textoDialogoActual = '¡Aquí tienes! Muchas gracias por tu compra.';
       this.estadoDialogo = 'fin_compra';
     } else if (this.estadoDialogo === 'fin_compra') {
       this.cerrarTodo();
@@ -340,9 +349,7 @@ export class Tienda implements OnInit, OnDestroy {
       return;
     }
 
-    if (nuevo >= totalOpciones) {
-      return;
-    }
+    if (nuevo >= totalOpciones) return;
 
     const esUltimoProductoVisible = nuevo === this.productosVisibles.length - 1;
     const hayMasAbajo = this.scrollOffset + this.maxVisibles < this.productos.length;
@@ -379,7 +386,6 @@ export class Tienda implements OnInit, OnDestroy {
   }
 
   confirmarCantidad() {
-    // ── VENTA ──
     if (this.estadoDialogo === 'seleccion_cantidad_venta') {
       const item = this.productoEnVenta;
       if (!item) return;
@@ -439,7 +445,7 @@ export class Tienda implements OnInit, OnDestroy {
       const inv = this.inventario.find(i => i.id === item.id);
       if (inv) inv.cantidad -= this.cantidadSeleccionada;
       this.dinero += total;
-      this.textoDialogoActual = `¡Trato hecho! Aquí tienes ${total.toLocaleString()}₽. ¡Gracias! 😊`;
+      this.textoDialogoActual = `¡Trato hecho! Aquí tienes ${total.toLocaleString()}₽. ¡Gracias!`;
       this.estadoDialogo = 'fin_venta';
     } else {
       this.dialogoVisible = false;
@@ -534,7 +540,7 @@ export class Tienda implements OnInit, OnDestroy {
       return;
     }
   }
-  
+
   iniciarMovimientoCelular(direccion: string) {
     if (this.direccionActual === direccion || this.transicionActiva || this.dialogoVisible || this.mostrarMenuPrincipal || this.mostrarPantallaCompra || this.mostrarPantallaVenta) return;
     this.direccionActual = direccion;
@@ -597,13 +603,11 @@ export class Tienda implements OnInit, OnDestroy {
         setTimeout(() => { this.router.navigate(['/mapa-principal']); }, 800);
       }
     } else if (this.estaPisando(this.pX, this.pY, this.zonaDependiente)) {
-      // Solo iniciar conversación si aún no saludó en esta visita
       if (!this.yaSaludoDependiente && this.estadoDialogo === 'ninguno' && !this.dialogoVisible && !this.mostrarMenuPrincipal && !this.mostrarPantallaCompra) {
         this.yaSaludoDependiente = true;
         this.iniciarConversacionDependiente();
       }
     } else {
-      // El jugador se alejó → resetear flag para que salude de nuevo al volver
       if (this.yaSaludoDependiente && this.estadoDialogo === 'ninguno') {
         this.yaSaludoDependiente = false;
       }
