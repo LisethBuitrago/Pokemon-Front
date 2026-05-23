@@ -172,10 +172,6 @@ export class ZonaCaptura implements OnInit, OnDestroy {
         this.pokemonActivo =
           this.equipoJugador.find((p) => p.saludActual > 0) || this.equipoJugador[0];
 
-        console.log('EQUIPO BACK:', this.equipoJugador);
-
-        console.log('POKEMON ACTIVO:', this.pokemonActivo);
-
         this.cd.detectChanges();
       },
 
@@ -270,8 +266,6 @@ export class ZonaCaptura implements OnInit, OnDestroy {
       next: (respuesta) => {
         const data = respuesta.body;
 
-        console.log('DATA POKEAPI:', data);
-
         let ataques = ['Placaje'];
 
         if (data.listaMovimientos?.length > 0) {
@@ -344,8 +338,6 @@ export class ZonaCaptura implements OnInit, OnDestroy {
           estadoAlterado: 'NORMAL',
         };
 
-        console.log('POKEMON SALVAJE FINAL:', this.pokemonSalvaje);
-
         if (!this.pokemonActivo) {
           this.cargarEquipoLocal();
         }
@@ -360,13 +352,6 @@ export class ZonaCaptura implements OnInit, OnDestroy {
           `¡Un ${this.pokemonSalvaje.apodo} salvaje apareció!`,
           `¡Adelante, ${this.pokemonActivo?.apodo || 'Pokémon'}!`,
         ];
-
-        console.log('POKEMON ACTIVO:', this.pokemonActivo);
-
-        console.log(
-          'ATAQUES JUGADOR:',
-          this.obtenerAtaques(this.pokemonActivo),
-        );
 
         this.estaMoviendose = false;
 
@@ -419,12 +404,8 @@ export class ZonaCaptura implements OnInit, OnDestroy {
 
     this.combateService.calcularDanio(payload).subscribe({
       next: (danio: number) => {
-        console.log('DAÑO REAL:', danio);
-
         this.pokemonSalvaje.saludActual = Math.max(0, this.pokemonSalvaje.saludActual - danio);
-
         this.logsBatalla.unshift(`¡Hiciste ${danio} puntos de daño!`);
-
         this.cd.detectChanges();
 
         if (this.pokemonSalvaje.saludActual <= 0) {
@@ -473,12 +454,8 @@ export class ZonaCaptura implements OnInit, OnDestroy {
 
     this.combateService.calcularDanio(payload).subscribe({
       next: (danio: number) => {
-        console.log('DAÑO REAL:', danio);
-
         this.pokemonActivo.saludActual = Math.max(0, this.pokemonActivo.saludActual - danio);
-
         this.logsBatalla.unshift(`¡Recibiste ${danio} puntos de daño!`);
-
         this.cd.detectChanges();
 
         if (this.pokemonActivo.saludActual <= 0) {
@@ -581,9 +558,6 @@ export class ZonaCaptura implements OnInit, OnDestroy {
 
         estadoAlterado: this.pokemonSalvaje.estadoAlterado || 'NORMAL',
       };
-
-      console.log('POKEMON CAPTURADO:', pokemonCapturado);
-      console.log(JSON.stringify(pokemonCapturado, null, 2));
 
       this.pokemonService.capturarPokemon(pokemonCapturado).subscribe({
         next: () => {
