@@ -286,46 +286,43 @@ export class CentroPokemon implements OnInit, OnDestroy {
       const sonidoCurar = new Audio('curarpokemon.mp3');
       sonidoCurar.play().catch(err => console.log("Sonido omitido por el navegador"));
 
-      // Obtenemos el ID del usuario logueado (como lo haces en zona-captura)
       const idUsuario = Number(localStorage.getItem('idUsuario')) || 1;
 
-      // 1. LLAMAMOS A LA BASE DE DATOS PARA TRAER TODOS LOS POKÉMON DEL JUGADOR
       this.pokemonService.buscarPorEntrenador(idUsuario).subscribe({
         next: (respuesta) => {
-          // Aquí están TODOS tus Pokémon reales de la BD
           let equipoPokemon = respuesta.body || [];
 
           if (equipoPokemon.length > 0) {
+            console.log("ANTES DE CURAR:", JSON.parse(JSON.stringify(equipoPokemon)));
 
-            console.log(`🚨 ANTES DE CURAR (Desde BD, Total: ${equipoPokemon.length}):`, JSON.parse(JSON.stringify(equipoPokemon)));
-
-            // 2. Extraer los IDs
             const idsParaCurar = equipoPokemon
               .filter((p: any) => p.id)
               .map((p: any) => p.id);
 
-            // 3. Mandar a curar al backend
             if (idsParaCurar.length > 0) {
               this.centroPokemonService.curarEquipo(idsParaCurar).subscribe({
-                next: (res) => console.log('✅ RESPUESTA DEL BACKEND:', res.body),
-                error: (err) => console.error('❌ Error curando equipo en BD', err)
+                next: (res) => console.log("RESPUESTA DEL BACKEND:", res.body),
+                error: (err) => console.error("Error curando equipo en BD", err)
               });
             }
 
-            // 4. Curar visualmente en el frontend
             equipoPokemon.forEach((pokemon: any) => {
-              pokemon.hpActual = pokemon.hpMax;
+              const maxVida = pokemon.saludMaxima || pokemon.hpMax || 50;
+
+              pokemon.saludActual = maxVida;
+              pokemon.hpActual = maxVida;
+              pokemon.hpMax = maxVida;
               pokemon.estado = null;
+              pokemon.estadoAlterado = null;
             });
 
-            // 5. SOBREESCRIBIR el localStorage para que el navegador se actualice con la BD
             localStorage.setItem('equipoPokemonActive', JSON.stringify(equipoPokemon));
 
-            console.log('🏥 DESPUÉS DE CURAR (Sincronizado):', equipoPokemon);
+            console.log("DESPUES DE CURAR:", equipoPokemon);
           }
         },
         error: (err) => {
-          console.error('Error al traer los Pokémon de la BD:', err);
+          console.error("Error al traer los Pokémon de la BD:", err);
         }
       });
 
