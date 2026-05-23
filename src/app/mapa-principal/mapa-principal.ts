@@ -1,6 +1,7 @@
 import { Component, HostListener, inject, OnInit, OnDestroy } from '@angular/core';
 import { JuegoService } from '../services/juego.service';
 import { Router } from '@angular/router';
+import { PokemonService } from '../services/pokemon.service';
 
 @Component({
   selector: 'app-mapa-principal',
@@ -11,6 +12,7 @@ import { Router } from '@angular/router';
 export class MapaPrincipal implements OnInit, OnDestroy {
   private juegoService = inject(JuegoService);
   private router = inject(Router);
+  private pokemonService = inject(PokemonService);
 
   spritePersonajeMujer =
     'https://res.cloudinary.com/dqmacbgi6/image/upload/f_auto,q_auto/green_manga_by_miused_dfz6h8l_ntt5ih';
@@ -47,18 +49,18 @@ export class MapaPrincipal implements OnInit, OnDestroy {
   menuStartAbierto: boolean = false;
   pantallaPokemonAbierta: boolean = false;
 
-  opcionesMenu: string[] = ['POKÉDEX', 'POKÉMON', 'MOCHILA', 'PC DE BILL', 'ENTRENADOR', 'SALIR'];
+  opcionesMenu: string[] = ['POKÉMON', 'MOCHILA', 'POKEDEX', 'ENTRENADOR', 'SALIR'];
   menuSeleccionado: number = 0;
   pokemonSeleccionado: number = 0;
   equipoPokemon: any[] = [];
 
-  menuPcAbierto: boolean = false;
-  cajaActiva: number = 1;
-  caja1: any[] = [];
-  caja2: any[] = [];
+  menuPokedexAbierto: boolean = false;
+  cajas: any[][] = Array(10)
+    .fill(null)
+    .map(()=>Array(15).fill(null));
+  cajaActiva:number=0;
   cursorColumna: number = 0;
   cursorFila: number = 0;
-
   colisiones: number[][] = [
     [
       1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -159,11 +161,13 @@ export class MapaPrincipal implements OnInit, OnDestroy {
   ];
 
   ngOnInit() {
-    if (this.juegoService.generoSeleccionado === 'mujer') {
-      this.spriteActual = this.spritePersonajeMujer;
-    } else {
-      this.spriteActual = this.spritePersonajeHombre;
-    }
+
+    const generoGuardado = localStorage.getItem('generoUsuario');
+
+    this.spriteActual =
+      generoGuardado === 'mujer'
+        ? this.spritePersonajeMujer
+        : this.spritePersonajeHombre;
 
     this.actualizarPosicion();
     this.actualizarSprite();
@@ -172,17 +176,48 @@ export class MapaPrincipal implements OnInit, OnDestroy {
     this.musicaMapa.loop = true;
     this.musicaMapa.load();
     this.musicaMapa.volume = 0.4;
-    this.musicaMapa.play().catch((error) => console.log('Esperando interacción:', error));
+    this.musicaMapa.play().catch((error) =>
+      console.log('Esperando interacción:', error)
+    );
 
-    this.equipoPokemon = [
-      { pokeApiId: 25, nombre: 'Pikachu', nivel: 15, hpMax: 40, hpActual: 40, genero: 'M' },
-      { pokeApiId: 1, nombre: 'Bulbasaur', nivel: 12, hpMax: 35, hpActual: 20, genero: 'M' },
-    ];
+    const idUsuario = Number(localStorage.getItem('idUsuario'));
 
-    this.caja1[0] = { pokeApiId: 4, nombre: 'Charmander', nivel: 5 };
-    this.caja1[5] = { pokeApiId: 7, nombre: 'Squirtle', nivel: 6 };
-    this.caja2[12] = { pokeApiId: 150, nombre: 'Mewtwo', nivel: 70 };
-  }
+    this.pokemonService
+      .buscarPorEntrenador(idUsuario)
+      .subscribe({
+        next:(respuesta)=>{
+            const pokemonBD = respuesta.body?.map(p => ({
+              pokeApiId: p.pokeApiId,
+              nombre: p.apodo,
+              nivel: p.nivel,
+              hpActual: p.saludActual,
+              hpMax: p.saludMaxima
+            })) || [];
+
+            this.equipoPokemon = pokemonBD;
+          this.cajas =
+            Array(10)
+              .fill(null)
+              .map(()=>Array(15).fill(null));
+          pokemonBD.forEach((pokemon,index)=>{
+            const caja=Math.floor(index/15);
+            const posicion=index%15;
+            if(caja<10){
+              this.cajas[caja][posicion]=pokemon;
+            }
+
+          });
+          },
+
+        error:(err)=>{
+          console.error(
+            'Error cargando pokemon',
+            err
+          );
+        }
+
+      });
+    }
 
   @HostListener('window:keydown', ['$event'])
   moverse(event: KeyboardEvent) {
@@ -197,8 +232,8 @@ export class MapaPrincipal implements OnInit, OnDestroy {
   procesarDireccion(tecla: string) {
     if (this.transicionActiva || this.estaMoviendose) return;
 
-    if (this.menuPcAbierto) {
-      this.navegarPc(tecla);
+    if (this.menuPokedexAbierto) {
+      this.navegarPokedex(tecla);
       return;
     } else if (this.pantallaPokemonAbierta) {
       this.navegarPantallaPokemon(tecla);
@@ -317,41 +352,46 @@ export class MapaPrincipal implements OnInit, OnDestroy {
     }
   }
 
-  navegarmenuPc(tecla: string) {
-    this.navegarPc(tecla);
+  navegarPokedex(tecla: string) {
+    this.navegarPoke(tecla);
   }
 
-  navegarPc(tecla: string) {
+  navegarPoke(tecla: string) {
     if (tecla === 'arrowup' || tecla === 'w') {
       if (this.cursorFila > 0) this.cursorFila--;
     }
     if (tecla === 'arrowdown' || tecla === 's') {
-      if (this.cursorFila < 4) this.cursorFila++;
+      if (this.cursorFila < 2) this.cursorFila++;
     }
     if (tecla === 'arrowleft' || tecla === 'a') {
       if (this.cursorColumna > 0) this.cursorColumna--;
     }
     if (tecla === 'arrowright' || tecla === 'd') {
-      if (this.cursorColumna < 5) this.cursorColumna++;
+      if (this.cursorColumna < 4) this.cursorColumna++;
     }
 
     if (tecla === 'enter' || tecla === 'action') {
-      const listaActual = this.cajaActiva === 1 ? this.caja1 : this.caja2;
-      const pokemon = listaActual[this.indexSeleccionado];
-      console.log(pokemon ? `Seleccionado en PC: ${pokemon.nombre}` : 'Espacio vacío');
+      const listaActual = this.cajas[this.cajaActiva];
+      const pokemon =
+        listaActual[this.indexSeleccionado];
+      console.log(
+        pokemon
+          ? `Seleccionado en PC: ${pokemon.nombre}`
+          : 'Espacio vacío'
+      );
     }
     if (tecla === 'backspace' || tecla === 'b') {
-      this.menuPcAbierto = false;
+      this.menuPokedexAbierto = false;
       this.menuStartAbierto = true;
     }
   }
 
   get indexSeleccionado(): number {
-    return this.cursorFila * 6 + this.cursorColumna;
+      return this.cursorFila * 5 + this.cursorColumna;
   }
 
   cambiarCaja(num: number) {
-    this.cajaActiva = num;
+    this.cajaActiva = num-1;
   }
 
   ejecutarOpcionMenu() {
@@ -359,9 +399,9 @@ export class MapaPrincipal implements OnInit, OnDestroy {
     if (opcion === 'POKÉMON') {
       this.menuStartAbierto = false;
       this.pantallaPokemonAbierta = true;
-    } else if (opcion === 'PC DE BILL') {
+    } else if (opcion === 'POKEDEX') {
       this.menuStartAbierto = false;
-      this.menuPcAbierto = true;
+      this.menuPokedexAbierto = true;
     } else if (opcion === 'SALIR') {
       this.menuStartAbierto = false;
 
@@ -376,9 +416,9 @@ export class MapaPrincipal implements OnInit, OnDestroy {
   }
 
   toggleMenuStart() {
-    if (this.pantallaPokemonAbierta || this.menuPcAbierto) {
+    if (this.pantallaPokemonAbierta || this.menuPokedexAbierto) {
       this.pantallaPokemonAbierta = false;
-      this.menuPcAbierto = false;
+      this.menuPokedexAbierto = false;
       this.menuStartAbierto = true;
     } else {
       this.menuStartAbierto = !this.menuStartAbierto;
@@ -386,7 +426,7 @@ export class MapaPrincipal implements OnInit, OnDestroy {
   }
 
   togglePcBill() {
-    this.menuPcAbierto = false;
+    this.menuPokedexAbierto = false;
     this.menuStartAbierto = true;
   }
 
