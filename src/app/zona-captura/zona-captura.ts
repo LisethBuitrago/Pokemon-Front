@@ -17,8 +17,6 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   private cd = inject(ChangeDetectorRef);
   private pokemonService = inject(PokemonService);
 
-  pokemonRival: any = null;
-
   pokeball: string = '/pokeball.png';
   faseActual: 'exploracion' | 'batalla' = 'exploracion';
   subFaseBatalla: 'menu' | 'ataques' = 'menu';
@@ -33,9 +31,15 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   anchoFrame = 32; altoFrame = 48; frameX = 0; frameY = 0; posicionFondo = '0px 0px';
   private intervaloCelular: any = null;
 
-  pokemonSalvaje: any = null; equipoJugador: any[] = []; pokemonActivo: any = null;
-  logsBatalla: string[] = []; turnoJugador = true; menuAbierto = true;
-  animacionCaptura = false; transicionOscura = false; menuStartAbierto = false;
+  pokemonSalvaje: any = null;
+  equipoJugador: any[] = [];
+  pokemonActivo: any = null;
+  logsBatalla: string[] = [];
+  turnoJugador = true;
+  menuAbierto = true;
+  animacionCaptura = false;
+  transicionOscura = false;
+  menuStartAbierto = false;
   pokemonCapturadoExitosamente = false;
 
   opcionesMenu: string[] = ['POKÉDEX', 'POKÉMON', 'MOCHILA', 'PC DE BILL', 'ENTRENADOR', 'SALIR'];
@@ -77,7 +81,16 @@ export class ZonaCaptura implements OnInit, OnDestroy {
 
   cargarEquipoLocal() {
     this.equipoJugador = JSON.parse(localStorage.getItem('equipoPokemonActive') || '[]') || [
-      { pokeApiId: 25, nombre: 'Pikachu', nivel: 20, hpMax: 60, hpActual: 60, ataques: ['Impactrueno', 'Rayo', 'Gruñido', 'Ataque Rápido'] },
+      {
+        pokeApiId: 25,
+        nombre: 'Pikachu',
+        nivel: 20,
+        hpMax: 60,
+        hpActual: 60,
+        ataques: ['Impactrueno', 'Rayo', 'Gruñido', 'Ataque Rápido'],
+        estadisticas: { ataque: 55, defensa: 40, ataqueEspecial: 50, defensaEspecial: 50, velocidad: 90 },
+        estado: null
+      },
     ];
     const primerPokemonVivo = this.equipoJugador.find(p => p.hpActual > 0);
     this.pokemonActivo = primerPokemonVivo ? primerPokemonVivo : this.equipoJugador[0];
@@ -115,6 +128,12 @@ export class ZonaCaptura implements OnInit, OnDestroy {
 
   generarCombateSalvaje() {
     this.estaMoviendose = true;
+
+    if (!this.pokemonActivo || this.pokemonActivo.hpActual <= 0) {
+      const primerPokemonVivo = this.equipoJugador.find(p => p.hpActual > 0);
+      this.pokemonActivo = primerPokemonVivo ? primerPokemonVivo : this.equipoJugador[0];
+    }
+
     const idsPoseidos = this.equipoJugador.map((p: any) => p.pokeApiId);
     let idAleatorio;
     do { idAleatorio = Math.floor(Math.random() * 151) + 1; } while (idsPoseidos.includes(idAleatorio));
@@ -122,14 +141,22 @@ export class ZonaCaptura implements OnInit, OnDestroy {
     this.pokemonService.obtenerPokemonSalvaje(idAleatorio).subscribe({
       next: (respuesta) => {
         const data = respuesta.body;
+
         let ataques = ['Placaje'];
         if (data.listaMovimientos && data.listaMovimientos.length > 0) {
           ataques = data.listaMovimientos.slice(0, 4).map((mov: any) => mov.informacionMovimiento.nombre);
         }
-        let hpMax = 50;
+
+        let hpMax = 50, atk = 10, def = 10, spAtk = 10, spDef = 10, vel = 10;
         if (data.estadisticas) {
-          const hpStat = data.estadisticas.find((e: any) => e.informacionEstadistica.nombre === 'hp');
-          if (hpStat) hpMax = hpStat.valorBase;
+          data.estadisticas.forEach((e: any) => {
+            if (e.informacionEstadistica.nombre === 'hp') hpMax = e.valorBase;
+            if (e.informacionEstadistica.nombre === 'attack') atk = e.valorBase;
+            if (e.informacionEstadistica.nombre === 'defense') def = e.valorBase;
+            if (e.informacionEstadistica.nombre === 'special-attack') spAtk = e.valorBase;
+            if (e.informacionEstadistica.nombre === 'special-defense') spDef = e.valorBase;
+            if (e.informacionEstadistica.nombre === 'speed') vel = e.valorBase;
+          });
         }
 
         this.pokemonSalvaje = {
@@ -138,13 +165,17 @@ export class ZonaCaptura implements OnInit, OnDestroy {
           nivel: Math.floor(Math.random() * 10) + 5,
           hpMax: hpMax,
           hpActual: hpMax,
+          estadisticas: { ataque: atk, defensa: def, ataqueEspecial: spAtk, defensaEspecial: spDef, velocidad: vel },
           ataques: ataques,
+          estado: null
         };
+
         this.faseActual = 'batalla';
         this.subFaseBatalla = 'menu';
         this.turnoJugador = true;
-        this.logsBatalla = [`¡Un ${this.pokemonSalvaje.nombre} salvaje apareció!`];
+        this.logsBatalla = [`¡Un ${this.pokemonSalvaje.nombre} salvaje apareció!`, `¡Adelante, ${this.pokemonActivo.nombre}!`];
         this.estaMoviendose = false;
+
         this.cd.detectChanges();
       },
       error: (err) => {
@@ -159,17 +190,28 @@ export class ZonaCaptura implements OnInit, OnDestroy {
     this.subFaseBatalla = fase;
   }
 
-  // ... (mantiene tus importaciones y variables iniciales)
-
   ejecutarMovimientoAtaque(ataque: string) {
-    if (!this.turnoJugador || !this.pokemonSalvaje) return;
+    if (!this.turnoJugador || !this.pokemonSalvaje || !this.pokemonActivo) return;
 
     this.logsBatalla.unshift(`¡${this.pokemonActivo.nombre} usó ${ataque}!`);
 
-    // Daño al salvaje
-    this.pokemonSalvaje.hpActual = Math.max(0, this.pokemonSalvaje.hpActual - 15);
-    this.cd.detectChanges();
+    // FÓRMULA DE DAÑO BASADA EN ESTADÍSTICAS (Estilo PokeWiki)
+    const atk = this.pokemonActivo.estadisticas?.ataque || 20;
+    const def = this.pokemonSalvaje.estadisticas?.defensa || 20;
+    const nivel = this.pokemonActivo.nivel || 10;
+    let danio = Math.floor((((2 * nivel / 5 + 2) * atk * 50 / def) / 50) + 2);
 
+    this.pokemonSalvaje.hpActual = Math.max(0, this.pokemonSalvaje.hpActual - danio);
+
+    // ESTADOS ALTERADOS (10% de probabilidad de aplicar un estado si no tiene)
+    if (Math.random() < 0.1 && !this.pokemonSalvaje.estado) {
+      const estados = ['QUEMADO', 'PARALIZADO', 'ENVENENADO'];
+      const estadoAleatorio = estados[Math.floor(Math.random() * estados.length)];
+      this.pokemonSalvaje.estado = estadoAleatorio;
+      this.logsBatalla.unshift(`¡El ${this.pokemonSalvaje.nombre} salvaje fue ${estadoAleatorio}!`);
+    }
+
+    this.cd.detectChanges();
     this.turnoJugador = false;
 
     if (this.pokemonSalvaje.hpActual <= 0) {
@@ -181,14 +223,33 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   }
 
   ejecutarTurnoRival() {
-    if (!this.pokemonSalvaje) return;
+    if (!this.pokemonSalvaje || !this.pokemonActivo) return;
+
+    if (this.pokemonSalvaje.estado === 'QUEMADO' || this.pokemonSalvaje.estado === 'ENVENENADO') {
+      const danioEstado = Math.max(1, Math.floor(this.pokemonSalvaje.hpMax / 8));
+      this.pokemonSalvaje.hpActual = Math.max(0, this.pokemonSalvaje.hpActual - danioEstado);
+      this.logsBatalla.unshift(`El ${this.pokemonSalvaje.nombre} salvaje sufre por su estado (${this.pokemonSalvaje.estado}).`);
+      this.cd.detectChanges();
+
+      if (this.pokemonSalvaje.hpActual <= 0) {
+        this.logsBatalla.unshift(`¡El ${this.pokemonSalvaje.nombre} salvaje se debilitó por su estado!`);
+        setTimeout(() => this.finalizarCombate(), 2000);
+        return;
+      }
+    }
 
     const ataquesRival = this.pokemonSalvaje.ataques || ['Placaje'];
     const ataqueAleatorio = ataquesRival[Math.floor(Math.random() * ataquesRival.length)];
 
     this.logsBatalla.unshift(`¡${this.pokemonSalvaje.nombre} salvaje usó ${ataqueAleatorio}!`);
 
-    this.pokemonActivo.hpActual = Math.max(0, this.pokemonActivo.hpActual - 10);
+    // FÓRMULA DE DAÑO DEL RIVAL HACIA TI
+    const atkRival = this.pokemonSalvaje.estadisticas?.ataque || 20;
+    const defTuya = this.pokemonActivo.estadisticas?.defensa || 20;
+    const nivelRival = this.pokemonSalvaje.nivel || 10;
+    let danioRecibido = Math.floor((((2 * nivelRival / 5 + 2) * atkRival * 50 / defTuya) / 50) + 2);
+
+    this.pokemonActivo.hpActual = Math.max(0, this.pokemonActivo.hpActual - danioRecibido);
     localStorage.setItem('equipoPokemonActive', JSON.stringify(this.equipoJugador));
     this.cd.detectChanges();
 
@@ -223,7 +284,7 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   }
 
   actualizarEstadoPokemon(pokemon: any, nuevoEstado: string) {
-    if (!pokemon.id) return; // Validación básica
+    if (!pokemon.id) return;
     this.pokemonService.actualizarPokemon(
       pokemon.id, pokemon.nombre, pokemon.nivel, 0,
       pokemon.hpActual, pokemon.hpMax,
