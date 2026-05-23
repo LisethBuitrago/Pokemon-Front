@@ -46,7 +46,7 @@ import { Tienda } from './tienda/tienda';
     ZonaCaptura,
     ZonaGimnasio,
     PokemonDetalle,
-    Tienda
+    Tienda,
   ],
   imports: [BrowserModule, AppRoutingModule, RouterModule, FormsModule, HttpClientModule],
   providers: [provideBrowserGlobalErrorListeners()],

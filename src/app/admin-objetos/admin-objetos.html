@@ -8,18 +8,10 @@
     </div>
 
     <nav class="nav-menu-horizontal">
-      <div class="menu-item" (click)="irAPokemon()">
-        <span class="selector">○</span> POKÉMON
-      </div>
-      <div class="menu-item" (click)="irAAtaques()">
-        <span class="selector">○</span> ATAQUES
-      </div>
-      <div class="menu-item active" (click)="irAObjetos()">
-        <span class="selector">▶</span> OBJETOS
-      </div>
-      <div class="menu-item" (click)="irAEntrenadores()">
-        <span class="selector">○</span> JUGADORES
-      </div>
+      <div class="menu-item" (click)="irAPokemon()">POKÉMON</div>
+      <div class="menu-item" (click)="irAAtaques()">ATAQUES</div>
+      <div class="menu-item active" (click)="irAObjetos()">OBJETOS</div>
+      <div class="menu-item" (click)="irAEntrenadores()">JUGADORES</div>
     </nav>
 
     <div class="search-container-gba">
@@ -29,14 +21,15 @@
 
     <div class="visor-contenido">
       <ul class="pixel-list">
+        <li *ngIf="listaObjetos.length === 0" style="justify-content: center; color: #666; padding: 20px;">
+          CARGANDO CATÁLOGO...
+        </li>
+
         <li *ngFor="let obj of listaFiltrada"
             [class.selected]="objetoSeleccionado === obj.id"
             (click)="seleccionarObjeto(obj.id)">
-          <span class="p-id">ID:{{ obj.id }}</span>
+          <span class="p-id">ID:{{ obj.idItem }}</span>
           <span class="p-name">{{ obj.nombre | uppercase }}</span>
-          <div class="p-types">
-            <span class="type-tag" *ngFor="let cat of obj.categorias">[{{ cat | uppercase }}]</span>
-          </div>
         </li>
       </ul>
     </div>

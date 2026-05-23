@@ -27,13 +27,13 @@ export class PokemonDetalle implements OnInit {
         this.pokemonService.obtenerEspecieAdmin(Number(pokeApiId)).subscribe({
           next: (respuesta) => {
             const datos = respuesta.body;
-            console.log("Datos recibidos del catálogo maestro:", datos);
+            console.log("DATOS QUE LLEGAN AL DETALLE:", datos);
 
             this.pokemon = {
               pokeApiId: datos.pokeApiId,
               nombreEspecie: (datos.apodo || 'SIN NOMBRE').toUpperCase(),
-              nivelBase: 5,
-              estadoEspecie: 'OK',
+              nivelBase: (datos.nivel !== undefined ? datos.nivel : 5),
+              estadoEspecie: (datos.estado || 'OK'),
 
               saludBase: datos.saludMaxima || 0,
               ataqueBase: datos.ataque || 0,
@@ -65,21 +65,25 @@ export class PokemonDetalle implements OnInit {
   actualizar() {
     if (!this.pokemon) return;
 
-    // Mapeamos los campos de tu pantalla al DTO que espera el back
+    // Ajusta explícitamente los campos para que coincidan con los @RequestParam del Backend
     const dataEnvio = {
       pokeApiId: this.pokemon.pokeApiId,
-      apodo: this.pokemon.nombreEspecie,
-      nivel: this.pokemon.nivelBase,
-      estado: this.pokemon.estadoEspecie,
-      // ... agrega los demás campos necesarios
+      apodo: this.pokemon.nombreEspecie, // <-- El backend espera 'apodo'
+      nivel: Number(this.pokemon.nivelBase),
+      estado: this.pokemon.estadoEspecie
     };
 
+    console.log("Enviando al servidor:", dataEnvio); // <-- MIRA LA CONSOLA CON ESTO
+
     this.pokemonService.actualizarConfiguracion(dataEnvio).subscribe({
-      next: () => {
+      next: (response) => {
         alert("¡Configuración global guardada con éxito!");
-        this.volver();
+        this.volver(); // Navegar de vuelta es la forma más segura de recargar la lista
       },
-      error: (err) => alert("Error al guardar: " + err.message)
+      error: (err) => {
+        console.error("Error detallado:", err);
+        alert("Error al guardar. Revisa la consola.");
+      }
     });
   }
   desactivar() {

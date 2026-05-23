@@ -1,6 +1,6 @@
 export interface InventarioModel {
   id: number;
-  idUsuario: number;
-  idItem: number;
+  nombre: string;
   cantidad: number;
+  idItem: number;
 }

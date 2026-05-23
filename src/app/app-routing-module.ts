@@ -39,7 +39,7 @@ const routes: Routes = [
   { path: 'zona-gimnasio', component: ZonaGimnasio },
   { path: 'pokemon-detalle', component: PokemonDetalle },
   { path: 'tienda', component: Tienda },
-  { path: '**', redirectTo: '' }, //esta linea siempre va a lo ultimo att:lis
+  { path: '**', redirectTo: '' },
 ];
 
 // @ts-ignore

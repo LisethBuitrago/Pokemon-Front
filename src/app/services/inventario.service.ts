@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { InventarioModel } from '../models/inventario.model'; // Asegúrate de definir este modelo según InventarioDTO
 
 @Injectable({
@@ -20,5 +20,12 @@ export class InventarioService {
       `${this.urlbase}/mochila?idUsuario=${idUsuario}`,
       { observe: 'response' }
     );
+  }
+  listarCatalogo() {
+    const token = localStorage.getItem('admin_token');
+    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    return this.cliente.get<InventarioModel[]>(`${this.urlbase}/listar-todo`, {
+      headers
+    });
   }
 }
