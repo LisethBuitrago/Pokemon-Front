@@ -2,6 +2,7 @@ import { Component, HostListener, inject, OnInit, OnDestroy } from '@angular/cor
 import { Router } from '@angular/router';
 import { CentroPokemonService } from '../services/centro-pokemon.service';
 import { JuegoService } from '../services/juego.service';
+import { PokemonService } from '../services/pokemon.service';
 
 @Component({
   selector: 'app-centro-pokemon',
@@ -13,6 +14,8 @@ export class CentroPokemon implements OnInit, OnDestroy {
   private router = inject(Router);
   private centroPokemonService = inject(CentroPokemonService);
   private juegoService = inject(JuegoService);
+  private pokemonService = inject(PokemonService);
+
   imgCentroPokemon = "https://res.cloudinary.com/dqmacbgi6/image/upload/f_auto,q_auto/Gemini_Generated_Image_8tyibp8tyibp8tyi_2_xp6axy";
   spritePersonajeMujer = "https://res.cloudinary.com/dqmacbgi6/image/upload/f_auto,q_auto/green_manga_by_miused_dfz6h8l_ntt5ih";
   spritePersonajeHombre = "https://res.cloudinary.com/dqmacbgi6/image/upload/f_auto,q_auto/overworld_sprite_template_for_pokemon_games_by_cynthiacelestic_d8h0v36_cpg5j4";
@@ -273,8 +276,6 @@ export class CentroPokemon implements OnInit, OnDestroy {
 
 
 
-  //TENER EN CUENTA
-
   elegirOpcion(opcion: string) {
     this.mostrarOpciones = false;
     this.mensajeActual = 3;
@@ -285,18 +286,50 @@ export class CentroPokemon implements OnInit, OnDestroy {
       const sonidoCurar = new Audio('curarpokemon.mp3');
       sonidoCurar.play().catch(err => console.log("Sonido omitido por el navegador"));
 
-      const equipoGuardado = localStorage.getItem('equipoParaCurar');
-      const equipoPokemonIds: number[] = equipoGuardado ? JSON.parse(equipoGuardado) : [1, 2];
+      // Obtenemos el ID del usuario logueado (como lo haces en zona-captura)
+      const idUsuario = Number(localStorage.getItem('idUsuario')) || 1;
 
-      equipoPokemonIds.forEach((id: number) => {
-        this.centroPokemonService.curarPokemon(id).subscribe({
-          next: (respuesta) => console.log(` Backend dice: Pokémon ${id} curado -`, respuesta.body),
-          error: (error) => console.error(` Error curando Pokémon ${id}`, error)
-        });
+      // 1. LLAMAMOS A LA BASE DE DATOS PARA TRAER TODOS LOS POKÉMON DEL JUGADOR
+      this.pokemonService.buscarPorEntrenador(idUsuario).subscribe({
+        next: (respuesta) => {
+          // Aquí están TODOS tus Pokémon reales de la BD
+          let equipoPokemon = respuesta.body || [];
+
+          if (equipoPokemon.length > 0) {
+
+            console.log(`🚨 ANTES DE CURAR (Desde BD, Total: ${equipoPokemon.length}):`, JSON.parse(JSON.stringify(equipoPokemon)));
+
+            // 2. Extraer los IDs
+            const idsParaCurar = equipoPokemon
+              .filter((p: any) => p.id)
+              .map((p: any) => p.id);
+
+            // 3. Mandar a curar al backend
+            if (idsParaCurar.length > 0) {
+              this.centroPokemonService.curarEquipo(idsParaCurar).subscribe({
+                next: (res) => console.log('✅ RESPUESTA DEL BACKEND:', res.body),
+                error: (err) => console.error('❌ Error curando equipo en BD', err)
+              });
+            }
+
+            // 4. Curar visualmente en el frontend
+            equipoPokemon.forEach((pokemon: any) => {
+              pokemon.hpActual = pokemon.hpMax;
+              pokemon.estado = null;
+            });
+
+            // 5. SOBREESCRIBIR el localStorage para que el navegador se actualice con la BD
+            localStorage.setItem('equipoPokemonActive', JSON.stringify(equipoPokemon));
+
+            console.log('🏥 DESPUÉS DE CURAR (Sincronizado):', equipoPokemon);
+          }
+        },
+        error: (err) => {
+          console.error('Error al traer los Pokémon de la BD:', err);
+        }
       });
 
       setTimeout(() => {
-        localStorage.setItem('equipoCuradoBackend', 'true');
         this.textosEnfermera[3] = "¡Listo! Tu equipo está completamente recuperado. ¡Vuelve cuando quieras!";
       }, 2500);
 
@@ -304,7 +337,6 @@ export class CentroPokemon implements OnInit, OnDestroy {
       this.textosEnfermera[3] = "Esperamos verte de nuevo si tus Pokémon se cansan.";
     }
   }
-
   cerrarDialogo() {
     this.dialogoVisible = false;
     this.pY += 15;
