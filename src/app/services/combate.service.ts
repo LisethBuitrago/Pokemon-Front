@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { CombateModel } from '../models/combate.model'; // Recuerda definir esta interfaz según CombateDTO
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { CombateModel } from '../models/combate.model';
 
 @Injectable({
   providedIn: 'root',
@@ -32,10 +32,18 @@ export class CombateService {
     );
   }
 
-  calcularDanio(data: {nivel: number, atk: number, def: number, tipoAtk: string, tipoDef: string}) {
-    return this.cliente.post<number>(
-      `${this.urlbase}/calcular-danio`,
-      data
+  calcularDanio(payload: any) {
+
+    const token = localStorage.getItem('token');
+
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`
+    });
+
+    return this.http.post(
+      'http://localhost:8080/combate/calcular-danio',
+      payload,
+      { headers }
     );
   }
 }

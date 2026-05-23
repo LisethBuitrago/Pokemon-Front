@@ -152,6 +152,9 @@ export class PokemonService {
     at4: string,
     estado: string,
     idUsuario: number,
+    ataque: number,
+    defensa: number,
+    velocidad: number
   ) {
     const params = new HttpParams()
       .set('pokeApiId', pokeApiId.toString())
@@ -165,7 +168,10 @@ export class PokemonService {
       .set('nombreAtaque3', at3)
       .set('nombreAtaque4', at4)
       .set('idUsuarioPropietario', idUsuario.toString())
-      .set('estado', estado);
+      .set('estado', estado)
+      .set('ataque', ataque.toString())
+      .set('defensa', defensa.toString())
+      .set('velocidad', velocidad.toString());
 
     return this.cliente.post(this.urlbase + '/pokemon/capturar', null, {
       headers: this.obtenerCabecerasUsuario(),
@@ -209,10 +215,13 @@ export class PokemonService {
   }
   actualizarConfiguracion(pokemon: any) {
     const token = localStorage.getItem('token');
-    console.log("Token enviado en el servicio:", token); // <-- MIRA LA CONSOLA DEL NAVEGADOR
+    console.log("Token enviado en el servicio:", token);
 
     const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
     return this.cliente.put(`${this.urlbase}/pokemon/actualizar-configuracion`, pokemon, { headers });
   }
 
+  public get clienteHttp() {
+    return this.cliente;
+  }
 }
