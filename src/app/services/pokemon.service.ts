@@ -221,4 +221,37 @@ export class PokemonService {
   public get clienteHttp() {
     return this.cliente;
   }
+
+  actualizarPokemonUsuario(
+    id: number,
+    apodo: string,
+    nivel: number,
+    exp: number,
+    hpA: number,
+    hpM: number,
+    at1: string,
+    at2: string,
+    at3: string,
+    at4: string,
+    estado: string,
+  ) {
+    const params = new HttpParams()
+      .set('id', id.toString())
+      .set('apodo', apodo)
+      .set('nivel', nivel.toString())
+      .set('experienciaAcumulada', exp.toString())
+      .set('saludActual', hpA.toString())
+      .set('saludMaxima', hpM.toString())
+      .set('nombreAtaque1', at1)
+      .set('nombreAtaque2', at2)
+      .set('nombreAtaque3', at3)
+      .set('nombreAtaque4', at4)
+      .set('estado', estado);
+
+    return this.cliente.put(this.urlbase + '/pokemon/actualizar', null, {
+      headers: this.obtenerCabecerasUsuario(),
+      params,
+      responseType: 'text',
+    });
+  }
 }
