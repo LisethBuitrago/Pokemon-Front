@@ -26,10 +26,14 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
   private combateService = inject(CombateService);
   private cd = inject(ChangeDetectorRef);
 
+  musicaGym = new Audio('/gym.mp3');
+  musicaPelea = new Audio('/pelea.mp3');
+
+  musicaIniciada = false;
+
   idUsuarioLogueado: number = 0;
   equipoCargado: boolean = false;
 
-  // --- VARIABLES PARA LA ALERTA RETRO ---
   mostrarAlerta: boolean = false;
   mensajeAlerta: string = '';
 
@@ -63,8 +67,7 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
 
   faseActual: 'exploracion' | 'batalla' = 'exploracion';
   subFaseBatalla: 'menu' | 'ataques' = 'menu';
-  tipoCombateActual: 'lider' | 'ia' | null = null;
-
+  tipoCombateActual: 'lider' | 'ia' | 'pvp' | null = null;
   pokemonRival: PokemonModel | null = null;
   equipoJugador: PokemonModel[] = [];
   pokemonActivo: PokemonModel | null = null;
@@ -87,7 +90,7 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
     [1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1],
     [1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1],
     [1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1],
-    [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 0, 6, 1, 1, 1, 1, 1, 1],
     [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1],
     [1, 1, 1, 1, 1, 4, 0, 0, 0, 0, 4, 1, 1, 1, 1, 1],
     [1, 1, 1, 1, 1, 4, 1, 0, 0, 0, 4, 1, 1, 1, 1, 1],
@@ -102,10 +105,20 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
     this.actualizarPosicion();
     this.actualizarSprite();
     this.cargarEquipoDesdeServidor();
+
+    this.musicaGym.loop = true;
+    this.musicaGym.volume = 0.3;
+
+    this.musicaPelea.loop = true;
+    this.musicaPelea.volume = 0.3;
   }
 
   ngOnDestroy() {
     this.detenerMovimiento();
+    this.musicaGym.pause();
+    this.musicaGym.currentTime = 0;
+    this.musicaPelea.pause();
+    this.musicaPelea.currentTime = 0;
   }
 
   // --- MÉTODOS DE LA ALERTA RETRO ---
@@ -204,6 +217,12 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
   }
 
   iniciarMovimientoCelular(direccion: string) {
+
+    if (!this.musicaIniciada) {
+      this.musicaGym.play().catch(err => console.log('Autoplay bloqueado', err));
+      this.musicaIniciada = true;
+    }
+
     if (
       this.direccionActual === direccion ||
       this.transicionActiva ||
@@ -286,7 +305,8 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
       this.rebotarPersonaje();
       return;
     }
-
+    this.musicaGym.pause();
+    this.musicaPelea.play().catch(e => console.error('Error al iniciar música de pelea:', e));
     this.tipoCombateActual = tipo;
     this.pokemonActivo = this.equipoJugador.find((p) => p.saludActual > 0) || null;
 
@@ -462,6 +482,9 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
     this.equipoRival = [];
     this.turnoJugador = true;
     this.rebotarPersonaje();
+    this.musicaPelea.pause();
+    this.musicaPelea.currentTime = 0;
+    this.musicaGym.play().catch(e => console.error('Error al reanudar audio:', e));
     this.cd.detectChanges();
   }
 

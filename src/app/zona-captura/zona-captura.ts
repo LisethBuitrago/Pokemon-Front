@@ -31,6 +31,9 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   private cd = inject(ChangeDetectorRef);
 
   pokeball: string = '/pokeball.png';
+  musicaMapa = new Audio('/zonacaptura.mp3');
+  musicaPelea = new Audio('/pelea.mp3');
+  musicaIniciada = false;
 
   faseActual: 'exploracion' | 'batalla' = 'exploracion';
   subFaseBatalla: 'menu' | 'ataques' = 'menu';
@@ -42,6 +45,7 @@ export class ZonaCaptura implements OnInit, OnDestroy {
     'https://res.cloudinary.com/dqmacbgi6/image/upload/f_auto,q_auto/overworld_sprite_template_for_pokemon_games_by_cynthiacelestic_d8h0v36_cpg5j4';
 
   spriteActual = '';
+
 
   paso = 32;
   anchoMapa = 1024;
@@ -134,6 +138,10 @@ export class ZonaCaptura implements OnInit, OnDestroy {
     this.actualizarPosicion();
     this.actualizarSprite();
     this.cargarEquipoLocal();
+    this.musicaMapa.loop = true;
+    this.musicaMapa.volume = 0.3;
+    this.musicaPelea.loop = true;
+    this.musicaPelea.volume = 0.3
   }
 
   cargarEquipoLocal() {
@@ -189,6 +197,12 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   }
 
   procesarDireccion(tecla: string) {
+
+    if (!this.musicaIniciada) {
+      this.musicaMapa.play().catch(err => console.log('Autoplay bloqueado por el navegador', err));
+      this.musicaIniciada = true;
+    }
+
     if (this.estaMoviendose || this.faseActual === 'batalla' || this.menuStartAbierto) return;
 
     let proximoX = this.pX;
@@ -253,7 +267,8 @@ export class ZonaCaptura implements OnInit, OnDestroy {
 
   generarCombateSalvaje() {
     this.estaMoviendose = true;
-
+    this.musicaMapa.pause();
+    this.musicaPelea.play().catch(e => console.error('Error al iniciar música de pelea:', e));
     const idsPoseidos = this.equipoJugador.map((p: any) => p.pokeApiId);
 
     let idAleatorio: number;
@@ -609,6 +624,9 @@ export class ZonaCaptura implements OnInit, OnDestroy {
 
       this.logsBatalla = [];
 
+      this.musicaPelea.pause();
+      this.musicaPelea.currentTime = 0;
+      this.musicaMapa.play().catch(e => console.error('Error al reanudar audio:', e));
       this.cd.detectChanges();
     }, 2000);
   }
@@ -647,6 +665,10 @@ export class ZonaCaptura implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.detenerMovimientoCelular();
+    this.musicaMapa.pause();
+    this.musicaMapa.currentTime = 0;
+    this.musicaPelea.pause();
+    this.musicaPelea.currentTime = 0;
   }
 
   toggleMenuStart() {
