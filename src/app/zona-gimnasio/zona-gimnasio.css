@@ -21,14 +21,13 @@
 
 .mundo {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(calc(-50% - var(--camaraX, 0px)), calc(-50% - var(--camaraY, 0px)));
+  top: 0;
+  left: 0;
 }
 
 .imagen-mapa {
-  width: 500px;
-  height: 602px;
+  width: 512px;
+  height: 608px;
   image-rendering: pixelated;
   display: block;
 }
