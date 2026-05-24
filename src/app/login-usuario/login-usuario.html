@@ -38,8 +38,8 @@
 
   <div class="modal-overlay" *ngIf="modalError.visible" (click)="cerrarModal()">
     <div class="cuadro-dialogo modal-error" (click)="$event.stopPropagation()">
-      <h2 class="titulo-pokemon">{{ modalError.titulo }}</h2>
-      <p class="modal-mensaje">{{ modalError.mensaje }}</p>
+      <h2 class="titulo-pokemon" [class.titulo-conexion]="modalError.tipo === 'conexion'">{{ modalError.titulo }}</h2>
+      <p class="modal-mensaje" [class.modal-mensaje-conexion]="modalError.tipo === 'conexion'">{{ modalError.mensaje }}</p>
       <div class="contenedor-entrar">
         <button class="btn-gba" (click)="cerrarModal()">
           <span class="flecha">▶</span> ACEPTAR
