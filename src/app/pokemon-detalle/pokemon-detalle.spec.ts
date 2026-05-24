@@ -1,22 +1,65 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { render, screen, fireEvent } from '@testing-library/angular';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { PokemonDetalle } from './pokemon-detalle';
+import { PokemonService } from '../services/pokemon.service';
+import { ActivatedRoute, Router } from '@angular/router';
+import { of } from 'rxjs';
 
 describe('PokemonDetalle', () => {
-  let component: PokemonDetalle;
-  let fixture: ComponentFixture<PokemonDetalle>;
+  let mockPokemonService: any;
+  let mockRouter: any;
+  let mockActivatedRoute: any;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [PokemonDetalle],
-    }).compileComponents();
+  beforeEach(() => {
+    mockPokemonService = {
+      obtenerEspecieAdmin: vi.fn().mockReturnValue(of({
+        body: {
+          pokeApiId: 25,
+          apodo: 'Pikachu',
+          nivel: 5,
+          estado: 'OK',
+          saludMaxima: 35,
+          ataque: 55,
+          defensa: 40,
+          velocidad: 90,
+          nombreAtaque1: 'Impactrueno'
+        }
+      })),
+      actualizarConfiguracion: vi.fn().mockReturnValue(of('OK')),
+      liberarPokemon: vi.fn().mockReturnValue(of('OK'))
+    };
 
-    fixture = TestBed.createComponent(PokemonDetalle);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
+    mockRouter = { navigate: vi.fn() };
+    mockActivatedRoute = {
+      queryParams: of({ pokeApiId: '25' })
+    };
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('debe cargar y mostrar los detalles del pokemon al iniciar', async () => {
+    await render(PokemonDetalle, {
+      providers: [
+        { provide: PokemonService, useValue: mockPokemonService },
+        { provide: Router, useValue: mockRouter },
+        { provide: ActivatedRoute, useValue: mockActivatedRoute }
+      ]
+    });
+
+    expect(screen.getByDisplayValue(/PIKACHU/i)).toBeTruthy();
+    expect(mockPokemonService.obtenerEspecieAdmin).toHaveBeenCalledWith(25);
+  });
+
+  it('debe llamar a actualizarConfiguracion cuando se hace clic en Aplicar Cambios', async () => {
+    const { fixture } = await render(PokemonDetalle, {
+      providers: [
+        { provide: PokemonService, useValue: mockPokemonService },
+        { provide: Router, useValue: mockRouter },
+        { provide: ActivatedRoute, useValue: mockActivatedRoute }
+      ]
+    });
+
+    const btn = screen.getByText(/APLICAR CAMBIOS/i);
+    fireEvent.click(btn);
+
+    expect(mockPokemonService.actualizarConfiguracion).toHaveBeenCalled();
   });
 });

@@ -25,6 +25,7 @@ import { ZonaCaptura } from './zona-captura/zona-captura';
 import { ZonaGimnasio } from './zona-gimnasio/zona-gimnasio';
 import { PokemonDetalle } from './pokemon-detalle/pokemon-detalle';
 import { Tienda } from './tienda/tienda';
+import { AdminPokemonDetalle } from './admin-pokemon-detalle/admin-pokemon-detalle';
 
 @NgModule({
   declarations: [
@@ -47,6 +48,7 @@ import { Tienda } from './tienda/tienda';
     ZonaGimnasio,
     PokemonDetalle,
     Tienda,
+    AdminPokemonDetalle,
   ],
   imports: [
     BrowserModule,

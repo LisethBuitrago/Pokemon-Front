@@ -11,12 +11,9 @@ import { AtaqueService } from '../services/ataque.service';
 export class AdminAtaques implements OnInit {
   private router = inject(Router);
   private ataqueService = inject(AtaqueService);
-  private cdr = inject(ChangeDetectorRef); // Inyección clave para actualizar la vista
+  private cdr = inject(ChangeDetectorRef); // Inyección para forzar actualización de la vista
 
   textoBusqueda: string = '';
-  // Usamos 'any' o 'number' dependiendo de cómo lo manejes en el HTML,
-  // si tu HTML usa 'id', asegúrate de que coincida.
-  ataqueSeleccionado: any = null;
   listaAtaques: any[] = [];
 
   ngOnInit() {
@@ -26,52 +23,39 @@ export class AdminAtaques implements OnInit {
   cargarDatos() {
     this.ataqueService.getAtaquesAdmin().subscribe({
       next: (res: any) => {
-        // Obtenemos los datos, asegurando que sea un array
-        const datos = Array.isArray(res) ? res : (res.body || []);
+        // Obtenemos los datos (res.body es la lista que viene del backend)
+        const datos = res.body || [];
 
-        console.log("DEBUG - Datos finales para mapear:", datos);
+        // Asignamos directamente la lista
+        this.listaAtaques = datos.map((item: any) => {
+          return {
+            id: item.id,
+            nombre: item.nombre ? item.nombre.toUpperCase() : 'SIN NOMBRE',
+            tipo: 'N/A', // O el campo que traiga tu DTO
+            stats: (item.poderModificado != null) ? `${item.poderModificado} POT` : '0 POT'
+          };
+        });
 
-        // Mapeamos los datos para que el HTML los entienda (id, nombre, stats)
-        this.listaAtaques = datos.map((item: any) => ({
-          id: item.id, // Mantenemos el ID original para que la comparación sea exacta
-          nombre: item.nombre ? item.nombre.toUpperCase() : 'SIN NOMBRE',
-          tipo: 'N/A',
-          stats: item.poderModificado != null ? `${item.poderModificado} POT` : '0 POT'
-        }));
-
-        // ¡IMPORTANTE! Esto le dice a Angular: "He cambiado los datos, píntalos ahora"
+        // FORZAMOS LA ACTUALIZACIÓN: Esto soluciona que la tabla aparezca vacía al navegar
         this.cdr.detectChanges();
+
+        console.log("DEBUG: Ataques procesados correctamente:", this.listaAtaques);
       },
-      error: (err) => {
-        console.error('Error al cargar ataques:', err);
-        alert('No se pudo obtener la lista de ataques.');
-      }
+      error: (err) => console.error('Error al cargar catálogo de ataques:', err)
     });
   }
 
   get listaFiltrada() {
-    if (!this.listaAtaques) return [];
-    const busqueda = this.textoBusqueda.toLowerCase();
+    if (!this.listaAtaques || this.listaAtaques.length === 0) return [];
 
+    const busqueda = this.textoBusqueda.toLowerCase();
     return this.listaAtaques.filter(a =>
       (a.nombre && a.nombre.toLowerCase().includes(busqueda)) ||
       (a.id && a.id.toString().includes(busqueda))
     );
   }
 
-  seleccionarAtaque(id: any) {
-    this.ataqueSeleccionado = id;
-  }
-
-  editarAtaque() {
-    if (!this.ataqueSeleccionado) {
-      alert('Por favor selecciona un ataque primero');
-      return;
-    }
-    console.log('Navegando a edición para ID:', this.ataqueSeleccionado);
-  }
-
-  // --- NAVEGACIÓN ---
+  // Métodos de navegación
   irAPokemon() { this.router.navigate(['/admin-pokemon']); }
   irAAtaques() { this.router.navigate(['/admin-ataques']); }
   irAObjetos() { this.router.navigate(['/admin-objetos']); }

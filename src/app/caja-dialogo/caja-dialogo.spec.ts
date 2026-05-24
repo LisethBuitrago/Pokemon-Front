@@ -1,22 +1,14 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import '@angular/compiler';
+import { render, screen } from '@testing-library/angular';
+import { describe, it, expect } from 'vitest';
 import { CajaDialogo } from './caja-dialogo';
 
 describe('CajaDialogo', () => {
-  let component: CajaDialogo;
-  let fixture: ComponentFixture<CajaDialogo>;
+  it('debe renderizar correctamente y mostrar el contenido proyectado', async () => {
+    await render('<app-caja-dialogo><p>Mensaje de prueba</p></app-caja-dialogo>', {
+      declarations: [CajaDialogo]
+    });
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [CajaDialogo],
-    }).compileComponents();
-
-    fixture = TestBed.createComponent(CajaDialogo);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
-  });
-
-  it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(screen.getByText(/Mensaje de prueba/i)).toBeTruthy();
   });
 });
