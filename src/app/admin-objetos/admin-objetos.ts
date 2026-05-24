@@ -23,11 +23,10 @@ export class AdminObjetos implements OnInit {
   }
 
   cargarCatalogo() {
-    // Si ya tienes la lógica de caché en el servicio, esto será instantáneo
     this.invService.listarCatalogo().subscribe({
       next: (data) => {
         this.listaObjetos = data || [];
-        this.cdr.detectChanges(); // Fuerza a Angular a pintar los datos inmediatamente
+        this.cdr.detectChanges();
       },
       error: (err) => {
         console.error("DEBUG: Error al cargar:", err);

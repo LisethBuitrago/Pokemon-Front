@@ -89,7 +89,6 @@
   margin: 0;
 }
 
-/* NUEVOS ESTILOS PARA LOS BOTONES */
 .contenedor-botones-login {
   display: flex;
   justify-content: space-around;
@@ -119,7 +118,6 @@
   margin-left: 8px;
 }
 
-/* FOOTER Y OTROS */
 .footer-box {
   width: 580px;
   padding: 15px;

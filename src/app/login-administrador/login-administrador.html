@@ -38,7 +38,6 @@
     <p class="version-text">WebAdmin v1.0</p>
   </div>
 
-  <!-- Modal de error -->
   <div class="modal-overlay" *ngIf="modalError.visible" (click)="cerrarModal()">
     <div class="cuadro-dialogo modal-error" (click)="$event.stopPropagation()">
       <h2 class="titulo-pokemon">{{ modalError.titulo }}</h2>
