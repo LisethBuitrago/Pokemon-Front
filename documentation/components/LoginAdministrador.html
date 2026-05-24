@@ -1,0 +1,1044 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>pokemon-front documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">pokemon-front documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  LoginAdministrador</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/login-administrador/login-administrador.ts</code>
+</p>
+
+
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-login-administrador</code></td>
+            </tr>
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./login-administrador.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./login-administrador.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#authAdminService" >authAdminService</a>
+                            </li>
+                            <li>
+                                <a href="#contrasenia" >contrasenia</a>
+                            </li>
+                            <li>
+                                <a href="#correo" >correo</a>
+                            </li>
+                            <li>
+                                <a href="#cortinaNegra" >cortinaNegra</a>
+                            </li>
+                            <li>
+                                <a href="#estaCargando" >estaCargando</a>
+                            </li>
+                            <li>
+                                <a href="#modalError" >modalError</a>
+                            </li>
+                            <li>
+                                <a href="#pokeballs" >pokeballs</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#router" >router</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#cerrarModal" >cerrarModal</a>
+                            </li>
+                            <li>
+                                <a href="#iniciarSesion" >iniciarSesion</a>
+                            </li>
+                            <li>
+                                <a href="#mostrarError" >mostrarError</a>
+                            </li>
+                            <li>
+                                <a href="#volverInicio" >volverInicio</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cerrarModal"></a>
+                    <span class="name">
+                        <span ><b>cerrarModal</b></span>
+                        <a href="#cerrarModal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cerrarModal()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="41"
+                                    class="link-to-prism">src/app/login-administrador/login-administrador.ts:41</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="iniciarSesion"></a>
+                    <span class="name">
+                        <span ><b>iniciarSesion</b></span>
+                        <a href="#iniciarSesion"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>iniciarSesion()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="51"
+                                    class="link-to-prism">src/app/login-administrador/login-administrador.ts:51</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="mostrarError"></a>
+                    <span class="name">
+                        <span ><b>mostrarError</b></span>
+                        <a href="#mostrarError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>mostrarError(titulo: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, mensaje: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, tipo: "error" | "conexion")</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="34"
+                                    class="link-to-prism">src/app/login-administrador/login-administrador.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Default value</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>titulo</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>mensaje</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>tipo</td>
+                                            <td>
+                                                        <code>&quot;error&quot; | &quot;conexion&quot;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>&#x27;error&#x27;</code>
+                                            </td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="volverInicio"></a>
+                    <span class="name">
+                        <span ><b>volverInicio</b></span>
+                        <a href="#volverInicio"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>volverInicio()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="45"
+                                    class="link-to-prism">src/app/login-administrador/login-administrador.ts:45</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="authAdminService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>authAdminService</b></span>
+                        <a href="#authAdminService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(AuthAdminService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/login-administrador/login-administrador.ts:25</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="contrasenia"></a>
+                    <span class="name">
+                        <span ><b>contrasenia</b></span>
+                        <a href="#contrasenia"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/app/login-administrador/login-administrador.ts:13</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="correo"></a>
+                    <span class="name">
+                        <span ><b>correo</b></span>
+                        <a href="#correo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/app/login-administrador/login-administrador.ts:12</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cortinaNegra"></a>
+                    <span class="name">
+                        <span ><b>cortinaNegra</b></span>
+                        <a href="#cortinaNegra"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/login-administrador/login-administrador.ts:15</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="estaCargando"></a>
+                    <span class="name">
+                        <span ><b>estaCargando</b></span>
+                        <a href="#estaCargando"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/login-administrador/login-administrador.ts:14</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="modalError"></a>
+                    <span class="name">
+                        <span ><b>modalError</b></span>
+                        <a href="#modalError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+    visible: false,
+    titulo: &#x27;¡ERROR!&#x27;,
+    mensaje: &#x27;&#x27;,
+    tipo: &#x27;error&#x27; as &#x27;error&#x27; | &#x27;conexion&#x27;,
+  }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/login-administrador/login-administrador.ts:17</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="pokeballs"></a>
+                    <span class="name">
+                        <span ><b>pokeballs</b></span>
+                        <a href="#pokeballs"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    &#x27;https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png&#x27;,
+    &#x27;https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/great-ball.png&#x27;,
+    &#x27;https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/ultra-ball.png&#x27;,
+    &#x27;https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/master-ball.png&#x27;,
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/login-administrador/login-administrador.ts:27</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="router"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>router</b></span>
+                        <a href="#router"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Router)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/login-administrador/login-administrador.ts:24</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, inject } from &#x27;@angular/core&#x27;;
+import { Router } from &#x27;@angular/router&#x27;;
+import { AuthAdminService } from &#x27;../services/auth-admin&#x27;;
+
+@Component({
+  selector: &#x27;app-login-administrador&#x27;,
+  standalone: false,
+  templateUrl: &#x27;./login-administrador.html&#x27;,
+  styleUrl: &#x27;./login-administrador.css&#x27;,
+})
+export class LoginAdministrador {
+  correo: string &#x3D; &#x27;&#x27;;
+  contrasenia: string &#x3D; &#x27;&#x27;;
+  estaCargando: boolean &#x3D; false;       // spinner / bloqueo de botones
+  cortinaNegra: boolean &#x3D; false;       // solo se activa en login exitoso
+
+  modalError &#x3D; {
+    visible: false,
+    titulo: &#x27;¡ERROR!&#x27;,
+    mensaje: &#x27;&#x27;,
+    tipo: &#x27;error&#x27; as &#x27;error&#x27; | &#x27;conexion&#x27;,
+  };
+
+  private router &#x3D; inject(Router);
+  private authAdminService &#x3D; inject(AuthAdminService);
+
+  pokeballs: string[] &#x3D; [
+    &#x27;https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png&#x27;,
+    &#x27;https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/great-ball.png&#x27;,
+    &#x27;https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/ultra-ball.png&#x27;,
+    &#x27;https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/master-ball.png&#x27;,
+  ];
+
+  mostrarError(titulo: string, mensaje: string, tipo: &#x27;error&#x27; | &#x27;conexion&#x27; &#x3D; &#x27;error&#x27;): void {
+    this.modalError.titulo &#x3D; titulo;
+    this.modalError.mensaje &#x3D; mensaje;
+    this.modalError.tipo &#x3D; tipo;
+    this.modalError.visible &#x3D; true;
+  }
+
+  cerrarModal(): void {
+    this.modalError.visible &#x3D; false;
+  }
+
+  volverInicio() {
+    const audioBoton &#x3D; new Audio(&#x27;botones.mp3&#x27;);
+    audioBoton.play().catch(() &#x3D;&gt; {});
+    this.router.navigate([&#x27;/inicio&#x27;]);
+  }
+
+  iniciarSesion() {
+    const audioBoton &#x3D; new Audio(&#x27;botones.mp3&#x27;);
+    audioBoton.play().catch(() &#x3D;&gt; {});
+
+    if (!this.correo || !this.contrasenia) {
+      this.mostrarError(&#x27;¡ALTO AHÍ!&#x27;, &#x27;Debes completar todos los campos antes de continuar.&#x27;);
+      return;
+    }
+
+    const pattern &#x3D; /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,6}$/;
+    if (!pattern.test(this.correo)) {
+      this.mostrarError(&#x27;¡FORMATO INVÁLIDO!&#x27;, &#x27;El correo ingresado no es válido.\nVerifica el formato:\nejemplo@dominio.com&#x27;);
+      return;
+    }
+
+    this.estaCargando &#x3D; true;
+
+    this.authAdminService.login(this.correo, this.contrasenia).subscribe({
+      next: () &#x3D;&gt; {
+        // Login exitoso: activar cortina y navegar
+        this.cortinaNegra &#x3D; true;
+        setTimeout(() &#x3D;&gt; {
+          this.estaCargando &#x3D; false;
+          this.router.navigate([&#x27;/admin-pokemon&#x27;]);
+        }, 800);
+      },
+      error: (error) &#x3D;&gt; {
+        // Error: quitar carga, NO activar cortina, mostrar modal
+        this.estaCargando &#x3D; false;
+        this.cortinaNegra &#x3D; false;
+
+        if (error.status &#x3D;&#x3D;&#x3D; 401) {
+          this.mostrarError(
+            &#x27;¡ACCESO DENEGADO!&#x27;,
+            &#x27;Correo o contraseña incorrectos.\nVerifica tus credenciales e\nintenta de nuevo.&#x27;,
+            &#x27;error&#x27;
+          );
+        } else if (error.status &#x3D;&#x3D;&#x3D; 0) {
+          this.mostrarError(
+            &#x27;¡SIN SEÑAL!&#x27;,
+            &#x27;No se pudo conectar con el\nservidor. Revisa tu conexión\no intenta más tarde.&#x27;,
+            &#x27;conexion&#x27;
+          );
+        } else {
+          this.mostrarError(
+            &#x27;¡ERROR INESPERADO!&#x27;,
+            &#x60;Ocurrió un error al intentar\ningresar. Código: ${error.status}.\nIntenta de nuevo.&#x60;,
+            &#x27;error&#x27;
+          );
+        }
+
+        console.error(&#x27;Error en el login de administrador:&#x27;, error);
+      }
+    });
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;gameboy-screen&quot;&gt;
+  &lt;div class&#x3D;&quot;cuadro-dialogo login-box&quot;&gt;
+    &lt;h2 class&#x3D;&quot;titulo-pokemon&quot;&gt;ACCESO&lt;br&gt;ADMINISTRADOR&lt;/h2&gt;
+
+    &lt;div class&#x3D;&quot;formulario&quot;&gt;
+      &lt;div class&#x3D;&quot;fila-formulario&quot;&gt;
+        &lt;div class&#x3D;&quot;etiqueta-con-icono&quot;&gt;
+          &lt;img src&#x3D;&quot;https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png&quot; alt&#x3D;&quot;pokeball&quot; class&#x3D;&quot;icono-gba&quot;&gt;
+          &lt;label&gt;CORREO&lt;/label&gt;
+        &lt;/div&gt;
+        &lt;input type&#x3D;&quot;text&quot; class&#x3D;&quot;input-gba&quot; [(ngModel)]&#x3D;&quot;correo&quot; placeholder&#x3D;&quot;ejemplo@gmail.com&quot;&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;fila-formulario&quot;&gt;
+        &lt;div class&#x3D;&quot;etiqueta-con-icono-key&quot;&gt;
+          &lt;img src&#x3D;&quot;https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/tm-electric.png&quot; alt&#x3D;&quot;llave&quot; class&#x3D;&quot;icono-key&quot;&gt;
+          &lt;label&gt;CONTRASEÑA&lt;/label&gt;
+        &lt;/div&gt;
+        &lt;input type&#x3D;&quot;password&quot; class&#x3D;&quot;input-gba&quot; [(ngModel)]&#x3D;&quot;contrasenia&quot; placeholder&#x3D;&quot;******&quot;&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;contenedor-botones-login&quot;&gt;
+        &lt;button class&#x3D;&quot;btn-gba&quot; (click)&#x3D;&quot;volverInicio()&quot;&gt;
+          &lt;span class&#x3D;&quot;flecha&quot;&gt;◀&lt;/span&gt; VOLVER
+        &lt;/button&gt;
+
+        &lt;button class&#x3D;&quot;btn-gba&quot; (click)&#x3D;&quot;iniciarSesion()&quot;&gt;
+          &lt;span class&#x3D;&quot;flecha&quot;&gt;▶&lt;/span&gt; ENTRAR
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;cuadro-dialogo footer-box&quot;&gt;
+    &lt;div class&#x3D;&quot;pokeballs-container&quot;&gt;
+      &lt;img *ngFor&#x3D;&quot;let pb of pokeballs&quot; [src]&#x3D;&quot;pb&quot; class&#x3D;&quot;mini-pokeball&quot;&gt;
+    &lt;/div&gt;
+    &lt;p class&#x3D;&quot;version-text&quot;&gt;WebAdmin v1.0&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;modal-overlay&quot; *ngIf&#x3D;&quot;modalError.visible&quot; (click)&#x3D;&quot;cerrarModal()&quot;&gt;
+    &lt;div class&#x3D;&quot;cuadro-dialogo modal-error&quot; (click)&#x3D;&quot;$event.stopPropagation()&quot;&gt;
+      &lt;h2 class&#x3D;&quot;titulo-pokemon&quot; [class.titulo-conexion]&#x3D;&quot;modalError.tipo &#x3D;&#x3D;&#x3D; &#x27;conexion&#x27;&quot;&gt;{{ modalError.titulo }}&lt;/h2&gt;
+      &lt;p class&#x3D;&quot;modal-mensaje&quot; [class.modal-mensaje-conexion]&#x3D;&quot;modalError.tipo &#x3D;&#x3D;&#x3D; &#x27;conexion&#x27;&quot;&gt;{{ modalError.mensaje }}&lt;/p&gt;
+      &lt;div class&#x3D;&quot;contenedor-botones-login&quot; style&#x3D;&quot;justify-content: center;&quot;&gt;
+        &lt;button class&#x3D;&quot;btn-gba&quot; (click)&#x3D;&quot;cerrarModal()&quot;&gt;
+          &lt;span class&#x3D;&quot;flecha&quot;&gt;▶&lt;/span&gt; ACEPTAR
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;
+
+&lt;div class&#x3D;&quot;cortina-negra&quot; [class.visible]&#x3D;&quot;cortinaNegra&quot;&gt;&lt;/div&gt;
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="gameboy-screen">  <div class="cuadro-dialogo login-box">    <h2 class="titulo-pokemon">ACCESO<br>ADMINISTRADOR</h2>    <div class="formulario">      <div class="fila-formulario">        <div class="etiqueta-con-icono">          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="pokeball" class="icono-gba">          <label>CORREO</label>        </div>        <input type="text" class="input-gba" [(ngModel)]="correo" placeholder="ejemplo@gmail.com">      </div>      <div class="fila-formulario">        <div class="etiqueta-con-icono-key">          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/tm-electric.png" alt="llave" class="icono-key">          <label>CONTRASEÑA</label>        </div>        <input type="password" class="input-gba" [(ngModel)]="contrasenia" placeholder="******">      </div>      <div class="contenedor-botones-login">        <button class="btn-gba" (click)="volverInicio()">          <span class="flecha">◀</span> VOLVER        </button>        <button class="btn-gba" (click)="iniciarSesion()">          <span class="flecha">▶</span> ENTRAR        </button>      </div>    </div>  </div>  <div class="cuadro-dialogo footer-box">    <div class="pokeballs-container">      <img *ngFor="let pb of pokeballs" [src]="pb" class="mini-pokeball">    </div>    <p class="version-text">WebAdmin v1.0</p>  </div>  <div class="modal-overlay" *ngIf="modalError.visible" (click)="cerrarModal()">    <div class="cuadro-dialogo modal-error" (click)="$event.stopPropagation()">      <h2 class="titulo-pokemon" [class.titulo-conexion]="modalError.tipo === \'conexion\'">{{ modalError.titulo }}</h2>      <p class="modal-mensaje" [class.modal-mensaje-conexion]="modalError.tipo === \'conexion\'">{{ modalError.mensaje }}</p>      <div class="contenedor-botones-login" style="justify-content: center;">        <button class="btn-gba" (click)="cerrarModal()">          <span class="flecha">▶</span> ACEPTAR        </button>      </div>    </div>  </div></div><div class="cortina-negra" [class.visible]="cortinaNegra"></div></div>'
+    var COMPONENTS = [{'name': 'AdminAtaques', 'selector': 'app-admin-ataques'},{'name': 'AdminEntrenadores', 'selector': 'app-admin-entrenadores'},{'name': 'AdminObjetos', 'selector': 'app-admin-objetos'},{'name': 'AdminPokemon', 'selector': 'app-admin-pokemon'},{'name': 'AdminPokemonDetalle', 'selector': 'app-admin-pokemon-detalle'},{'name': 'App', 'selector': 'app-root'},{'name': 'CajaDialogo', 'selector': 'app-caja-dialogo'},{'name': 'CentroPokemon', 'selector': 'app-centro-pokemon'},{'name': 'CrearCuentaUsuario', 'selector': 'app-crearcuenta-usuario'},{'name': 'Idioma', 'selector': 'app-idioma'},{'name': 'Inicio', 'selector': 'app-inicio'},{'name': 'LoginAdministrador', 'selector': 'app-login-administrador'},{'name': 'LoginUsuario', 'selector': 'app-login-usuario'},{'name': 'MapaPrincipal', 'selector': 'app-mapa-principal'},{'name': 'Pokemon', 'selector': 'app-pokemon'},{'name': 'PokemonDetalle', 'selector': 'app-pokemon-detalle'},{'name': 'ProfesorOakPresentacion', 'selector': 'app-profesor-oak-presentacion'},{'name': 'Tienda', 'selector': 'app-tienda'},{'name': 'ZonaCaptura', 'selector': 'app-zona-captura'},{'name': 'ZonaGimnasio', 'selector': 'app-zona-gimnasio'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'LoginAdministrador'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'LoginAdministrador.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

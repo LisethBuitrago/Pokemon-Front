@@ -1,0 +1,4169 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>pokemon-front documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">pokemon-front documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  ZonaGimnasio</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/zona-gimnasio/zona-gimnasio.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Componente encargado de gestionar la zona del gimnasio.</p>
+<p>Responsabilidades:</p>
+<ul>
+<li>Controlar movimiento del jugador.</li>
+<li>Gestionar colisiones y navegación.</li>
+<li>Administrar combates contra líderes e IA.</li>
+<li>Cargar equipo Pokémon del usuario.</li>
+<li>Manejar música del gimnasio y combate.</li>
+<li>Actualizar estados y resultados de batalla.</li>
+</ul>
+<p>Implementa:</p>
+<ul>
+<li>OnInit: inicialización de recursos.</li>
+<li>OnDestroy: liberación de recursos.</li>
+</ul>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.io/api/core/OnInit" target="_blank" >OnInit</a></code>
+                    <code><a href="https://angular.io/api/core/OnDestroy" target="_blank" >OnDestroy</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-zona-gimnasio</code></td>
+            </tr>
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./zona-gimnasio.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./zona-gimnasio.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#altoFrame" >altoFrame</a>
+                            </li>
+                            <li>
+                                <a href="#altoMapa" >altoMapa</a>
+                            </li>
+                            <li>
+                                <a href="#altoVista" >altoVista</a>
+                            </li>
+                            <li>
+                                <a href="#anchoFrame" >anchoFrame</a>
+                            </li>
+                            <li>
+                                <a href="#anchoMapa" >anchoMapa</a>
+                            </li>
+                            <li>
+                                <a href="#anchoVista" >anchoVista</a>
+                            </li>
+                            <li>
+                                <a href="#camaraX" >camaraX</a>
+                            </li>
+                            <li>
+                                <a href="#camaraY" >camaraY</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#cd" >cd</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#combateService" >combateService</a>
+                            </li>
+                            <li>
+                                <a href="#direccionActual" >direccionActual</a>
+                            </li>
+                            <li>
+                                <a href="#equipoCargado" >equipoCargado</a>
+                            </li>
+                            <li>
+                                <a href="#equipoJugador" >equipoJugador</a>
+                            </li>
+                            <li>
+                                <a href="#equipoRival" >equipoRival</a>
+                            </li>
+                            <li>
+                                <a href="#faseActual" >faseActual</a>
+                            </li>
+                            <li>
+                                <a href="#frameX" >frameX</a>
+                            </li>
+                            <li>
+                                <a href="#frameY" >frameY</a>
+                            </li>
+                            <li>
+                                <a href="#idUsuarioLogueado" >idUsuarioLogueado</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#intervaloMovimiento" >intervaloMovimiento</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#juegoService" >juegoService</a>
+                            </li>
+                            <li>
+                                <a href="#logsBatalla" >logsBatalla</a>
+                            </li>
+                            <li>
+                                <a href="#mapaGimnasio" >mapaGimnasio</a>
+                            </li>
+                            <li>
+                                <a href="#matrizZona" >matrizZona</a>
+                            </li>
+                            <li>
+                                <a href="#mensajeAlerta" >mensajeAlerta</a>
+                            </li>
+                            <li>
+                                <a href="#mostrarAlerta" >mostrarAlerta</a>
+                            </li>
+                            <li>
+                                <a href="#musicaGym" >musicaGym</a>
+                            </li>
+                            <li>
+                                <a href="#musicaIniciada" >musicaIniciada</a>
+                            </li>
+                            <li>
+                                <a href="#musicaPelea" >musicaPelea</a>
+                            </li>
+                            <li>
+                                <a href="#paso" >paso</a>
+                            </li>
+                            <li>
+                                <a href="#pokemonActivo" >pokemonActivo</a>
+                            </li>
+                            <li>
+                                <a href="#pokemonRival" >pokemonRival</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#pokemonService" >pokemonService</a>
+                            </li>
+                            <li>
+                                <a href="#posicionFondo" >posicionFondo</a>
+                            </li>
+                            <li>
+                                <a href="#pX" >pX</a>
+                            </li>
+                            <li>
+                                <a href="#pY" >pY</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#router" >router</a>
+                            </li>
+                            <li>
+                                <a href="#spriteActual" >spriteActual</a>
+                            </li>
+                            <li>
+                                <a href="#spritePersonajeHombre" >spritePersonajeHombre</a>
+                            </li>
+                            <li>
+                                <a href="#spritePersonajeMujer" >spritePersonajeMujer</a>
+                            </li>
+                            <li>
+                                <a href="#spriteX" >spriteX</a>
+                            </li>
+                            <li>
+                                <a href="#spriteY" >spriteY</a>
+                            </li>
+                            <li>
+                                <a href="#subFaseBatalla" >subFaseBatalla</a>
+                            </li>
+                            <li>
+                                <a href="#tipoCombateActual" >tipoCombateActual</a>
+                            </li>
+                            <li>
+                                <a href="#transicionActiva" >transicionActiva</a>
+                            </li>
+                            <li>
+                                <a href="#turnoJugador" >turnoJugador</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#actualizarEstadoPokemon" >actualizarEstadoPokemon</a>
+                            </li>
+                            <li>
+                                <a href="#actualizarPosicion" >actualizarPosicion</a>
+                            </li>
+                            <li>
+                                <a href="#actualizarSprite" >actualizarSprite</a>
+                            </li>
+                            <li>
+                                <a href="#cambiarSubFase" >cambiarSubFase</a>
+                            </li>
+                            <li>
+                                <a href="#cargarEquipoDesdeServidor" >cargarEquipoDesdeServidor</a>
+                            </li>
+                            <li>
+                                <a href="#cerrarAlerta" >cerrarAlerta</a>
+                            </li>
+                            <li>
+                                <a href="#detenerMovimiento" >detenerMovimiento</a>
+                            </li>
+                            <li>
+                                <a href="#detenerMovimientoCelular" >detenerMovimientoCelular</a>
+                            </li>
+                            <li>
+                                <a href="#ejecutarMovimientoAtaque" >ejecutarMovimientoAtaque</a>
+                            </li>
+                            <li>
+                                <a href="#ejecutarTurnoRival" >ejecutarTurnoRival</a>
+                            </li>
+                            <li>
+                                <a href="#finalizarCombate" >finalizarCombate</a>
+                            </li>
+                            <li>
+                                <a href="#generarCombate" >generarCombate</a>
+                            </li>
+                            <li>
+                                <a href="#iniciarMovimientoCelular" >iniciarMovimientoCelular</a>
+                            </li>
+                            <li>
+                                    <span class="modifier"></span>
+                                <a href="#manejarTeclado" >manejarTeclado</a>
+                            </li>
+                            <li>
+                                <a href="#mostrarMensajeRetro" >mostrarMensajeRetro</a>
+                            </li>
+                            <li>
+                                <a href="#moverPersonaje" >moverPersonaje</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnDestroy" >ngOnDestroy</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#obtenerAtaquesDisponibles" >obtenerAtaquesDisponibles</a>
+                            </li>
+                            <li>
+                                <a href="#procesarDebilitamiento" >procesarDebilitamiento</a>
+                            </li>
+                            <li>
+                                <a href="#rebotarPersonaje" >rebotarPersonaje</a>
+                            </li>
+                            <li>
+                                    <span class="modifier"></span>
+                                <a href="#soltarTecla" >soltarTecla</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>HostListeners</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#window:keydown" >window:keydown</a>
+                            </li>
+                            <li>
+                                <a href="#window:keyup" >window:keyup</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+        </tbody>
+    </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    <h3>HostListeners</h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="window:keydown"></a>
+                    <span class="name">
+                        <span ><b>window:keydown</b></span>
+                        <a href="#window:keydown"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                    <i>Arguments : </i><code>'$event' </code>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>window:keydown(event: KeyboardEvent)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="246"
+                                    class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:246</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Captura eventos del teclado.</p>
+<p>Controla:</p>
+<ul>
+<li>Movimiento</li>
+<li>Confirmaciones</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Evento teclado.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="window:keyup"></a>
+                    <span class="name">
+                        <span ><b>window:keyup</b></span>
+                        <a href="#window:keyup"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>window:keyup()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="270"
+                                    class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:270</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Detecta liberación de tecla.</p>
+</div>
+
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="actualizarEstadoPokemon"></a>
+                    <span class="name">
+                        <span ><b>actualizarEstadoPokemon</b></span>
+                        <a href="#actualizarEstadoPokemon"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>actualizarEstadoPokemon(pokemon: <a href="../interfaces/PokemonModel.html" target="_self">PokemonModel</a>, nuevoEstado: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="603"
+                                    class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:603</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Actualiza estado del Pokémon.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>pokemon</td>
+                                            <td>
+                                                            <code><a href="../interfaces/PokemonModel.html" target="_self" >PokemonModel</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Pokémon a modificar.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>nuevoEstado</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Nuevo estado.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="actualizarPosicion"></a>
+                    <span class="name">
+                        <span ><b>actualizarPosicion</b></span>
+                        <a href="#actualizarPosicion"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>actualizarPosicion()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="626"
+                                    class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:626</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Actualiza posición del personaje
+y cámara.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="actualizarSprite"></a>
+                    <span class="name">
+                        <span ><b>actualizarSprite</b></span>
+                        <a href="#actualizarSprite"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>actualizarSprite()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="637"
+                                    class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:637</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Actualiza frame del sprite.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cambiarSubFase"></a>
+                    <span class="name">
+                        <span ><b>cambiarSubFase</b></span>
+                        <a href="#cambiarSubFase"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cambiarSubFase(fase: "menu" | "ataques")</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="645"
+                                    class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:645</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Cambia subfase actual del combate.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>fase</td>
+                                            <td>
+                                                        <code>&quot;menu&quot; | &quot;ataques&quot;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Nueva fase.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cargarEquipoDesdeServidor"></a>
+                    <span class="name">
+                        <span ><b>cargarEquipoDesdeServidor</b></span>
+                        <a href="#cargarEquipoDesdeServidor"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cargarEquipoDesdeServidor()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="177"
+                                    class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:177</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Inicia movimiento continuo.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cerrarAlerta"></a>
+                    <span class="name">
+                        <span ><b>cerrarAlerta</b></span>
+                        <a href="#cerrarAlerta"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cerrarAlerta()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="167"
+                                    class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:167</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Detecta liberación de tecla.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="detenerMovimiento"></a>
+                    <span class="name">
+                        <span ><b>detenerMovimiento</b></span>
+                        <a href="#detenerMovimiento"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>detenerMovimiento()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="306"
+                                    class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:306</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Detiene cualquier movimiento activo.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="detenerMovimientoCelular"></a>
+                    <span class="name">
+                        <span ><b>detenerMovimientoCelular</b></span>
+                        <a href="#detenerMovimientoCelular"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>detenerMovimientoCelular()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="300"
+                                    class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:300</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Detiene movimiento móvil.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ejecutarMovimientoAtaque"></a>
+                    <span class="name">
+                        <span ><b>ejecutarMovimientoAtaque</b></span>
+                        <a href="#ejecutarMovimientoAtaque"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ejecutarMovimientoAtaque(ataque: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="481"
+                                    class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:481</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Ejecuta ataque seleccionado.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>ataque</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Nombre del ataque.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ejecutarTurnoRival"></a>
+                    <span class="name">
+                        <span ><b>ejecutarTurnoRival</b></span>
+                        <a href="#ejecutarTurnoRival"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ejecutarTurnoRival()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="521"
+                                    class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:521</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Ejecuta turno automático del rival.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="finalizarCombate"></a>
+                    <span class="name">
+                        <span ><b>finalizarCombate</b></span>
+                        <a href="#finalizarCombate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>finalizarCombate(ganoBatalla: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank">boolean</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="548"
+                                    class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:548</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Finaliza combate activo.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>ganoBatalla</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Indica si el usuario ganó.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="generarCombate"></a>
+                    <span class="name">
+                        <span ><b>generarCombate</b></span>
+                        <a href="#generarCombate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>generarCombate(tipo: "lider" | "ia")</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="376"
+                                    class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:376</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Genera combate automático.</p>
+<p>Tipos:</p>
+<ul>
+<li>Líder de gimnasio</li>
+<li>Entrenador IA</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>tipo</td>
+                                            <td>
+                                                        <code>&quot;lider&quot; | &quot;ia&quot;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Tipo combate.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="iniciarMovimientoCelular"></a>
+                    <span class="name">
+                        <span ><b>iniciarMovimientoCelular</b></span>
+                        <a href="#iniciarMovimientoCelular"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>iniciarMovimientoCelular(direccion: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="278"
+                                    class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:278</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Inicia movimiento continuo.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>direccion</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Dirección recibida.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="manejarTeclado"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                        <span ><b>manejarTeclado</b></span>
+                        <a href="#manejarTeclado"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>manejarTeclado(event: KeyboardEvent)</code>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <b>Decorators : </b>
+                    <br />
+                    <code>@HostListener(&#x27;window:keydown&#x27;, [&#x27;$event&#x27;])<br /></code>
+                </td>
+            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="246"
+                                    class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:246</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Captura eventos del teclado.</p>
+<p>Controla:</p>
+<ul>
+<li>Movimiento</li>
+<li>Confirmaciones</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>KeyboardEvent</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Evento teclado.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="mostrarMensajeRetro"></a>
+                    <span class="name">
+                        <span ><b>mostrarMensajeRetro</b></span>
+                        <a href="#mostrarMensajeRetro"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>mostrarMensajeRetro(mensaje: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="159"
+                                    class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:159</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Captura eventos del teclado.</p>
+<p>Controla:</p>
+<ul>
+<li>Movimiento</li>
+<li>Confirmaciones</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>mensaje</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="moverPersonaje"></a>
+                    <span class="name">
+                        <span ><b>moverPersonaje</b></span>
+                        <a href="#moverPersonaje"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>moverPersonaje(direccion: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="325"
+                                    class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:325</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Mueve al personaje en el mapa.</p>
+<p>Valida:</p>
+<ul>
+<li>Colisiones</li>
+<li>Transiciones</li>
+<li>Inicio de combate</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>direccion</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Dirección solicitada.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnDestroy"></a>
+                    <span class="name">
+                        <span ><b>ngOnDestroy</b></span>
+                        <a href="#ngOnDestroy"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnDestroy()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="143"
+                                    class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:143</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Libera recursos al destruir componente.</p>
+<ul>
+<li>Detiene movimiento.</li>
+<li>Detiene música.</li>
+</ul>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="121"
+                                    class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:121</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Inicializa el componente:</p>
+<ul>
+<li>Configura sprites.</li>
+<li>Configura posición inicial.</li>
+<li>Carga equipo Pokémon.</li>
+<li>Configura música.</li>
+</ul>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="obtenerAtaquesDisponibles"></a>
+                    <span class="name">
+                        <span ><b>obtenerAtaquesDisponibles</b></span>
+                        <a href="#obtenerAtaquesDisponibles"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>obtenerAtaquesDisponibles(pokemon: <a href="../interfaces/PokemonModel.html" target="_self">PokemonModel | null</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="226"
+                                    class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:226</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Obtiene ataques válidos
+de un Pokémon.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>pokemon</td>
+                                            <td>
+                                                            <code><a href="../interfaces/PokemonModel.html" target="_self" >PokemonModel | null</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Pokémon seleccionado.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>string[]</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Lista de ataques disponibles.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="procesarDebilitamiento"></a>
+                    <span class="name">
+                        <span ><b>procesarDebilitamiento</b></span>
+                        <a href="#procesarDebilitamiento"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>procesarDebilitamiento()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="587"
+                                    class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:587</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Procesa debilitamiento
+de un Pokémon aliado.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="rebotarPersonaje"></a>
+                    <span class="name">
+                        <span ><b>rebotarPersonaje</b></span>
+                        <a href="#rebotarPersonaje"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>rebotarPersonaje()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="469"
+                                    class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:469</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Retrocede personaje si
+una acción no es válida.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="soltarTecla"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                        <span ><b>soltarTecla</b></span>
+                        <a href="#soltarTecla"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>soltarTecla()</code>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <b>Decorators : </b>
+                    <br />
+                    <code>@HostListener(&#x27;window:keyup&#x27;)<br /></code>
+                </td>
+            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="270"
+                                    class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:270</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Detecta liberación de tecla.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="altoFrame"></a>
+                    <span class="name">
+                        <span ><b>altoFrame</b></span>
+                        <a href="#altoFrame"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>48</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="75" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:75</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="altoMapa"></a>
+                    <span class="name">
+                        <span ><b>altoMapa</b></span>
+                        <a href="#altoMapa"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>608</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="65" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:65</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="altoVista"></a>
+                    <span class="name">
+                        <span ><b>altoVista</b></span>
+                        <a href="#altoVista"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>600</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="67" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:67</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="anchoFrame"></a>
+                    <span class="name">
+                        <span ><b>anchoFrame</b></span>
+                        <a href="#anchoFrame"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>32</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="74" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:74</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="anchoMapa"></a>
+                    <span class="name">
+                        <span ><b>anchoMapa</b></span>
+                        <a href="#anchoMapa"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>512</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="64" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:64</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="anchoVista"></a>
+                    <span class="name">
+                        <span ><b>anchoVista</b></span>
+                        <a href="#anchoVista"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>800</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="66" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:66</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="camaraX"></a>
+                    <span class="name">
+                        <span ><b>camaraX</b></span>
+                        <a href="#camaraX"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="70" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:70</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="camaraY"></a>
+                    <span class="name">
+                        <span ><b>camaraY</b></span>
+                        <a href="#camaraY"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="71" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:71</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cd"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>cd</b></span>
+                        <a href="#cd"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(ChangeDetectorRef)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:41</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="combateService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>combateService</b></span>
+                        <a href="#combateService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(CombateService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:40</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="direccionActual"></a>
+                    <span class="name">
+                        <span ><b>direccionActual</b></span>
+                        <a href="#direccionActual"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="80" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:80</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="equipoCargado"></a>
+                    <span class="name">
+                        <span ><b>equipoCargado</b></span>
+                        <a href="#equipoCargado"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:49</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="equipoJugador"></a>
+                    <span class="name">
+                        <span ><b>equipoJugador</b></span>
+                        <a href="#equipoJugador"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/PokemonModel.html" target="_self" >PokemonModel[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="86" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:86</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="equipoRival"></a>
+                    <span class="name">
+                        <span ><b>equipoRival</b></span>
+                        <a href="#equipoRival"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/PokemonModel.html" target="_self" >PokemonModel[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="89" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:89</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="faseActual"></a>
+                    <span class="name">
+                        <span ><b>faseActual</b></span>
+                        <a href="#faseActual"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>&quot;exploracion&quot; | &quot;batalla&quot;</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;exploracion&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="82" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:82</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="frameX"></a>
+                    <span class="name">
+                        <span ><b>frameX</b></span>
+                        <a href="#frameX"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="76" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:76</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="frameY"></a>
+                    <span class="name">
+                        <span ><b>frameY</b></span>
+                        <a href="#frameY"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="77" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:77</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="idUsuarioLogueado"></a>
+                    <span class="name">
+                        <span ><b>idUsuarioLogueado</b></span>
+                        <a href="#idUsuarioLogueado"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:48</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="intervaloMovimiento"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>intervaloMovimiento</b></span>
+                        <a href="#intervaloMovimiento"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>ReturnType&lt;unknown&gt; | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="79" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:79</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="juegoService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>juegoService</b></span>
+                        <a href="#juegoService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(JuegoService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:38</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="logsBatalla"></a>
+                    <span class="name">
+                        <span ><b>logsBatalla</b></span>
+                        <a href="#logsBatalla"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="88" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:88</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="mapaGimnasio"></a>
+                    <span class="name">
+                        <span ><b>mapaGimnasio</b></span>
+                        <a href="#mapaGimnasio"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;/zona-gimnasio.jpg&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:54</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="matrizZona"></a>
+                    <span class="name">
+                        <span ><b>matrizZona</b></span>
+                        <a href="#matrizZona"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number[][]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 5, 5, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1],
+    [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
+    [1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 0, 6, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 4, 0, 0, 0, 0, 4, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 4, 1, 0, 0, 0, 4, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1],
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="92" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:92</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="mensajeAlerta"></a>
+                    <span class="name">
+                        <span ><b>mensajeAlerta</b></span>
+                        <a href="#mensajeAlerta"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="52" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:52</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="mostrarAlerta"></a>
+                    <span class="name">
+                        <span ><b>mostrarAlerta</b></span>
+                        <a href="#mostrarAlerta"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:51</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="musicaGym"></a>
+                    <span class="name">
+                        <span ><b>musicaGym</b></span>
+                        <a href="#musicaGym"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new Audio(&#x27;/gym.mp3&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:43</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="musicaIniciada"></a>
+                    <span class="name">
+                        <span ><b>musicaIniciada</b></span>
+                        <a href="#musicaIniciada"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:46</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="musicaPelea"></a>
+                    <span class="name">
+                        <span ><b>musicaPelea</b></span>
+                        <a href="#musicaPelea"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new Audio(&#x27;/pelea.mp3&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:44</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="paso"></a>
+                    <span class="name">
+                        <span ><b>paso</b></span>
+                        <a href="#paso"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>32</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="63" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:63</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="pokemonActivo"></a>
+                    <span class="name">
+                        <span ><b>pokemonActivo</b></span>
+                        <a href="#pokemonActivo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/PokemonModel.html" target="_self" >PokemonModel | null</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="87" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:87</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="pokemonRival"></a>
+                    <span class="name">
+                        <span ><b>pokemonRival</b></span>
+                        <a href="#pokemonRival"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/PokemonModel.html" target="_self" >PokemonModel | null</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="85" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:85</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="pokemonService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>pokemonService</b></span>
+                        <a href="#pokemonService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(PokemonService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:39</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="posicionFondo"></a>
+                    <span class="name">
+                        <span ><b>posicionFondo</b></span>
+                        <a href="#posicionFondo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;0px 0px&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="60" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:60</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="pX"></a>
+                    <span class="name">
+                        <span ><b>pX</b></span>
+                        <a href="#pX"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>224</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="68" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:68</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="pY"></a>
+                    <span class="name">
+                        <span ><b>pY</b></span>
+                        <a href="#pY"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>512</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="69" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:69</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="router"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>router</b></span>
+                        <a href="#router"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Router)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:37</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="spriteActual"></a>
+                    <span class="name">
+                        <span ><b>spriteActual</b></span>
+                        <a href="#spriteActual"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="59" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:59</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="spritePersonajeHombre"></a>
+                    <span class="name">
+                        <span ><b>spritePersonajeHombre</b></span>
+                        <a href="#spritePersonajeHombre"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;https://res.cloudinary.com/dqmacbgi6/image/upload/f_auto,q_auto/overworld_sprite_template_for_pokemon_games_by_cynthiacelestic_d8h0v36_cpg5j4&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:57</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="spritePersonajeMujer"></a>
+                    <span class="name">
+                        <span ><b>spritePersonajeMujer</b></span>
+                        <a href="#spritePersonajeMujer"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;https://res.cloudinary.com/dqmacbgi6/image/upload/f_auto,q_auto/green_manga_by_miused_dfz6h8l_ntt5ih&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:55</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="spriteX"></a>
+                    <span class="name">
+                        <span ><b>spriteX</b></span>
+                        <a href="#spriteX"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="72" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:72</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="spriteY"></a>
+                    <span class="name">
+                        <span ><b>spriteY</b></span>
+                        <a href="#spriteY"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="73" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:73</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="subFaseBatalla"></a>
+                    <span class="name">
+                        <span ><b>subFaseBatalla</b></span>
+                        <a href="#subFaseBatalla"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>&quot;menu&quot; | &quot;ataques&quot;</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;menu&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="83" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:83</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="tipoCombateActual"></a>
+                    <span class="name">
+                        <span ><b>tipoCombateActual</b></span>
+                        <a href="#tipoCombateActual"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>&quot;lider&quot; | &quot;ia&quot; | &quot;pvp&quot; | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="84" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:84</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="transicionActiva"></a>
+                    <span class="name">
+                        <span ><b>transicionActiva</b></span>
+                        <a href="#transicionActiva"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="61" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:61</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="turnoJugador"></a>
+                    <span class="name">
+                        <span ><b>turnoJugador</b></span>
+                        <a href="#turnoJugador"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="90" class="link-to-prism">src/app/zona-gimnasio/zona-gimnasio.ts:90</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+  Component,
+  HostListener,
+  inject,
+  OnInit,
+  OnDestroy,
+  ChangeDetectorRef,
+} from &#x27;@angular/core&#x27;;
+import { Router } from &#x27;@angular/router&#x27;;
+import { JuegoService } from &#x27;../services/juego.service&#x27;;
+import { PokemonService } from &#x27;../services/pokemon.service&#x27;;
+import { CombateService } from &#x27;../services/combate.service&#x27;;
+import { PokemonModel } from &#x27;../models/pokemon.model&#x27;;
+import { forkJoin } from &#x27;rxjs&#x27;;
+/**
+ * Componente encargado de gestionar la zona del gimnasio.
+ *
+ * Responsabilidades:
+ * - Controlar movimiento del jugador.
+ * - Gestionar colisiones y navegación.
+ * - Administrar combates contra líderes e IA.
+ * - Cargar equipo Pokémon del usuario.
+ * - Manejar música del gimnasio y combate.
+ * - Actualizar estados y resultados de batalla.
+ *
+ * Implementa:
+ * - OnInit: inicialización de recursos.
+ * - OnDestroy: liberación de recursos.
+ */
+@Component({
+  selector: &#x27;app-zona-gimnasio&#x27;,
+  standalone: false,
+  templateUrl: &#x27;./zona-gimnasio.html&#x27;,
+  styleUrl: &#x27;./zona-gimnasio.css&#x27;,
+})
+export class ZonaGimnasio implements OnInit, OnDestroy {
+  private router &#x3D; inject(Router);
+  private juegoService &#x3D; inject(JuegoService);
+  private pokemonService &#x3D; inject(PokemonService);
+  private combateService &#x3D; inject(CombateService);
+  private cd &#x3D; inject(ChangeDetectorRef);
+
+  musicaGym &#x3D; new Audio(&#x27;/gym.mp3&#x27;);
+  musicaPelea &#x3D; new Audio(&#x27;/pelea.mp3&#x27;);
+
+  musicaIniciada &#x3D; false;
+
+  idUsuarioLogueado: number &#x3D; 0;
+  equipoCargado: boolean &#x3D; false;
+
+  mostrarAlerta: boolean &#x3D; false;
+  mensajeAlerta: string &#x3D; &#x27;&#x27;;
+
+  mapaGimnasio &#x3D; &#x27;/zona-gimnasio.jpg&#x27;;
+  spritePersonajeMujer &#x3D;
+    &#x27;https://res.cloudinary.com/dqmacbgi6/image/upload/f_auto,q_auto/green_manga_by_miused_dfz6h8l_ntt5ih&#x27;;
+  spritePersonajeHombre &#x3D;
+    &#x27;https://res.cloudinary.com/dqmacbgi6/image/upload/f_auto,q_auto/overworld_sprite_template_for_pokemon_games_by_cynthiacelestic_d8h0v36_cpg5j4&#x27;;
+  spriteActual &#x3D; &#x27;&#x27;;
+  posicionFondo &#x3D; &#x27;0px 0px&#x27;;
+  transicionActiva &#x3D; false;
+
+  paso &#x3D; 32;
+  anchoMapa &#x3D; 512;
+  altoMapa &#x3D; 608;
+  anchoVista &#x3D; 800;
+  altoVista &#x3D; 600;
+  pX &#x3D; 224;
+  pY &#x3D; 512;
+  camaraX &#x3D; 0;
+  camaraY &#x3D; 0;
+  spriteX &#x3D; 0;
+  spriteY &#x3D; 0;
+  anchoFrame &#x3D; 32;
+  altoFrame &#x3D; 48;
+  frameX &#x3D; 0;
+  frameY &#x3D; 0;
+
+  private intervaloMovimiento: ReturnType&lt;typeof setInterval&gt; | null &#x3D; null;
+  direccionActual &#x3D; &#x27;&#x27;;
+
+  faseActual: &#x27;exploracion&#x27; | &#x27;batalla&#x27; &#x3D; &#x27;exploracion&#x27;;
+  subFaseBatalla: &#x27;menu&#x27; | &#x27;ataques&#x27; &#x3D; &#x27;menu&#x27;;
+  tipoCombateActual: &#x27;lider&#x27; | &#x27;ia&#x27; | &#x27;pvp&#x27; | null &#x3D; null;
+  pokemonRival: PokemonModel | null &#x3D; null;
+  equipoJugador: PokemonModel[] &#x3D; [];
+  pokemonActivo: PokemonModel | null &#x3D; null;
+  logsBatalla: string[] &#x3D; [];
+  equipoRival: PokemonModel[] &#x3D; [];
+  turnoJugador &#x3D; true;
+
+  matrizZona: number[][] &#x3D; [
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 5, 5, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1],
+    [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
+    [1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 0, 6, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 4, 0, 0, 0, 0, 4, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 4, 1, 0, 0, 0, 4, 1, 1, 1, 1, 1],
+    [1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1],
+  ];
+  /**
+   * Inicializa el componente:
+   *
+   * - Configura sprites.
+   * - Configura posición inicial.
+   * - Carga equipo Pokémon.
+   * - Configura música.
+   */
+  ngOnInit() {
+    const generoGuardado &#x3D; this.juegoService.generoSeleccionado || localStorage.getItem(&#x27;generoUsuario&#x27;) || &#x27;hombre&#x27;;
+    this.spriteActual &#x3D;
+      generoGuardado &#x3D;&#x3D;&#x3D; &#x27;mujer&#x27;
+        ? this.spritePersonajeMujer
+        : this.spritePersonajeHombre;   this.actualizarPosicion();
+    this.actualizarSprite();
+    this.cargarEquipoDesdeServidor();
+
+    this.musicaGym.loop &#x3D; true;
+    this.musicaGym.volume &#x3D; 0.3;
+
+    this.musicaPelea.loop &#x3D; true;
+    this.musicaPelea.volume &#x3D; 0.3;
+  }
+
+  /**
+   * Libera recursos al destruir componente.
+   *
+   * - Detiene movimiento.
+   * - Detiene música.
+   */
+  ngOnDestroy() {
+    this.detenerMovimiento();
+    this.musicaGym.pause();
+    this.musicaGym.currentTime &#x3D; 0;
+    this.musicaPelea.pause();
+    this.musicaPelea.currentTime &#x3D; 0;
+  }
+  /**
+   * Captura eventos del teclado.
+   *
+   * Controla:
+   * - Movimiento
+   * - Confirmaciones
+   *
+   * @param event Evento teclado.
+   */
+  mostrarMensajeRetro(mensaje: string) {
+    this.mensajeAlerta &#x3D; mensaje;
+    this.mostrarAlerta &#x3D; true;
+    this.cd.detectChanges();
+  }
+  /**
+   * Detecta liberación de tecla.
+   */
+  cerrarAlerta() {
+    this.mostrarAlerta &#x3D; false;
+    this.mensajeAlerta &#x3D; &#x27;&#x27;;
+    this.cd.detectChanges();
+  }
+  /**
+   * Inicia movimiento continuo.
+   *
+   * @param direccion Dirección recibida.
+   */
+  cargarEquipoDesdeServidor() {
+    const idLocal &#x3D; localStorage.getItem(&#x27;idUsuario&#x27;);
+
+    if (!idLocal) {
+      this.mostrarMensajeRetro(&quot;Error: No se encontró tu sesión. Redirigiendo...&quot;);
+      setTimeout(() &#x3D;&gt; this.router.navigate([&#x27;/&#x27;]), 2000);
+      return;
+    }
+
+    this.idUsuarioLogueado &#x3D; Number(idLocal) || 1;
+
+    this.pokemonService.buscarPorEntrenador(this.idUsuarioLogueado).subscribe({
+      next: (respuesta: any) &#x3D;&gt; {
+        const dataBd &#x3D; Array.isArray(respuesta) ? respuesta : (respuesta.body || []);
+
+        this.equipoJugador &#x3D; dataBd.map((p: any) &#x3D;&gt; ({
+          ...p,
+          id: p.id,
+          pokeApiId: p.pokeApiId,
+          apodo: p.apodo || p.nombre || &#x27;Pokémon&#x27;,
+          nivel: p.nivel || 5,
+          ataque: p.ataque || 20,
+          defensa: p.defensa || 20,
+          velocidad: p.velocidad || 20,
+          saludMaxima: p.saludMaxima || p.hpMax || 50,
+          saludActual: p.saludActual !&#x3D;&#x3D; undefined ? p.saludActual : (p.hpActual || p.saludMaxima || 50),
+          estado: p.estado || &#x27;OK&#x27;,
+          nombreAtaque1: p.nombreAtaque1 &amp;&amp; p.nombreAtaque1.trim() !&#x3D;&#x3D; &#x27;&#x27; ? p.nombreAtaque1 : &#x27;Placaje&#x27;,
+          nombreAtaque2: p.nombreAtaque2 &amp;&amp; p.nombreAtaque2.trim() !&#x3D;&#x3D; &#x27;&#x27; ? p.nombreAtaque2 : &#x27;Gruñido&#x27;,
+          nombreAtaque3: p.nombreAtaque3 &amp;&amp; p.nombreAtaque3.trim() !&#x3D;&#x3D; &#x27;&#x27; ? p.nombreAtaque3 : &#x27;---&#x27;,
+          nombreAtaque4: p.nombreAtaque4 &amp;&amp; p.nombreAtaque4.trim() !&#x3D;&#x3D; &#x27;&#x27; ? p.nombreAtaque4 : &#x27;---&#x27;
+        }));
+
+        this.pokemonActivo &#x3D; this.equipoJugador.find((p) &#x3D;&gt; p.saludActual &gt; 0) || this.equipoJugador[0] || null;
+        this.equipoCargado &#x3D; true;
+      },
+      error: (err) &#x3D;&gt; {
+        console.error(&#x27;Error al consultar el equipo en el backend:&#x27;, err);
+        this.equipoCargado &#x3D; true;
+      }
+    });
+  }
+  /**
+   * Obtiene ataques válidos
+   * de un Pokémon.
+   *
+   * @param pokemon Pokémon seleccionado.
+   * @returns Lista de ataques disponibles.
+   */
+  obtenerAtaquesDisponibles(pokemon: PokemonModel | null): string[] {
+    if (!pokemon) return [];
+    const ataques &#x3D; [
+      pokemon.nombreAtaque1,
+      pokemon.nombreAtaque2,
+      pokemon.nombreAtaque3,
+      pokemon.nombreAtaque4,
+    ].filter((a) &#x3D;&gt; a &amp;&amp; a.trim() !&#x3D;&#x3D; &#x27;&#x27; &amp;&amp; a !&#x3D;&#x3D; &#x27;---&#x27;);
+    return [...new Set(ataques)];
+  }
+  /**
+   * Captura eventos del teclado.
+   *
+   * Controla:
+   * - Movimiento
+   * - Confirmaciones
+   *
+   * @param event Evento teclado.
+   */
+  @HostListener(&#x27;window:keydown&#x27;, [&#x27;$event&#x27;])
+  manejarTeclado(event: KeyboardEvent) {
+    if (this.mostrarAlerta) {
+      if ([&#x27;enter&#x27;, &#x27;e&#x27;, &#x27; &#x27;].includes(event.key.toLowerCase())) {
+        this.cerrarAlerta();
+      }
+      return;
+    }
+
+    if (this.transicionActiva || this.faseActual &#x3D;&#x3D;&#x3D; &#x27;batalla&#x27;) return;
+
+    const tecla &#x3D; event.key.toLowerCase();
+    if ([&#x27;w&#x27;, &#x27;a&#x27;, &#x27;s&#x27;, &#x27;d&#x27;, &#x27;arrowup&#x27;, &#x27;arrowleft&#x27;, &#x27;arrowdown&#x27;, &#x27;arrowright&#x27;].includes(tecla)) {
+      let dir &#x3D; &#x27;s&#x27;;
+      if (tecla &#x3D;&#x3D;&#x3D; &#x27;w&#x27; || tecla &#x3D;&#x3D;&#x3D; &#x27;arrowup&#x27;) dir &#x3D; &#x27;w&#x27;;
+      if (tecla &#x3D;&#x3D;&#x3D; &#x27;a&#x27; || tecla &#x3D;&#x3D;&#x3D; &#x27;arrowleft&#x27;) dir &#x3D; &#x27;a&#x27;;
+      if (tecla &#x3D;&#x3D;&#x3D; &#x27;s&#x27; || tecla &#x3D;&#x3D;&#x3D; &#x27;arrowdown&#x27;) dir &#x3D; &#x27;s&#x27;;
+      if (tecla &#x3D;&#x3D;&#x3D; &#x27;d&#x27; || tecla &#x3D;&#x3D;&#x3D; &#x27;arrowright&#x27;) dir &#x3D; &#x27;d&#x27;;
+      this.iniciarMovimientoCelular(dir);
+    }
+  }
+  /**
+   * Detecta liberación de tecla.
+   */
+  @HostListener(&#x27;window:keyup&#x27;)
+  soltarTecla() {
+    this.detenerMovimientoCelular();
+  }
+  /**
+   * Inicia movimiento continuo.
+   *
+   * @param direccion Dirección recibida.
+   */
+  iniciarMovimientoCelular(direccion: string) {
+
+    if (!this.musicaIniciada) {
+      this.musicaGym.play().catch(err &#x3D;&gt; console.log(&#x27;Autoplay bloqueado&#x27;, err));
+      this.musicaIniciada &#x3D; true;
+    }
+
+    if (
+      this.direccionActual &#x3D;&#x3D;&#x3D; direccion ||
+      this.transicionActiva ||
+      this.faseActual &#x3D;&#x3D;&#x3D; &#x27;batalla&#x27; ||
+      this.mostrarAlerta
+    )
+      return;
+    this.direccionActual &#x3D; direccion;
+    this.moverPersonaje(direccion);
+    if (this.intervaloMovimiento) clearInterval(this.intervaloMovimiento);
+    this.intervaloMovimiento &#x3D; setInterval(() &#x3D;&gt; this.moverPersonaje(direccion), 120);
+  }
+  /**
+   * Detiene movimiento móvil.
+   */
+  detenerMovimientoCelular() {
+    this.detenerMovimiento();
+  }
+  /**
+   * Detiene cualquier movimiento activo.
+   */
+  detenerMovimiento() {
+    this.direccionActual &#x3D; &#x27;&#x27;;
+    if (this.intervaloMovimiento) {
+      clearInterval(this.intervaloMovimiento);
+      this.intervaloMovimiento &#x3D; null;
+    }
+    this.frameX &#x3D; 0;
+    this.actualizarSprite();
+  }
+  /**
+   * Mueve al personaje en el mapa.
+   *
+   * Valida:
+   * - Colisiones
+   * - Transiciones
+   * - Inicio de combate
+   *
+   * @param direccion Dirección solicitada.
+   */
+  moverPersonaje(direccion: string) {
+    let futuroX &#x3D; this.pX,
+      futuroY &#x3D; this.pY;
+    if (direccion &#x3D;&#x3D;&#x3D; &#x27;w&#x27;) {
+      futuroY -&#x3D; this.paso;
+      this.frameY &#x3D; 3;
+    }
+    if (direccion &#x3D;&#x3D;&#x3D; &#x27;s&#x27;) {
+      futuroY +&#x3D; this.paso;
+      this.frameY &#x3D; 0;
+    }
+    if (direccion &#x3D;&#x3D;&#x3D; &#x27;a&#x27;) {
+      futuroX -&#x3D; this.paso;
+      this.frameY &#x3D; 1;
+    }
+    if (direccion &#x3D;&#x3D;&#x3D; &#x27;d&#x27;) {
+      futuroX +&#x3D; this.paso;
+      this.frameY &#x3D; 2;
+    }
+
+    const fila &#x3D; Math.floor(futuroY / this.paso);
+    const col &#x3D; Math.floor(futuroX / this.paso);
+    const celda &#x3D; this.matrizZona[fila]?.[col] ?? 1;
+
+    if (celda &#x3D;&#x3D;&#x3D; 1) return;
+    if (celda &#x3D;&#x3D;&#x3D; 2) {
+      this.transicionActiva &#x3D; true;
+      setTimeout(() &#x3D;&gt; this.router.navigate([&#x27;/mapa-principal&#x27;]), 500);
+      return;
+    }
+    if (celda &#x3D;&#x3D;&#x3D; 4 || celda &#x3D;&#x3D;&#x3D; 5) {
+      this.detenerMovimiento();
+      this.generarCombate(celda &#x3D;&#x3D;&#x3D; 5 ? &#x27;lider&#x27; : &#x27;ia&#x27;);
+      return;
+    }
+
+    this.pX &#x3D; futuroX;
+    this.pY &#x3D; futuroY;
+    this.frameX &#x3D; (this.frameX + 1) % 4;
+    this.actualizarPosicion();
+    this.actualizarSprite();
+  }
+  /**
+   * Genera combate automático.
+   *
+   * Tipos:
+   * - Líder de gimnasio
+   * - Entrenador IA
+   *
+   * @param tipo Tipo combate.
+   */
+  generarCombate(tipo: &#x27;lider&#x27; | &#x27;ia&#x27;) {
+    if (!this.equipoCargado) {
+      this.mostrarMensajeRetro(&quot;Sincronizando equipo con la base de datos... Espera un segundo.&quot;);
+      this.rebotarPersonaje();
+      return;
+    }
+
+    if (this.equipoJugador.length &lt; 2) {
+      this.mostrarMensajeRetro(&quot;¡Necesitas al menos 2 Pokémon en tu equipo para participar en esta batalla!&quot;);
+      this.rebotarPersonaje();
+      return;
+    }
+    this.musicaGym.pause();
+    this.musicaPelea.play().catch(e &#x3D;&gt; console.error(&#x27;Error al iniciar música de pelea:&#x27;, e));
+    this.tipoCombateActual &#x3D; tipo;
+    this.pokemonActivo &#x3D; this.equipoJugador.find((p) &#x3D;&gt; p.saludActual &gt; 0) || null;
+
+    if (!this.pokemonActivo) {
+      this.mostrarMensajeRetro(&quot;No tienes Pokémon en condiciones de luchar.&quot;);
+      this.rebotarPersonaje();
+      return;
+    }
+
+    const cantidadRivales &#x3D; tipo &#x3D;&#x3D;&#x3D; &#x27;lider&#x27; ? 6 : 4;
+    const nivelBase &#x3D; tipo &#x3D;&#x3D;&#x3D; &#x27;lider&#x27; ? 25 : 18;
+    const nombreRivalTrainer &#x3D; tipo &#x3D;&#x3D;&#x3D; &#x27;lider&#x27; ? &#x27;Líder de Gimnasio&#x27; : &#x27;Entrenador IA&#x27;;
+
+    const peticiones &#x3D; [];
+    for (let i &#x3D; 0; i &lt; cantidadRivales; i++) {
+      const idAleatorio &#x3D; Math.floor(Math.random() * 151) + 1;
+      peticiones.push(this.pokemonService.obtenerPokemonSalvaje(idAleatorio));
+    }
+
+    forkJoin(peticiones).subscribe({
+      next: (respuestas: any[]) &#x3D;&gt; {
+        this.equipoRival &#x3D; respuestas.map((respuesta) &#x3D;&gt; {
+          const data &#x3D; respuesta.body || respuesta;
+          const nivelFinal &#x3D; nivelBase + Math.floor(Math.random() * 3);
+
+          const statsArray &#x3D; data.stats || data.listaEstadisticas || [];
+          const getStat &#x3D; (nombreStat: string) &#x3D;&gt; {
+            const statObj &#x3D; statsArray.find((s: any) &#x3D;&gt;
+              (s.stat &amp;&amp; s.stat.name &#x3D;&#x3D;&#x3D; nombreStat) ||
+              (s.informacionEstadistica &amp;&amp; s.informacionEstadistica.nombreEstadistica &#x3D;&#x3D;&#x3D; nombreStat)
+            );
+            return statObj ? (statObj.base_stat || statObj.valorBase || 50) : 50;
+          };
+
+          const baseHp &#x3D; getStat(&#x27;hp&#x27;);
+          const baseAtk &#x3D; getStat(&#x27;attack&#x27;);
+          const baseDef &#x3D; getStat(&#x27;defense&#x27;);
+          const baseSpd &#x3D; getStat(&#x27;speed&#x27;);
+
+          const hpCalculado &#x3D; Math.floor(((baseHp * 2) * nivelFinal) / 100) + nivelFinal + 10;
+          const calcularStat &#x3D; (base: number) &#x3D;&gt; Math.floor(((base * 2) * nivelFinal) / 100) + 5;
+
+          return {
+            pokeApiId: data.id,
+            apodo: data.nombre.toUpperCase(),
+            nivel: nivelFinal,
+            saludMaxima: hpCalculado,
+            saludActual: hpCalculado,
+            experienciaAcumulada: 0,
+            estado: &#x27;OK&#x27;,
+            nombreAtaque1: &#x27;Placaje&#x27;,
+            nombreAtaque2: &#x27;---&#x27;,
+            nombreAtaque3: &#x27;---&#x27;,
+            nombreAtaque4: &#x27;---&#x27;,
+            ataque: calcularStat(baseAtk),
+            defensa: calcularStat(baseDef),
+            velocidad: calcularStat(baseSpd),
+          } as PokemonModel;
+        });
+
+        this.pokemonRival &#x3D; this.equipoRival[0];
+        this.faseActual &#x3D; &#x27;batalla&#x27;;
+        this.subFaseBatalla &#x3D; &#x27;menu&#x27;;
+        this.logsBatalla &#x3D; [
+          &#x60;¡${nombreRivalTrainer} te desafía con un equipo de ${cantidadRivales}!&#x60;,
+          &#x60;¡Adelante, ${this.pokemonActivo?.apodo}!&#x60;,
+        ];
+        this.cd.detectChanges();
+      },
+      error: () &#x3D;&gt; {
+        this.mostrarMensajeRetro(&quot;Hubo un error al generar al equipo rival.&quot;);
+        this.rebotarPersonaje();
+      }
+    });
+  }
+  /**
+   * Retrocede personaje si
+   * una acción no es válida.
+   */
+  rebotarPersonaje() {
+    if (this.direccionActual &#x3D;&#x3D;&#x3D; &#x27;w&#x27;) this.pY +&#x3D; this.paso;
+    if (this.direccionActual &#x3D;&#x3D;&#x3D; &#x27;s&#x27;) this.pY -&#x3D; this.paso;
+    if (this.direccionActual &#x3D;&#x3D;&#x3D; &#x27;a&#x27;) this.pX +&#x3D; this.paso;
+    if (this.direccionActual &#x3D;&#x3D;&#x3D; &#x27;d&#x27;) this.pX -&#x3D; this.paso;
+    this.actualizarPosicion();
+  }
+  /**
+   * Ejecuta ataque seleccionado.
+   *
+   * @param ataque Nombre del ataque.
+   */
+  ejecutarMovimientoAtaque(ataque: string) {
+    if (!this.turnoJugador || !this.pokemonActivo || !this.pokemonRival) return;
+
+    this.turnoJugador &#x3D; false;
+    const payload &#x3D; {
+      nivel: this.pokemonActivo.nivel,
+      atk: this.pokemonActivo.ataque || 20,
+      def: this.pokemonRival.defensa || 20,
+      tipoAtk: &#x27;normal&#x27;,
+      tipoDef: &#x27;normal&#x27;,
+    };
+
+    this.combateService.calcularDanio(payload).subscribe((danio) &#x3D;&gt; {
+      this.pokemonRival!.saludActual &#x3D; Math.max(0, this.pokemonRival!.saludActual - danio);
+      this.logsBatalla.unshift(&#x60;¡Hiciste ${danio} daño!&#x60;);
+
+      if (this.pokemonRival!.saludActual &lt;&#x3D; 0) {
+        this.logsBatalla.unshift(&#x60;¡El ${this.pokemonRival!.apodo} enemigo se debilitó!&#x60;);
+
+        const indexRivalActual &#x3D; this.equipoRival.indexOf(this.pokemonRival!);
+        if (indexRivalActual + 1 &lt; this.equipoRival.length) {
+          setTimeout(() &#x3D;&gt; {
+            this.pokemonRival &#x3D; this.equipoRival[indexRivalActual + 1];
+            this.logsBatalla.unshift(&#x60;¡El rival envió a ${this.pokemonRival!.apodo}!&#x60;);
+            this.turnoJugador &#x3D; true;
+            this.cd.detectChanges();
+          }, 1500);
+        } else {
+          this.logsBatalla.unshift(&#x60;¡Has ganado el combate!&#x60;);
+          setTimeout(() &#x3D;&gt; this.finalizarCombate(true), 2000);
+        }
+      } else {
+        setTimeout(() &#x3D;&gt; this.ejecutarTurnoRival(), 1500);
+      }
+      this.cd.detectChanges();
+    });
+  }
+  /**
+   * Ejecuta turno automático del rival.
+   */
+  ejecutarTurnoRival() {
+    if (!this.pokemonActivo || !this.pokemonRival) return;
+    const payload &#x3D; {
+      nivel: this.pokemonRival.nivel,
+      atk: this.pokemonRival.ataque || 20,
+      def: this.pokemonActivo.defensa || 20,
+      tipoAtk: &#x27;normal&#x27;,
+      tipoDef: &#x27;normal&#x27;,
+    };
+
+    this.combateService.calcularDanio(payload).subscribe((danio) &#x3D;&gt; {
+      this.pokemonActivo!.saludActual &#x3D; Math.max(0, this.pokemonActivo!.saludActual - danio);
+      this.logsBatalla.unshift(&#x60;¡El rival te hizo ${danio} daño!&#x60;);
+
+      if (this.pokemonActivo!.saludActual &lt;&#x3D; 0) {
+        this.procesarDebilitamiento();
+      } else {
+        this.turnoJugador &#x3D; true;
+      }
+      this.cd.detectChanges();
+    });
+  }
+  /**
+   * Finaliza combate activo.
+   *
+   * @param ganoBatalla Indica si el usuario ganó.
+   */
+  finalizarCombate(ganoBatalla: boolean) {
+    if (this.pokemonActivo &amp;&amp; this.pokemonActivo.saludActual &gt; 0) {
+      this.actualizarEstadoPokemon(this.pokemonActivo, this.pokemonActivo.estado);
+    }
+
+    if (ganoBatalla &amp;&amp; this.pokemonActivo) {
+      const maxNivelRival &#x3D; Math.max(...this.equipoRival.map(r &#x3D;&gt; r.nivel));
+
+      const payload &#x3D; {
+        idPokemon: this.pokemonActivo.id,
+        idUsuario: this.idUsuarioLogueado,
+        nivelRival: maxNivelRival,
+      };
+
+      this.pokemonService.clienteHttp
+        .post(&#x27;http://localhost:8080/combate/finalizar&#x27;, payload)
+        .subscribe({
+          next: () &#x3D;&gt; {
+            this.cargarEquipoDesdeServidor();
+          }
+        });
+    } else {
+      this.mostrarMensajeRetro(&quot;Has huido o perdido. No obtienes recompensas.&quot;);
+    }
+
+    this.faseActual &#x3D; &#x27;exploracion&#x27;;
+    this.pokemonRival &#x3D; null;
+    this.equipoRival &#x3D; [];
+    this.turnoJugador &#x3D; true;
+    this.rebotarPersonaje();
+    this.musicaPelea.pause();
+    this.musicaPelea.currentTime &#x3D; 0;
+    this.musicaGym.play().catch(e &#x3D;&gt; console.error(&#x27;Error al reanudar audio:&#x27;, e));
+    this.cd.detectChanges();
+  }
+  /**
+   * Procesa debilitamiento
+   * de un Pokémon aliado.
+   */
+  procesarDebilitamiento() {
+    this.actualizarEstadoPokemon(this.pokemonActivo!, &#x27;DEBILITADO&#x27;);
+    this.pokemonActivo &#x3D; this.equipoJugador.find((p) &#x3D;&gt; p.saludActual &gt; 0) || null;
+    if (!this.pokemonActivo) {
+      this.finalizarCombate(false);
+    } else {
+      this.logsBatalla.unshift(&#x60;¡Envías a ${this.pokemonActivo.apodo} a combatir!&#x60;);
+      this.turnoJugador &#x3D; true;
+    }
+  }
+  /**
+   * Actualiza estado del Pokémon.
+   *
+   * @param pokemon Pokémon a modificar.
+   * @param nuevoEstado Nuevo estado.
+   */
+  actualizarEstadoPokemon(pokemon: PokemonModel, nuevoEstado: string) {
+    if (!pokemon.id) return;
+    this.pokemonService
+      .actualizarPokemonUsuario(
+        pokemon.id,
+        pokemon.apodo,
+        pokemon.nivel,
+        pokemon.experienciaAcumulada,
+        pokemon.saludActual,
+        pokemon.saludMaxima,
+        pokemon.nombreAtaque1,
+        pokemon.nombreAtaque2,
+        pokemon.nombreAtaque3,
+        pokemon.nombreAtaque4,
+        nuevoEstado,
+      )
+      .subscribe();
+  }
+
+  /**
+   * Actualiza posición del personaje
+   * y cámara.
+   */
+  actualizarPosicion() {
+    const offsetCentradoX &#x3D; (this.anchoVista - this.anchoMapa) / 2;
+    const offsetCentradoY &#x3D; (this.altoVista - this.altoMapa) / 2;
+    this.camaraX &#x3D; -offsetCentradoX;
+    this.camaraY &#x3D; -offsetCentradoY;
+    this.spriteX &#x3D; this.pX - this.camaraX;
+    this.spriteY &#x3D; this.pY - this.camaraY;
+  }
+  /**
+   * Actualiza frame del sprite.
+   */
+  actualizarSprite() {
+    this.posicionFondo &#x3D; &#x60;${-(this.frameX * this.anchoFrame)}px ${-(this.frameY * this.altoFrame)}px&#x60;;
+  }
+  /**
+   * Cambia subfase actual del combate.
+   *
+   * @param fase Nueva fase.
+   */
+  cambiarSubFase(fase: &#x27;menu&#x27; | &#x27;ataques&#x27;) {
+    this.subFaseBatalla &#x3D; fase;
+    this.cd.detectChanges();
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;pantalla-gba&quot;&gt;
+
+  &lt;ng-container *ngIf&#x3D;&quot;faseActual &#x3D;&#x3D;&#x3D; &#x27;exploracion&#x27;&quot;&gt;
+    &lt;div class&#x3D;&quot;mundo&quot; [style.left.px]&#x3D;&quot;-camaraX&quot; [style.top.px]&#x3D;&quot;-camaraY&quot;&gt;
+      &lt;img [src]&#x3D;&quot;mapaGimnasio&quot; class&#x3D;&quot;imagen-mapa&quot;&gt;
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;personaje&quot;
+         [style.left.px]&#x3D;&quot;spriteX&quot;
+         [style.top.px]&#x3D;&quot;spriteY&quot;
+         [style.background-image]&#x3D;&quot;&#x27;url(&#x27; + spriteActual + &#x27;)&#x27;&quot;
+         [style.background-position]&#x3D;&quot;posicionFondo&quot;&gt;
+    &lt;/div&gt;
+  &lt;/ng-container&gt;
+
+  &lt;ng-container *ngIf&#x3D;&quot;faseActual &#x3D;&#x3D;&#x3D; &#x27;batalla&#x27;&quot;&gt;
+    &lt;div class&#x3D;&quot;arena-combate&quot;&gt;
+
+      &lt;div class&#x3D;&quot;info-rival cuadro-retro-pequeno&quot; *ngIf&#x3D;&quot;pokemonRival&quot;&gt;
+        &lt;div class&#x3D;&quot;nombre-nivel&quot;&gt;
+          {{ pokemonRival.apodo }} &lt;span&gt;Lv.{{ pokemonRival.nivel }}&lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;div style&#x3D;&quot;font-size: 8px; color: #555; text-align: right; margin-bottom: 2px;&quot;&gt;
+          Restantes: {{ equipoRival.length - equipoRival.indexOf(pokemonRival) }} / {{ equipoRival.length }}
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;barra-vida-contenedor&quot;&gt;
+          &lt;div class&#x3D;&quot;barra-vida-progreso&quot;
+               [style.width.%]&#x3D;&quot;(pokemonRival.saludActual / pokemonRival.saludMaxima) * 100&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;hp-texto&quot;&gt;{{ pokemonRival.saludActual }} / {{ pokemonRival.saludMaxima }}&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;info-jugador cuadro-retro-pequeno&quot; *ngIf&#x3D;&quot;pokemonActivo&quot;&gt;
+        &lt;div class&#x3D;&quot;nombre-nivel&quot;&gt;{{ pokemonActivo.apodo }} &lt;span&gt;Lv.{{ pokemonActivo.nivel }}&lt;/span&gt;&lt;/div&gt;
+        &lt;div class&#x3D;&quot;barra-vida-contenedor&quot;&gt;
+          &lt;div class&#x3D;&quot;barra-vida-progreso&quot;
+               [style.width.%]&#x3D;&quot;(pokemonActivo.saludActual / pokemonActivo.saludMaxima) * 100&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;hp-texto&quot;&gt;{{ pokemonActivo.saludActual }} / {{ pokemonActivo.saludMaxima }}&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;contenedor-sprite-rival&quot;
+           style&#x3D;&quot;position: absolute; top: 80px; right: 100px; width: 200px; height: 200px;&quot;&gt;
+        &lt;img *ngIf&#x3D;&quot;pokemonRival&quot;
+             [src]&#x3D;&quot;&#x27;https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/&#x27; + pokemonRival.pokeApiId + &#x27;.png&#x27;&quot;
+             style&#x3D;&quot;width: 100%; height: 100%; image-rendering: pixelated;&quot;&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;contenedor-sprite-jugador&quot;
+           style&#x3D;&quot;position: absolute; bottom: 130px; left: 80px; width: 250px; height: 250px;&quot;&gt;
+        &lt;img *ngIf&#x3D;&quot;pokemonActivo&quot;
+             [src]&#x3D;&quot;&#x27;https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/&#x27; + pokemonActivo.pokeApiId + &#x27;.png&#x27;&quot;
+             style&#x3D;&quot;width: 100%; height: 100%; image-rendering: pixelated;&quot;&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;interfaz-consola cuadro-retro-batalla&quot;&gt;
+        &lt;div class&#x3D;&quot;caja-logs&quot;&gt;
+          &lt;div *ngFor&#x3D;&quot;let log of logsBatalla; let i &#x3D; index&quot; [class.log-reciente]&#x3D;&quot;i &#x3D;&#x3D;&#x3D; 0&quot;&gt;
+            &lt;span *ngIf&#x3D;&quot;i &#x3D;&#x3D;&#x3D; 0&quot;&gt;▶ &lt;/span&gt;{{ log }}
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;caja-comandos&quot; *ngIf&#x3D;&quot;subFaseBatalla &#x3D;&#x3D;&#x3D; &#x27;menu&#x27; &amp;&amp; turnoJugador&quot;&gt;
+          &lt;button class&#x3D;&quot;btn-gba&quot; (click)&#x3D;&quot;cambiarSubFase(&#x27;ataques&#x27;)&quot;&gt;LUCHA&lt;/button&gt;
+          &lt;button class&#x3D;&quot;btn-gba btn-huir&quot; (click)&#x3D;&quot;finalizarCombate(false)&quot;&gt;SALIR&lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;caja-comandos&quot; *ngIf&#x3D;&quot;subFaseBatalla &#x3D;&#x3D;&#x3D; &#x27;ataques&#x27; &amp;&amp; turnoJugador&quot;&gt;
+          &lt;button class&#x3D;&quot;btn-gba&quot;
+                  *ngFor&#x3D;&quot;let ataque of obtenerAtaquesDisponibles(pokemonActivo)&quot;
+                  (click)&#x3D;&quot;ejecutarMovimientoAtaque(ataque)&quot;&gt;
+            {{ ataque }}
+          &lt;/button&gt;
+          &lt;button class&#x3D;&quot;btn-gba btn-cancelar&quot; (click)&#x3D;&quot;cambiarSubFase(&#x27;menu&#x27;)&quot;&gt;VOLVER&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/ng-container&gt;
+
+  &lt;div class&#x3D;&quot;contenedor-alerta-retro&quot; *ngIf&#x3D;&quot;mostrarAlerta&quot; (click)&#x3D;&quot;cerrarAlerta()&quot;&gt;
+    &lt;div class&#x3D;&quot;cuadro-alerta&quot;&gt;
+      &lt;p class&#x3D;&quot;texto-alerta&quot;&gt;{{ mensajeAlerta }}&lt;/p&gt;
+      &lt;span class&#x3D;&quot;flecha-alerta&quot;&gt;▼&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class&#x3D;&quot;telon-negro&quot; [class.activo]&#x3D;&quot;transicionActiva&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="pantalla-gba">  <ng-container *ngIf="faseActual === \'exploracion\'">    <div class="mundo" [style.left.px]="-camaraX" [style.top.px]="-camaraY">      <img [src]="mapaGimnasio" class="imagen-mapa">    </div>    <div class="personaje"         [style.left.px]="spriteX"         [style.top.px]="spriteY"         [style.background-image]="\'url(\' + spriteActual + \')\'"         [style.background-position]="posicionFondo">    </div>  </ng-container>  <ng-container *ngIf="faseActual === \'batalla\'">    <div class="arena-combate">      <div class="info-rival cuadro-retro-pequeno" *ngIf="pokemonRival">        <div class="nombre-nivel">          {{ pokemonRival.apodo }} <span>Lv.{{ pokemonRival.nivel }}</span>        </div>        <div style="font-size: 8px; color: #555; text-align: right; margin-bottom: 2px;">          Restantes: {{ equipoRival.length - equipoRival.indexOf(pokemonRival) }} / {{ equipoRival.length }}        </div>        <div class="barra-vida-contenedor">          <div class="barra-vida-progreso"               [style.width.%]="(pokemonRival.saludActual / pokemonRival.saludMaxima) * 100"></div>        </div>        <div class="hp-texto">{{ pokemonRival.saludActual }} / {{ pokemonRival.saludMaxima }}</div>      </div>      <div class="info-jugador cuadro-retro-pequeno" *ngIf="pokemonActivo">        <div class="nombre-nivel">{{ pokemonActivo.apodo }} <span>Lv.{{ pokemonActivo.nivel }}</span></div>        <div class="barra-vida-contenedor">          <div class="barra-vida-progreso"               [style.width.%]="(pokemonActivo.saludActual / pokemonActivo.saludMaxima) * 100"></div>        </div>        <div class="hp-texto">{{ pokemonActivo.saludActual }} / {{ pokemonActivo.saludMaxima }}</div>      </div>      <div class="contenedor-sprite-rival"           style="position: absolute; top: 80px; right: 100px; width: 200px; height: 200px;">        <img *ngIf="pokemonRival"             [src]="\'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/\' + pokemonRival.pokeApiId + \'.png\'"             style="width: 100%; height: 100%; image-rendering: pixelated;">      </div>      <div class="contenedor-sprite-jugador"           style="position: absolute; bottom: 130px; left: 80px; width: 250px; height: 250px;">        <img *ngIf="pokemonActivo"             [src]="\'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/\' + pokemonActivo.pokeApiId + \'.png\'"             style="width: 100%; height: 100%; image-rendering: pixelated;">      </div>      <div class="interfaz-consola cuadro-retro-batalla">        <div class="caja-logs">          <div *ngFor="let log of logsBatalla; let i = index" [class.log-reciente]="i === 0">            <span *ngIf="i === 0">▶ </span>{{ log }}          </div>        </div>        <div class="caja-comandos" *ngIf="subFaseBatalla === \'menu\' && turnoJugador">          <button class="btn-gba" (click)="cambiarSubFase(\'ataques\')">LUCHA</button>          <button class="btn-gba btn-huir" (click)="finalizarCombate(false)">SALIR</button>        </div>        <div class="caja-comandos" *ngIf="subFaseBatalla === \'ataques\' && turnoJugador">          <button class="btn-gba"                  *ngFor="let ataque of obtenerAtaquesDisponibles(pokemonActivo)"                  (click)="ejecutarMovimientoAtaque(ataque)">            {{ ataque }}          </button>          <button class="btn-gba btn-cancelar" (click)="cambiarSubFase(\'menu\')">VOLVER</button>        </div>      </div>    </div>  </ng-container>  <div class="contenedor-alerta-retro" *ngIf="mostrarAlerta" (click)="cerrarAlerta()">    <div class="cuadro-alerta">      <p class="texto-alerta">{{ mensajeAlerta }}</p>      <span class="flecha-alerta">▼</span>    </div>  </div>  <div class="telon-negro" [class.activo]="transicionActiva"></div></div></div>'
+    var COMPONENTS = [{'name': 'AdminAtaques', 'selector': 'app-admin-ataques'},{'name': 'AdminEntrenadores', 'selector': 'app-admin-entrenadores'},{'name': 'AdminObjetos', 'selector': 'app-admin-objetos'},{'name': 'AdminPokemon', 'selector': 'app-admin-pokemon'},{'name': 'AdminPokemonDetalle', 'selector': 'app-admin-pokemon-detalle'},{'name': 'App', 'selector': 'app-root'},{'name': 'CajaDialogo', 'selector': 'app-caja-dialogo'},{'name': 'CentroPokemon', 'selector': 'app-centro-pokemon'},{'name': 'CrearCuentaUsuario', 'selector': 'app-crearcuenta-usuario'},{'name': 'Idioma', 'selector': 'app-idioma'},{'name': 'Inicio', 'selector': 'app-inicio'},{'name': 'LoginAdministrador', 'selector': 'app-login-administrador'},{'name': 'LoginUsuario', 'selector': 'app-login-usuario'},{'name': 'MapaPrincipal', 'selector': 'app-mapa-principal'},{'name': 'Pokemon', 'selector': 'app-pokemon'},{'name': 'PokemonDetalle', 'selector': 'app-pokemon-detalle'},{'name': 'ProfesorOakPresentacion', 'selector': 'app-profesor-oak-presentacion'},{'name': 'Tienda', 'selector': 'app-tienda'},{'name': 'ZonaCaptura', 'selector': 'app-zona-captura'},{'name': 'ZonaGimnasio', 'selector': 'app-zona-gimnasio'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'ZonaGimnasio'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'ZonaGimnasio.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>
