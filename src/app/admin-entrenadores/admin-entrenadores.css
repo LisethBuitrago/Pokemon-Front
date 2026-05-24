@@ -40,12 +40,6 @@
   z-index: 20;
 }
 
-.bulba-btn-grande {
-  width: 110px;
-  margin-bottom: 10px;
-  image-rendering: pixelated;
-}
-
 .btn-exit-retro-final {
   background: #e2d9b5;
   border: 3px solid #202020;
@@ -55,15 +49,6 @@
   cursor: pointer;
   white-space: nowrap;
 }
-
-.sprite-panel {
-  position: absolute;
-  width: 70px;
-  image-rendering: pixelated;
-  top: 10px;
-}
-.pika-in { left: 20px; }
-.char-in { right: 20px; transform: scaleX(-1); }
 
 .header-admin-title {
   text-align: center;
@@ -237,8 +222,6 @@
 
 .btn-eliminar { color: #d13030; }
 .btn-eliminar:hover { color: #a00000; }
-
-.pokebola-btn { width: 28px; image-rendering: pixelated; }
 
 .cards-grid {
   display: grid;
