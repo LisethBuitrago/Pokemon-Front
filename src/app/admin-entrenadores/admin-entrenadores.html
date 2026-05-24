@@ -1,14 +1,10 @@
 <div class="gameboy-screen">
 
   <div class="seccion-fuera-extrema-derecha">
-    <img src="/assets/bulbasaur.gif" class="bulba-btn-grande" alt="bulba" />
     <button class="btn-exit-retro-final" (click)="cerrarSesion()">▶ SALIR</button>
   </div>
 
   <div class="cuadro-dialogo">
-
-    <img src="/assets/pikachu.gif"   class="sprite-panel pika-in"  alt="" />
-    <img src="/assets/charizard.gif" class="sprite-panel char-in"  alt="" />
 
     <div class="header-admin-title">⚔ GESTIÓN DE ENTRENADORES ⚔</div>
 
@@ -44,7 +40,7 @@
               <div class="card-name">{{ u.nombre }}</div>
               <div class="card-correo">{{ u.correo }}</div>
               <div class="card-meta">
-                <span class="card-rol">{{ u.rol ?? 'USUARIO' }}</span>
+                <span class="card-rol">{{ u.rol || 'USUARIO' }}</span>
                 <span class="card-id">#{{ u.id }}</span>
               </div>
             </div>
@@ -57,9 +53,7 @@
       <div class="footer-gba-actions-final">
         <div class="btn-wrap">
           <button class="btn-action-gba btn-crear"    (click)="abrirCrear()">＋ NUEVO</button>
-          <img src="/assets/pokeball.png" class="pokebola-btn" alt="" />
           <button class="btn-action-gba btn-editar"   (click)="abrirEditar()">✏ EDITAR</button>
-          <img src="/assets/pokeball.png" class="pokebola-btn" alt="" />
           <button class="btn-action-gba btn-eliminar" (click)="eliminarSeleccionado()">✖ ELIMINAR</button>
         </div>
       </div>
@@ -116,7 +110,6 @@
                   [disabled]="cargando">
             {{ cargando ? 'Guardando...' : '✔ CONFIRMAR' }}
           </button>
-          <img src="/assets/pokeball.png" class="pokebola-btn" alt="" />
           <button class="btn-action-gba btn-eliminar" (click)="cancelar()">✖ CANCELAR</button>
         </div>
       </div>
