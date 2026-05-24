@@ -76,4 +76,5 @@ export class AdminPokemon implements OnInit {
     this.authAdminService.cerrarSesionAdmin();
     this.router.navigate(['/login-administrador']);
   }
+
 }
