@@ -119,11 +119,11 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
    * - Configura música.
    */
   ngOnInit() {
+    const generoGuardado = this.juegoService.generoSeleccionado || localStorage.getItem('generoUsuario') || 'hombre';
     this.spriteActual =
-      this.juegoService.generoSeleccionado === 'mujer'
+      generoGuardado === 'mujer'
         ? this.spritePersonajeMujer
-        : this.spritePersonajeHombre;
-    this.actualizarPosicion();
+        : this.spritePersonajeHombre;   this.actualizarPosicion();
     this.actualizarSprite();
     this.cargarEquipoDesdeServidor();
 

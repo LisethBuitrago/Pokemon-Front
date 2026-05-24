@@ -190,12 +190,12 @@ export class Tienda implements OnInit, OnDestroy {
    * posición inicial y reproduce la música de la tienda.
    */
   ngOnInit() {
-    this.spriteActual = this.juegoService.generoSeleccionado === 'mujer'
-      ? this.spritePersonajeMujer
-      : this.spritePersonajeHombre;
+    const generoGuardado = this.juegoService.generoSeleccionado || localStorage.getItem('generoUsuario') || 'hombre';
 
-    this.actualizarPosicion();
-    this.actualizarSprite();
+    this.spriteActual =
+      generoGuardado === 'mujer'
+        ? this.spritePersonajeMujer
+        : this.spritePersonajeHombre;
 
     this.musicaTienda.src = 'tienda.mp3';
     this.musicaTienda.loop = true;

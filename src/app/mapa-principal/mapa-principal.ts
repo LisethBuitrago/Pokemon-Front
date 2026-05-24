@@ -184,7 +184,7 @@ export class MapaPrincipal implements OnInit, OnDestroy {
    */
   ngOnInit() {
 
-    const generoGuardado = localStorage.getItem('generoUsuario');
+    const generoGuardado = this.juegoService.generoSeleccionado || localStorage.getItem('generoUsuario') || 'hombre';
 
     this.spriteActual =
       generoGuardado === 'mujer'
@@ -208,15 +208,15 @@ export class MapaPrincipal implements OnInit, OnDestroy {
       .buscarPorEntrenador(idUsuario)
       .subscribe({
         next:(respuesta)=>{
-            const pokemonBD = respuesta.body?.map(p => ({
-              pokeApiId: p.pokeApiId,
-              nombre: p.apodo,
-              nivel: p.nivel,
-              hpActual: p.saludActual,
-              hpMax: p.saludMaxima
-            })) || [];
+          const pokemonBD = respuesta.body?.map(p => ({
+            pokeApiId: p.pokeApiId,
+            nombre: p.apodo,
+            nivel: p.nivel,
+            hpActual: p.saludActual,
+            hpMax: p.saludMaxima
+          })) || [];
 
-            this.equipoPokemon = pokemonBD;
+          this.equipoPokemon = pokemonBD;
           this.cajas =
             Array(10)
               .fill(null)
@@ -229,7 +229,7 @@ export class MapaPrincipal implements OnInit, OnDestroy {
             }
 
           });
-          },
+        },
 
         error:(err)=>{
           console.error(
@@ -239,7 +239,7 @@ export class MapaPrincipal implements OnInit, OnDestroy {
         }
 
       });
-    }
+  }
   /**
    * Escucha eventos globales del teclado.
    *
@@ -460,7 +460,7 @@ export class MapaPrincipal implements OnInit, OnDestroy {
    * @returns índice calculado.
    */
   get indexSeleccionado(): number {
-      return this.cursorFila * 5 + this.cursorColumna;
+    return this.cursorFila * 5 + this.cursorColumna;
   }
 
   /**
@@ -489,15 +489,12 @@ export class MapaPrincipal implements OnInit, OnDestroy {
     } else if (opcion === 'POKEDEX') {
       this.menuStartAbierto = false;
       this.menuPokedexAbierto = true;
-    } else if (opcion === 'SALIR') {
+    } else if (opcion === 'SALIR DEL JUEGO') {
       this.menuStartAbierto = false;
-
       localStorage.clear();
-
       if (this.musicaMapa) {
         this.musicaMapa.pause();
       }
-
       this.router.navigate(['/inicio']);
     }
   }

@@ -68,7 +68,7 @@ export class ProfesorOakPresentacion implements OnInit, OnDestroy {
    */
   elegirPersonaje(genero: string) {
     this.juegoService.generoSeleccionado = genero;
-
+    localStorage.setItem('generoUsuario', genero);
     this.usuarioService.actualizarGenero(genero).subscribe({
       next: (res) => console.log('Personaje guardado:', res),
       error: (err) => console.error('Error al guardar personaje', err)

@@ -72,17 +72,24 @@ export class UsuarioService {
   }
 
   /**
+   * Genera las cabeceras con el token del jugador normal.
+   */
+  private playerHeaders(): HttpHeaders {
+    const token = localStorage.getItem('token') ?? '';
+    return new HttpHeaders({
+      Authorization: 'Bearer ' + token
+    });
+  }
+
+  /**
    * Actualiza el género seleccionado del usuario.
-   *
-   * @param genero Nuevo género seleccionado.
-   * @returns Resultado de la actualización.
    */
   actualizarGenero(genero: string) {
     return this.cliente.put(
       `${this.urlbase}/usuario/genero?genero=${genero}`,
       null,
       {
-        headers: this.authHeaders(),
+        headers: this.playerHeaders(),
         responseType: 'text'
       }
     );

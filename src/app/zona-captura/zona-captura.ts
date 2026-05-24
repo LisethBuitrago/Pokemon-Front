@@ -135,8 +135,7 @@ export class ZonaCaptura implements OnInit, OnDestroy {
    */
   ngOnInit(): void {
 
-    const generoGuardado = localStorage.getItem('generoUsuario');
-
+    const generoGuardado = this.juegoService.generoSeleccionado || localStorage.getItem('generoUsuario') || 'hombre';
     this.spriteActual =
       generoGuardado === 'mujer'
         ? this.spritePersonajeMujer

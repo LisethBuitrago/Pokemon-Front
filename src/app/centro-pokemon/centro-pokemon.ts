@@ -90,11 +90,12 @@ export class CentroPokemon implements OnInit, OnDestroy {
    * Inicializa el componente y configura elementos iniciales.
    */
   ngOnInit() {
-    if (this.juegoService.generoSeleccionado === 'mujer') {
-      this.spriteActual = this.spritePersonajeMujer;
-    } else {
-      this.spriteActual = this.spritePersonajeHombre;
-    }
+    const generoGuardado = this.juegoService.generoSeleccionado || localStorage.getItem('generoUsuario') || 'hombre';
+
+    this.spriteActual =
+      generoGuardado === 'mujer'
+        ? this.spritePersonajeMujer
+        : this.spritePersonajeHombre;
 
     this.actualizarPosicion();
     this.actualizarSprite();
