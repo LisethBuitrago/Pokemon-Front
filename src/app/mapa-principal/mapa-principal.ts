@@ -2,7 +2,22 @@ import { Component, HostListener, inject, OnInit, OnDestroy } from '@angular/cor
 import { JuegoService } from '../services/juego.service';
 import { Router } from '@angular/router';
 import { PokemonService } from '../services/pokemon.service';
-
+/**
+ * Componente principal del mapa del juego.
+ *
+ * Responsabilidades:
+ * - Controlar movimiento del personaje.
+ * - Gestionar colisiones del mapa.
+ * - Administrar cámara y sprites.
+ * - Controlar menús (Start, Pokémon, Pokédex).
+ * - Cargar y actualizar el equipo Pokémon.
+ * - Reproducir música de fondo.
+ * - Navegar entre mapas y zonas.
+ *
+ * Implementa:
+ * - OnInit: inicialización del componente.
+ * - OnDestroy: limpieza de recursos al destruir el componente.
+ */
 @Component({
   selector: 'app-mapa-principal',
   standalone: false,
@@ -49,7 +64,7 @@ export class MapaPrincipal implements OnInit, OnDestroy {
   menuStartAbierto: boolean = false;
   pantallaPokemonAbierta: boolean = false;
 
-  opcionesMenu: string[] = ['POKÉMON', 'MOCHILA', 'POKEDEX', 'ENTRENADOR', 'SALIR'];
+  opcionesMenu: string[] = ['POKÉMON', 'POKEDEX',  'SALIR DEL JUEGO'];
   menuSeleccionado: number = 0;
   pokemonSeleccionado: number = 0;
   equipoPokemon: any[] = [];
@@ -159,7 +174,14 @@ export class MapaPrincipal implements OnInit, OnDestroy {
       1,
     ],
   ];
-
+  /**
+   * Inicializa el componente:
+   * - Obtiene el género guardado del usuario.
+   * - Configura el sprite correspondiente.
+   * - Inicializa posición y sprite.
+   * - Configura música del mapa.
+   * - Carga Pokémon asociados al entrenador.
+   */
   ngOnInit() {
 
     const generoGuardado = localStorage.getItem('generoUsuario');
@@ -218,7 +240,15 @@ export class MapaPrincipal implements OnInit, OnDestroy {
 
       });
     }
-
+  /**
+   * Escucha eventos globales del teclado.
+   *
+   * Controles:
+   * - ESC/M: abrir o cerrar menú principal.
+   * - WASD/Flechas: movimiento.
+   *
+   * @param event Evento del teclado.
+   */
   @HostListener('window:keydown', ['$event'])
   moverse(event: KeyboardEvent) {
     const tecla = event.key.toLowerCase();
@@ -228,7 +258,17 @@ export class MapaPrincipal implements OnInit, OnDestroy {
     }
     this.procesarDireccion(tecla);
   }
-
+  /**
+   * Procesa una dirección ingresada y ejecuta movimiento.
+   *
+   * Validaciones:
+   * - Evita movimiento durante transiciones.
+   * - Valida colisiones.
+   * - Actualiza posición y sprite.
+   * - Detecta zonas especiales.
+   *
+   * @param tecla Tecla presionada.
+   */
   procesarDireccion(tecla: string) {
     if (this.transicionActiva || this.estaMoviendose) return;
 
@@ -321,7 +361,16 @@ export class MapaPrincipal implements OnInit, OnDestroy {
       this.estaMoviendose = false;
     }, this.velocidadPaso);
   }
-
+  /**
+   * Permite navegar dentro del menú principal.
+   *
+   * Controles:
+   * - Arriba/W: subir opción.
+   * - Abajo/S: bajar opción.
+   * - Enter/A: seleccionar opción.
+   *
+   * @param tecla Tecla presionada.
+   */
   navegarMenuStart(tecla: string) {
     if (tecla === 'arrowup' || tecla === 'w') {
       this.menuSeleccionado =
@@ -335,7 +384,13 @@ export class MapaPrincipal implements OnInit, OnDestroy {
       this.ejecutarOpcionMenu();
     }
   }
-
+  /**
+   * Navega dentro de la pantalla del equipo Pokémon.
+   *
+   * Permite seleccionar Pokémon y regresar al menú.
+   *
+   * @param tecla Tecla presionada.
+   */
   navegarPantallaPokemon(tecla: string) {
     if (tecla === 'arrowup' || tecla === 'w') {
       if (this.pokemonSeleccionado > 0) this.pokemonSeleccionado--;
@@ -351,11 +406,24 @@ export class MapaPrincipal implements OnInit, OnDestroy {
       this.menuStartAbierto = true;
     }
   }
-
+  /**
+   * Controla la navegación dentro de la Pokédex/PC.
+   *
+   * @param tecla Tecla presionada.
+   */
   navegarPokedex(tecla: string) {
     this.navegarPoke(tecla);
   }
-
+  /**
+   * Permite mover el cursor dentro de las cajas Pokémon.
+   *
+   * Controles:
+   * - Flechas/WASD para desplazamiento.
+   * - Enter para seleccionar.
+   * - Backspace/B para salir.
+   *
+   * @param tecla Tecla ingresada.
+   */
   navegarPoke(tecla: string) {
     if (tecla === 'arrowup' || tecla === 'w') {
       if (this.cursorFila > 0) this.cursorFila--;
@@ -385,15 +453,32 @@ export class MapaPrincipal implements OnInit, OnDestroy {
       this.menuStartAbierto = true;
     }
   }
-
+  /**
+   * Obtiene índice absoluto del Pokémon seleccionado
+   * dentro de la caja actual.
+   *
+   * @returns índice calculado.
+   */
   get indexSeleccionado(): number {
       return this.cursorFila * 5 + this.cursorColumna;
   }
 
+  /**
+   * Cambia la caja activa del PC Pokémon.
+   *
+   * @param num Número de caja.
+   */
   cambiarCaja(num: number) {
     this.cajaActiva = num-1;
   }
-
+  /**
+   * Ejecuta la acción asociada a la opción seleccionada.
+   *
+   * Opciones:
+   * - Pokémon
+   * - Pokédex
+   * - Salir
+   */
   ejecutarOpcionMenu() {
     const opcion = this.opcionesMenu[this.menuSeleccionado];
     if (opcion === 'POKÉMON') {
@@ -416,7 +501,12 @@ export class MapaPrincipal implements OnInit, OnDestroy {
       this.router.navigate(['/inicio']);
     }
   }
-
+  /**
+   * Abre o cierra el menú principal.
+   *
+   * Si alguna pantalla secundaria está abierta,
+   * regresa al menú principal.
+   */
   toggleMenuStart() {
     if (this.pantallaPokemonAbierta || this.menuPokedexAbierto) {
       this.pantallaPokemonAbierta = false;
@@ -426,16 +516,27 @@ export class MapaPrincipal implements OnInit, OnDestroy {
       this.menuStartAbierto = !this.menuStartAbierto;
     }
   }
-
+  /**
+   * Cierra la pantalla PC/Bill y regresa al menú principal.
+   */
   togglePcBill() {
     this.menuPokedexAbierto = false;
     this.menuStartAbierto = true;
   }
-
+  /**
+   * Obtiene URL del sprite pequeño del Pokémon.
+   *
+   * @param pokeApiId ID del Pokémon.
+   * @returns URL del sprite.
+   */
   obtenerSpriteMini(pokeApiId: number): string {
     return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-viii/icons/${pokeApiId}.png`;
   }
-
+  /**
+   * Inicia movimiento continuo en dispositivos móviles.
+   *
+   * @param tecla Dirección del movimiento.
+   */
   iniciarMovimientoCelular(tecla: string) {
     this.detenerMovimientoCelular();
     this.procesarDireccion(tecla);
@@ -443,20 +544,37 @@ export class MapaPrincipal implements OnInit, OnDestroy {
       this.procesarDireccion(tecla);
     }, this.velocidadPaso);
   }
-
+  /**
+   * Detiene movimiento continuo móvil.
+   */
   detenerMovimientoCelular() {
     if (this.intervaloCelular) {
       clearInterval(this.intervaloCelular);
       this.intervaloCelular = null;
     }
   }
-
+  /**
+   * Actualiza la posición visual del sprite
+   * según el frame actual.
+   */
   actualizarSprite() {
     const posX = -(this.frameX * this.anchoFrame);
     const posY = -(this.frameY * this.altoFrame);
     this.posicionFondo = `${posX}px ${posY}px`;
   }
-
+  /**
+   * Inicia transición hacia otro mapa.
+   *
+   * Dependiendo de la posición:
+   * - Interior edificio
+   * - Centro Pokémon
+   * - Zona captura
+   * - Gimnasio
+   * - Tienda
+   *
+   * @param filaDestino Fila objetivo.
+   * @param colDestino Columna objetivo.
+   */
   iniciarTransicionMapa(filaDestino: number, colDestino: number) {
     if (this.transicionActiva) return;
     this.transicionActiva = true;
@@ -485,7 +603,10 @@ export class MapaPrincipal implements OnInit, OnDestroy {
       }
     }, 1000);
   }
-
+  /**
+   * Actualiza la posición de la cámara
+   * y del personaje dentro de la vista.
+   */
   actualizarPosicion() {
     this.camaraX = Math.max(
       0,
@@ -498,7 +619,12 @@ export class MapaPrincipal implements OnInit, OnDestroy {
     this.spriteX = this.pX - this.camaraX;
     this.spriteY = this.pY - this.camaraY;
   }
-
+  /**
+   * Obtiene y actualiza el equipo Pokémon
+   * asociado al usuario actual.
+   *
+   * @param callback Función ejecutada al finalizar.
+   */
   actualizarEquipoPokemon(callback: () => void) {
     const idUsuario = Number(localStorage.getItem('idUsuario'));
 
@@ -523,7 +649,12 @@ export class MapaPrincipal implements OnInit, OnDestroy {
     });
   }
 
-
+  /**
+   * Libera recursos al destruir el componente.
+   *
+   * - Detiene movimiento móvil.
+   * - Pausa música.
+   */
   ngOnDestroy() {
     this.detenerMovimientoCelular();
     if (this.musicaMapa) this.musicaMapa.pause();
