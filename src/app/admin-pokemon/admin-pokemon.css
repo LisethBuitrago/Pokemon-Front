@@ -1,4 +1,3 @@
-/* --- BASE AZUL --- */
 .gameboy-screen {
   position: relative;
   display: flex;
@@ -31,7 +30,6 @@
   z-index: 10;
 }
 
-/* --- ZONA DE LISTA CORREGIDA --- */
 .visor-contenido {
   height: 300px;
   overflow-y: auto;
@@ -39,7 +37,7 @@
   border: 6px solid #58aed9;
   border-radius: 8px;
   margin: 0 40px;
-  display: block; /* Asegura que el contenedor exista */
+  display: block;
 }
 
 .pixel-list {
@@ -67,7 +65,6 @@
   color: #888;
 }
 
-/* --- RESTO DE COMPONENTES --- */
 .seccion-fuera-extrema-derecha { position: absolute; right: 40px; bottom: 40px; display: flex; flex-direction: column; align-items: center; z-index: 20; }
 .bulba-btn-grande { width: 110px; margin-bottom: 10px; image-rendering: pixelated; }
 .btn-exit-retro-final { background: #e2d9b5; border: 3px solid #202020; padding: 10px 15px; font-family: inherit; font-size: 11px; cursor: pointer; }
@@ -89,14 +86,12 @@
 .sprite-panel { position: absolute; width: 70px; image-rendering: pixelated; top: 10px; }
 .pika-in { left: 20px; }
 .char-in { right: 20px; transform: scaleX(-1); }
-/* Esto hará que el elemento seleccionado se vea más oscuro */
 .pixel-list li.selected {
   background-color: #7b7b7b !important; /* Un gris más oscuro */
   color: #fff;
   border: 1px solid #000;
 }
 
-/* Opcional: para que se sienta más "retro" al presionar */
 .pixel-list li:active {
   background-color: #555 !important;
 }

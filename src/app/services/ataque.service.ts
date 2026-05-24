@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { AtaqueModel } from '../models/ataque.model'; // Asegúrate de crear este modelo
+import { AtaqueModel } from '../models/ataque.model';
 
 @Injectable({
   providedIn: 'root',
@@ -9,15 +9,12 @@ export class AtaqueService {
   private cliente = inject(HttpClient);
   private readonly urlbase: string = 'http://localhost:8080/ataque';
 
-  // Obtener todos los ataques
   getAtaques() {
     return this.cliente.get<AtaqueModel[]>(this.urlbase + '/mostrartodo', {
       observe: 'response',
     });
   }
 
-  // Método específico solicitado: Banear un ataque
-  // Basado en tu controlador de Spring Boot: @PostMapping("/banear")
   banearAtaque(nombre: string) {
     return this.cliente.post(
       this.urlbase + '/banear?nombre=' + encodeURIComponent(nombre),
@@ -26,7 +23,6 @@ export class AtaqueService {
     );
   }
 
-  // Crear un ataque
   crearAtaque(nombre: string, tipo: string, potencia: number, precision: number) {
     return this.cliente.post(
       this.urlbase + '/crear?nombre=' + encodeURIComponent(nombre) +
@@ -38,7 +34,6 @@ export class AtaqueService {
     );
   }
 
-  // Actualizar un ataque
   actualizarAtaque(id: number, nombre: string, tipo: string, potencia: number) {
     return this.cliente.put(
       this.urlbase + '/actualizar?id=' + id +
@@ -50,14 +45,12 @@ export class AtaqueService {
     );
   }
 
-  // Eliminar un ataque
   eliminarAtaque(id: number) {
     return this.cliente.delete(this.urlbase + '/eliminar?id=' + id, {
       responseType: 'text',
     });
   }
 
-  // Buscar por tipo
   buscarPorTipo(tipo: string) {
     return this.cliente.get<AtaqueModel[]>(this.urlbase + '/buscarportipo?tipo=' + encodeURIComponent(tipo), {
       observe: 'response',

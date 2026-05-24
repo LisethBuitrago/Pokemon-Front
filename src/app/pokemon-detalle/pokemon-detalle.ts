@@ -18,7 +18,6 @@ export class PokemonDetalle implements OnInit {
 
   ngOnInit() {
     this.route.queryParams.subscribe((params) => {
-      // Usamos pokeApiId como identificador único para el flujo de Admin
       const pokeApiId = params['pokeApiId'];
 
       if (pokeApiId) {
@@ -65,7 +64,6 @@ export class PokemonDetalle implements OnInit {
   actualizar() {
     if (!this.pokemon) return;
 
-    // Ajusta explícitamente los campos para que coincidan con los @RequestParam del Backend
     const dataEnvio = {
       pokeApiId: this.pokemon.pokeApiId,
       apodo: this.pokemon.nombreEspecie, // <-- El backend espera 'apodo'
@@ -90,7 +88,6 @@ export class PokemonDetalle implements OnInit {
     if (!this.pokemon) return;
 
     if (confirm(`¿Deseas eliminar permanentemente la especie ${this.pokemon.nombreEspecie} del catálogo?`)) {
-      // Llamada al método de liberación (o desactivación de catálogo)
       this.pokemonService.liberarPokemon(this.pokemon.pokeApiId).subscribe({
         next: () => {
           alert("Especie eliminada del catálogo con éxito.");

@@ -12,7 +12,6 @@ export class Idioma {
   estaCargando = false;
   mapa: string = 'https://i.pinimg.com/474x/1f/54/8b/1f548b23b9593e31b58d2e23c70f2293.jpg';
 
-  // seleccionar idioma att:lis
   opcionSeleccionada: number | null = null;
 
   seleccionarIdioma(idioma: string) {

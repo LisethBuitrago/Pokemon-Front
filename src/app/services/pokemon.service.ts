@@ -209,9 +209,6 @@ export class PokemonService {
     );
   }
 
-  // Conflicto resuelto: se combinan los HttpParams de Natalia (necesarios para @RequestParam en Spring)
-  // con el body del objeto pokemon de main_copy (por si el controlador también usa @RequestBody).
-  // El token prioriza admin_token y hace fallback a token de usuario.
   actualizarConfiguracion(pokemon: any) {
     const adminToken = localStorage.getItem('admin_token');
     const userToken = localStorage.getItem('token');
@@ -230,7 +227,6 @@ export class PokemonService {
     });
   }
 
-  // Getter preservado de main_copy
   public get clienteHttp() {
     return this.cliente;
   }

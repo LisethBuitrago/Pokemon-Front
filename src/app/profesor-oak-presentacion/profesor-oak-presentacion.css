@@ -168,11 +168,6 @@
   pointer-events: all;
 }
 
-/* ============================================================ */
-/* --- MESA DE POKÉBOLAS (ESTILO RETRO/PIXELADO) --- */
-/* ============================================================ */
-
-/* 1. Ocultar a Oak cuando aparece la mesa */
 .escena-oak:has(.mesa-container) .sprite-oak {
   display: none !important;
 }
