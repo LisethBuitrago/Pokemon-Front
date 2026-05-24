@@ -3,23 +3,14 @@
 
   <div class="cuadro-gba-azul">
     <div class="contenedor-opciones">
-      <p class="mensaje-bienvenida">WELCOME TO THE WORLD OF POKÉMON!</p>
-      <p class="mensaje-bienvenida">FIRST OF ALL, CHOOSE YOUR LANGUAGE:</p>
+      <p class="mensaje-bienvenida">BIENVENIDO AL MUNDO DE POKEMON</p>
 
       <div class="opcion"
            (mouseenter)="opcionSeleccionada = 1"
            (mouseleave)="opcionSeleccionada = null"
-           (click)="seleccionarIdioma('es')">
+           (click)="entrarAlJuego()">
         <span class="puntero" [class.visible]="opcionSeleccionada === 1">▶</span>
-        SPANISH
-      </div>
-
-      <div class="opcion"
-           (mouseenter)="opcionSeleccionada = 2"
-           (mouseleave)="opcionSeleccionada = null"
-           (click)="seleccionarIdioma('en')">
-        <span class="puntero" [class.visible]="opcionSeleccionada === 2">▶</span>
-        ENGLISH
+        ENTRA PARA CONTINUAR LA AVENTURA
       </div>
     </div>
   </div>
