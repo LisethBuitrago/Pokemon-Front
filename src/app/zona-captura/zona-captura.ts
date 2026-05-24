@@ -496,7 +496,9 @@ export class ZonaCaptura implements OnInit, OnDestroy {
 
   procesarDebilitamiento() {
     this.logsBatalla.unshift(`¡${this.pokemonActivo.apodo} se debilitó!`);
-
+    if (this.pokemonActivo) {
+      this.actualizarEstadoPokemon(this.pokemonActivo, 'DEBILITADO');
+    }
     const siguientePokemon = this.equipoJugador.find((p) => p.saludActual > 0);
 
     if (siguientePokemon) {
@@ -612,7 +614,9 @@ export class ZonaCaptura implements OnInit, OnDestroy {
 
   finalizarCombate() {
     this.transicionOscura = true;
-
+    if (this.pokemonActivo && this.pokemonActivo.saludActual > 0) {
+      this.actualizarEstadoPokemon(this.pokemonActivo, this.pokemonActivo.estado || 'OK');
+    }
     setTimeout(() => {
       this.faseActual = 'exploracion';
 
@@ -661,6 +665,28 @@ export class ZonaCaptura implements OnInit, OnDestroy {
     this.spriteX = this.pX - this.camaraX;
 
     this.spriteY = this.pY - this.camaraY;
+  }
+
+  actualizarEstadoPokemon(pokemon: PokemonModel, nuevoEstado: string) {
+    if (!pokemon.id) return;
+
+    this.pokemonService
+      .actualizarPokemonUsuario(
+        pokemon.id,
+        pokemon.apodo,
+        pokemon.nivel,
+        pokemon.experienciaAcumulada,
+        pokemon.saludActual,
+        pokemon.saludMaxima,
+        pokemon.nombreAtaque1,
+        pokemon.nombreAtaque2,
+        pokemon.nombreAtaque3,
+        pokemon.nombreAtaque4,
+        nuevoEstado,
+      )
+      .subscribe({
+        error: (err) => console.error('Error guardando la salud del Pokémon:', err)
+      });
   }
 
   ngOnDestroy(): void {

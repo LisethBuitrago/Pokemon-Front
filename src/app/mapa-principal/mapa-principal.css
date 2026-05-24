@@ -330,10 +330,6 @@
   font-weight: bold;
 }
 
-/* ===========================
-   PC / POKEDEX ESTILO RETRO
-=========================== */
-
 .interfaz-pc-bill{
   position:absolute;
   top:0;
@@ -444,10 +440,6 @@
 
 }
 
-/* ======================
-   CUADRICULA 10 SLOTS
-====================== */
-
 .cuadricula-almacenamiento{
 
   display:grid;
@@ -513,10 +505,6 @@
   transform:scale(1.08);
 }
 
-/* ======================
-   TARJETA POKEMON
-====================== */
-
 .pokemon-card-pc{
 
   width:100%;
@@ -536,10 +524,6 @@
   overflow:hidden;
 }
 
-/* ======================
-   SPRITE
-====================== */
-
 .sprite-mini-pixel{
 
   width:90px;
@@ -549,10 +533,6 @@
   position:relative;
 
 }
-
-/* ======================
-   NOMBRE
-====================== */
 
 .pokemon-nombre{
 
@@ -592,10 +572,6 @@
 
 }
 
-/* ======================
-   NIVEL
-====================== */
-
 .lvl-tag{
 
   position:absolute;
@@ -618,10 +594,6 @@
 
   border:1px solid #ccc;
 }
-
-/* ======================
-   PANEL INFERIOR
-====================== */
 
 .detalles-seleccion{
 

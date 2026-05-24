@@ -1,6 +1,5 @@
 <div class="gameboy-screen">
 
-  <!-- Botón Salir -->
   <div class="seccion-fuera-extrema-derecha">
     <img src="/assets/bulbasaur.gif" class="bulba-btn-grande" alt="bulba" />
     <button class="btn-exit-retro-final" (click)="cerrarSesion()">▶ SALIR</button>
@@ -13,7 +12,6 @@
 
     <div class="header-admin-title">⚔ GESTIÓN DE ENTRENADORES ⚔</div>
 
-    <!-- Navegación -->
     <nav class="nav-menu-horizontal">
       <span class="menu-item" (click)="irAPokemon()"><span class="selector">▷</span>POKÉMON</span>
       <span class="menu-item" (click)="irAAtaques()"><span class="selector">▷</span>ATAQUES</span>
@@ -21,16 +19,13 @@
       <span class="menu-item active" (click)="irAEntrenadores()"><span class="selector">▶</span>ENTRENADORES</span>
     </nav>
 
-    <!-- Mensajes -->
     <div *ngIf="mensajeEstado" class="msg-estado">✔ {{ mensajeEstado }}</div>
     <div *ngIf="mensajeError"  class="msg-error" >✘ {{ mensajeError }}</div>
 
-    <!-- ══ MODO LISTA ══════════════════════════════════════════════════════ -->
     <ng-container *ngIf="modo === 'lista'">
 
       <div *ngIf="cargando" class="loading-retro">Cargando entrenadores...</div>
 
-      <!-- ── TARJETAS ── -->
       <div class="visor-contenido">
         <div *ngIf="listaUsuarios.length === 0 && !cargando" class="empty-row">
           No hay entrenadores registrados.
@@ -43,7 +38,6 @@
             [class.selected]="usuarioSeleccionadoId === u.id"
             (click)="seleccionarUsuario(u.id)"
           >
-            <!-- Avatar con inicial -->
             <div class="card-avatar">{{ (u.nombre || '?').charAt(0).toUpperCase() }}</div>
 
             <div class="card-body">
@@ -60,7 +54,6 @@
         </div>
       </div>
 
-      <!-- Acciones CRUD -->
       <div class="footer-gba-actions-final">
         <div class="btn-wrap">
           <button class="btn-action-gba btn-crear"    (click)="abrirCrear()">＋ NUEVO</button>
@@ -73,7 +66,6 @@
 
     </ng-container>
 
-    <!-- ══ MODO CREAR / EDITAR ════════════════════════════════════════════ -->
     <ng-container *ngIf="modo === 'crear' || modo === 'editar'">
 
       <div class="form-titulo">

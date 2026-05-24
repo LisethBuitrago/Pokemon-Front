@@ -1,4 +1,3 @@
-/* --- BASE AZUL CON FONDO DE IMAGEN COMPARTIDO --- */
 .gameboy-screen {
   position: relative;
   display: flex;
@@ -21,7 +20,6 @@
   z-index: 1;
 }
 
-/* --- CONTENEDOR PRINCIPAL GBA --- */
 .cuadro-dialogo {
   position: relative;
   background-color: #f3edd3;
@@ -42,12 +40,11 @@
   color: #202020;
 }
 
-/* --- DISTRIBUCIÓN INTERNA --- */
 .detalle-container {
   display: flex;
   gap: 25px;
   max-height: 480px;
-  overflow-y: auto; /* Permite scroll interno si el contenido es alto */
+  overflow-y: auto;
   padding-right: 5px;
 }
 
@@ -95,7 +92,6 @@
   color: #202020;
 }
 
-/* --- SECCIONES RETRO INTERNAS --- */
 .seccion-datos-retro {
   border: 2px dashed #202020;
   padding: 10px;
@@ -112,7 +108,6 @@
   justify-content: space-between;
 }
 
-/* Inputs Editables */
 .input-retro-field, .select-retro-field {
   border: 3px solid #202020;
   font-family: inherit;
@@ -123,7 +118,6 @@
   width: 180px;
 }
 
-/* Textos Fijos (Solo lectura) */
 .valor-estatico {
   font-size: 10px;
   color: #555;
@@ -132,7 +126,6 @@
   text-align: left;
 }
 
-/* Rejilla de Atributos Fijos (HP, Ataque, Defensa, Vel) */
 .stats-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -145,7 +138,6 @@
   padding-bottom: 2px;
 }
 
-/* --- CONTENEDOR DE ATAQUES FIJOS --- */
 .ataques-box-container {
   border: 3px solid #58aed9;
   background-color: #fbf8eb;
@@ -175,7 +167,6 @@
   color: #333;
 }
 
-/* --- BOTONERA INFERIOR --- */
 .footer-actions-detail {
   display: flex;
   justify-content: center;

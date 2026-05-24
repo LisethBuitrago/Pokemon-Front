@@ -399,6 +399,8 @@ export class MapaPrincipal implements OnInit, OnDestroy {
     if (opcion === 'POKÉMON') {
       this.menuStartAbierto = false;
       this.pantallaPokemonAbierta = true;
+      this.actualizarEquipoPokemon(() => {
+      });
     } else if (opcion === 'POKEDEX') {
       this.menuStartAbierto = false;
       this.menuPokedexAbierto = true;
@@ -496,6 +498,31 @@ export class MapaPrincipal implements OnInit, OnDestroy {
     this.spriteX = this.pX - this.camaraX;
     this.spriteY = this.pY - this.camaraY;
   }
+
+  actualizarEquipoPokemon(callback: () => void) {
+    const idUsuario = Number(localStorage.getItem('idUsuario'));
+
+    this.pokemonService.buscarPorEntrenador(idUsuario).subscribe({
+      next: (respuesta) => {
+        const pokemonBD = respuesta.body || [];
+
+        this.equipoPokemon = pokemonBD.slice(0, 6).map((p: any) => ({
+          pokeApiId: p.pokeApiId,
+          nombre: p.apodo || p.nombre,
+          nivel: p.nivel,
+          hpActual: p.saludActual,
+          hpMax: p.saludMaxima,
+          genero: p.genero || '♂'
+        }));
+        callback();
+      },
+      error: (err) => {
+        console.error('Error actualizando el equipo Pokémon', err);
+        callback();
+      }
+    });
+  }
+
 
   ngOnDestroy() {
     this.detenerMovimientoCelular();
