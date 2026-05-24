@@ -1,0 +1,51 @@
+<div class="gameboy-screen">
+  <div class="cuadro-dialogo login-box">
+    <h2 class="titulo-pokemon">{{ textos.titulo }}</h2>
+
+    <div class="formulario">
+
+      <div class="fila-formulario">
+        <div class="etiqueta-con-icono">
+          <img [src]="correoIcono" alt="correo" class="icono-gba">
+          <label>{{ textos.correo }}</label>
+        </div>
+        <input type="email" [(ngModel)]="correo" name="correo" class="input-gba" placeholder="tu@email.com">
+      </div>
+
+      <div class="fila-formulario">
+        <div class="etiqueta-con-icono-key">
+          <img [src]="key" alt="llave" class="icono-key">
+          <label>{{ textos.contrasenia }}</label>
+        </div>
+        <input type="password" [(ngModel)]="contrasenia" name="contrasenia" class="input-gba" placeholder="******">
+      </div>
+
+      <div class="contenedor-entrar">
+        <button class="btn-gba" (click)="seleccionarOpcion('entrar')">
+          <span class="flecha">▶</span> {{ textos.entrar }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="cuadro-dialogo registro-box">
+    <p>{{ textos.pregunta }}</p>
+    <button class="btn-texto" (click)="seleccionarOpcion('registrar')">
+      <span class="flecha">▶</span> {{ textos.registrate }}
+    </button>
+  </div>
+
+  <div class="modal-overlay" *ngIf="modalError.visible" (click)="cerrarModal()">
+    <div class="cuadro-dialogo modal-error" (click)="$event.stopPropagation()">
+      <h2 class="titulo-pokemon">{{ modalError.titulo }}</h2>
+      <p class="modal-mensaje">{{ modalError.mensaje }}</p>
+      <div class="contenedor-entrar">
+        <button class="btn-gba" (click)="cerrarModal()">
+          <span class="flecha">▶</span> ACEPTAR
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

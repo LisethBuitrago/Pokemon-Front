@@ -1,0 +1,18 @@
+<div class="pantalla-idioma">
+  <div class="fondo-borroso" [style.background-image]="'url(' + mapa + ')'"></div>
+
+  <div class="cuadro-gba-azul">
+    <div class="contenedor-opciones">
+      <p class="mensaje-bienvenida">BIENVENIDO AL MUNDO DE POKEMON</p>
+
+      <div class="opcion"
+           (mouseenter)="opcionSeleccionada = 1"
+           (mouseleave)="opcionSeleccionada = null"
+           (click)="entrarAlJuego()">
+        <span class="puntero" [class.visible]="opcionSeleccionada === 1">▶</span>
+        ENTRA PARA CONTINUAR LA AVENTURA
+      </div>
+    </div>
+  </div>
+</div>
+<div [class.cortina-negra]="estaCargando" ></div>

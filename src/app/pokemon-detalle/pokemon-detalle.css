@@ -1,0 +1,200 @@
+.gameboy-screen {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100vw;
+  background-color: #2b74ba;
+  font-family: 'Press Start 2P', cursive;
+  overflow: hidden;
+}
+
+.gameboy-screen::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: url('/fondologinusuario.jpg');
+  background-repeat: repeat;
+  opacity: 0.15;
+  z-index: 1;
+}
+
+.cuadro-dialogo {
+  position: relative;
+  background-color: #f3edd3;
+  border: 4px solid #202020;
+  outline: 10px solid #58aed9;
+  padding: 20px;
+  width: 853px;
+  box-shadow: inset 0 0 0 2px #202020;
+  z-index: 10;
+}
+
+.header-admin-title {
+  text-align: center;
+  font-size: 16px;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #202020;
+  color: #202020;
+}
+
+.detalle-container {
+  display: flex;
+  gap: 25px;
+  max-height: 480px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.bloque-izquierdo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.img-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 4px solid #202020;
+  background-color: #fbf8eb;
+  border-radius: 8px;
+  height: 180px;
+}
+
+.pokemon-sprite-detail {
+  width: 110px;
+  height: 110px;
+  image-rendering: pixelated;
+}
+
+.tipos-maestros {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.tipo-badge {
+  font-size: 11px;
+  color: #2b74ba;
+  font-weight: bold;
+}
+
+.info-box {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 11px;
+  color: #202020;
+}
+
+.seccion-datos-retro {
+  border: 2px dashed #202020;
+  padding: 10px;
+  background-color: #fbf8eb;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-group-retro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.input-retro-field, .select-retro-field {
+  border: 3px solid #202020;
+  font-family: inherit;
+  padding: 4px 6px;
+  background-color: #fff;
+  outline: none;
+  font-size: 10px;
+  width: 180px;
+}
+
+.valor-estatico {
+  font-size: 10px;
+  color: #555;
+  font-weight: bold;
+  width: 180px;
+  text-align: left;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  font-size: 10px;
+}
+
+.stat-row {
+  border-bottom: 1px solid #dcdcdc;
+  padding-bottom: 2px;
+}
+
+.ataques-box-container {
+  border: 3px solid #58aed9;
+  background-color: #fbf8eb;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.ataques-title {
+  font-size: 9px;
+  margin-bottom: 6px;
+  color: #2b74ba;
+  font-weight: bold;
+}
+
+.grid-ataques {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  font-size: 9px;
+}
+
+.ataque-tag {
+  background: #e2d9b5;
+  padding: 4px;
+  border: 1px solid #202020;
+  text-align: left;
+  color: #333;
+}
+
+.footer-actions-detail {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.btn-action-gba-detail {
+  background: #e2d9b5;
+  border: 3px solid #202020;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  border-radius: 6px;
+  color: #202020;
+}
+
+.btn-action-gba-detail:hover {
+  background-color: #d4c89a;
+}
+
+.btn-action-gba-detail.danger {
+  background-color: #f5c6cb;
+  border-color: #d9534f;
+  color: #d9534f;
+}
+
+.btn-action-gba-detail.danger:hover {
+  background-color: #f1b0b5;
+}

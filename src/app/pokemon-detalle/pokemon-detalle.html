@@ -1,0 +1,72 @@
+<div class="gameboy-screen">
+  <div class="cuadro-dialogo main-box" *ngIf="pokemon">
+
+    <div class="header-admin-title">
+      <span class="title-text">#{{ pokemon.pokeApiId.toString().padStart(3, '0') }} {{ pokemon.nombreEspecie }} - CONFIGURACIÓN GLOBAL</span>
+    </div>
+
+    <div class="detalle-container">
+
+      <div class="bloque-izquierdo">
+        <div class="img-box">
+          <img [src]="'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/' + pokemon.pokeApiId + '.png'" alt="Sprite" class="pokemon-sprite-detail">
+        </div>
+        <div class="tipos-maestros">
+          <span class="tipo-badge" *ngFor="let t of pokemon.tipos">[{{ t | uppercase }}]</span>
+        </div>
+      </div>
+
+      <div class="info-box">
+
+        <div class="seccion-datos-retro">
+          <div class="input-group-retro">
+            <label>NOMBRE ESPECIE:</label>
+            <input [(ngModel)]="pokemon.nombreEspecie" type="text" class="input-retro-field unique-text">
+          </div>
+
+          <div class="input-group-retro">
+            <label>NIVEL INICIAL BASE:</label>
+            <input [(ngModel)]="pokemon.nivelBase" type="number" class="input-retro-field unique-num">
+          </div>
+
+          <div class="input-group-retro">
+            <label>DISPONIBILIDAD DEL JUEGO:</label>
+            <select [(ngModel)]="pokemon.estadoEspecie" class="select-retro-field">
+              <option value="OK">▶ HABILITADO (ACTIVO)</option>
+              <option value="INACTIVO">▶ DESHABILITADO (BANEADO)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="seccion-datos-retro stats-grid">
+          <div class="stat-row"><strong>SALUD BASE:</strong> {{ pokemon.saludBase }} HP</div>
+          <div class="stat-row"><strong>ATAQUE BASE:</strong> {{ pokemon.ataqueBase }}</div>
+          <div class="stat-row"><strong>DEFENSA BASE:</strong> {{ pokemon.defensaBase }}</div>
+          <div class="stat-row"><strong>VELOCIDAD BASE:</strong> {{ pokemon.velocidadBase }}</div>
+        </div>
+
+        <div class="ataques-box-container">
+          <div class="ataques-title">MOVIMIENTOS CON LOS QUE NACE (FIJOS):</div>
+          <div class="grid-ataques">
+            <span class="ataque-tag">1. {{ pokemon.nombreAtaque1 | uppercase }}</span>
+            <span class="ataque-tag">2. {{ pokemon.nombreAtaque2 | uppercase }}</span>
+            <span class="ataque-tag">3. {{ pokemon.nombreAtaque3 | uppercase }}</span>
+            <span class="ataque-tag">4. {{ pokemon.nombreAtaque4 | uppercase }}</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer-actions-detail">
+      <button class="btn-action-gba-detail " (click)="actualizar()" [disabled]="!pokemon">
+        [ APLICAR CAMBIOS ]
+      </button>
+
+      <button class="btn-action-gba-detail danger" (click)="volver()">
+        [ CANCELAR ]
+      </button>
+    </div>
+
+  </div>
+</div>
