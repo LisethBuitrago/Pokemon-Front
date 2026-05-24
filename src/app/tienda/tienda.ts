@@ -2,6 +2,11 @@ import { Component, HostListener, inject, OnInit, OnDestroy } from '@angular/cor
 import { Router } from '@angular/router';
 import { JuegoService } from '../services/juego.service';
 
+/**
+ * Componente encargado de gestionar la tienda del juego.
+ * Permite la interacción con el dependiente, compra y venta
+ * de objetos, movimiento del personaje y navegación del mapa.
+ */
 @Component({
   selector: 'app-tienda',
   standalone: false,
@@ -179,6 +184,11 @@ export class Tienda implements OnInit, OnDestroy {
   intervaloMovimiento: any;
   direccionActual: string = '';
 
+
+  /**
+   * Inicializa el componente, configura el sprite del personaje,
+   * posición inicial y reproduce la música de la tienda.
+   */
   ngOnInit() {
     this.spriteActual = this.juegoService.generoSeleccionado === 'mujer'
       ? this.spritePersonajeMujer
@@ -193,13 +203,20 @@ export class Tienda implements OnInit, OnDestroy {
     this.musicaTienda.load();
     this.musicaTienda.play().catch(error => console.log('Esperando interacción:', error));
   }
-
+  /**
+   * Libera recursos y detiene la música al destruir el componente.
+   */
   ngOnDestroy() {
     this.detenerMovimiento();
     this.musicaTienda.pause();
     this.musicaTienda.currentTime = 0;
   }
-
+  /**
+   * Captura los eventos del teclado y procesa
+   * las acciones correspondientes.
+   *
+   * @param event Evento generado por el teclado.
+   */
   @HostListener('window:keydown', ['$event'])
   manejarTeclado(event: KeyboardEvent) {
     const tecla = event.key.toLowerCase();
@@ -273,12 +290,19 @@ export class Tienda implements OnInit, OnDestroy {
       this.iniciarMovimientoCelular(dir);
     }
   }
-
+  /**
+   * Detecta cuando una tecla deja de presionarse.
+   *
+   * @param event Evento generado por el teclado.
+   */
   @HostListener('window:keyup', ['$event'])
   soltarTecla(event: KeyboardEvent) {
     this.detenerMovimientoCelular();
   }
 
+  /**
+   * Inicia la conversación con el dependiente.
+   */
   iniciarConversacionDependiente() {
     this.estadoDialogo = 'saludo';
     this.dialogoVisible = true;
@@ -286,14 +310,20 @@ export class Tienda implements OnInit, OnDestroy {
     this.mostrarMenuPrincipal = false;
     this.detenerMovimiento();
   }
-
+  /**
+   * Muestra el siguiente mensaje del saludo.
+   */
   siguienteMensajeSaludo() {
     this.dialogoVisible = false;
     this.mostrarMenuPrincipal = true;
     this.opcionMenuPrincipalIndex = 0;
     this.estadoDialogo = 'menu_principal';
   }
-
+  /**
+   * Procesa la opción seleccionada del menú principal.
+   *
+   * @param opcion Opción seleccionada.
+   */
   elegirMenuPrincipal(opcion: string) {
     if (opcion === 'comprar') {
       this.mostrarMenuPrincipal = false;
@@ -305,7 +335,9 @@ export class Tienda implements OnInit, OnDestroy {
       this.cerrarTodo();
     }
   }
-
+  /**
+   * Gestiona el comportamiento de los diálogos activos.
+   */
   clickDialogo() {
     if (this.estadoDialogo === 'confirmar_total') {
       this.textoDialogoActual = '¡Aquí tienes! Muchas gracias por tu compra.';
@@ -324,19 +356,28 @@ export class Tienda implements OnInit, OnDestroy {
     }
   }
 
+  /**
+   * Abre la pantalla de compra.
+   */
   abrirCompra() {
     this.mostrarPantallaCompra = true;
     this.productoSeleccionadoIndex = 0;
     this.scrollOffset = 0;
     this.estadoDialogo = 'comprar';
   }
-
+  /**
+   * Cierra la pantalla de compra.
+   */
   cerrarCompra() {
     this.mostrarPantallaCompra = false;
     this.mostrarMenuPrincipal = true;
     this.estadoDialogo = 'menu_principal';
   }
-
+  /**
+   * Mueve el cursor de selección en compra.
+   *
+   * @param delta Desplazamiento del cursor.
+   */
   moverCursorCompra(delta: number) {
     const totalOpciones = this.productosVisibles.length + 1;
     let nuevo = this.productoSeleccionadoIndex + delta;
@@ -362,7 +403,9 @@ export class Tienda implements OnInit, OnDestroy {
 
     this.productoSeleccionadoIndex = nuevo;
   }
-
+  /**
+   * Confirma la compra del producto seleccionado.
+   */
   confirmarCompra() {
     if (this.productoSeleccionadoIndex >= this.productosVisibles.length) {
       this.cerrarCompra();
@@ -380,11 +423,17 @@ export class Tienda implements OnInit, OnDestroy {
     this.textoDialogoActual = `${prod.nombre}. ¡Buena elección! ¿Cuántas unidades quieres?`;
     this.estadoDialogo = 'seleccion_cantidad';
   }
-
+/**
+ * Modifica la cantidad seleccionada.
+ *
+ * @param delta Variación de cantidad.
+ */
   cambiarCantidad(delta: number) {
     this.cantidadSeleccionada = Math.max(1, Math.min(this.MAX_CANTIDAD, this.cantidadSeleccionada + delta));
   }
-
+  /**
+   * Confirma la cantidad seleccionada.
+   */
   confirmarCantidad() {
     if (this.estadoDialogo === 'seleccion_cantidad_venta') {
       const item = this.productoEnVenta;
@@ -421,7 +470,9 @@ export class Tienda implements OnInit, OnDestroy {
       this.estadoDialogo = 'fin_compra';
     }
   }
-
+  /**
+   * Cancela la selección de cantidad.
+   */
   cancelarCantidad() {
     this.mostrarPanelCantidad = false;
     this.dialogoVisible = false;
@@ -435,7 +486,11 @@ export class Tienda implements OnInit, OnDestroy {
       this.estadoDialogo = 'comprar';
     }
   }
-
+  /**
+   * Procesa la selección Sí/No.
+   *
+   * @param opcion Opción seleccionada.
+   */
   elegirSiNo(opcion: 'si' | 'no') {
     this.mostrarPanelSiNo = false;
     if (opcion === 'si') {
@@ -454,11 +509,17 @@ export class Tienda implements OnInit, OnDestroy {
       this.estadoDialogo = 'vender';
     }
   }
-
+  /**
+   * Mueve el cursor del panel Sí/No.
+   *
+   * @param delta Desplazamiento del cursor.
+   */
   moverCursorSiNo(delta: number) {
     this.siNoIndex = (this.siNoIndex + delta + 2) % 2;
   }
-
+  /**
+   * Abre la pantalla de venta.
+   */
   abrirVenta() {
     if (this.itemsVendibles.length === 0) {
       this.dialogoVisible = true;
@@ -471,13 +532,19 @@ export class Tienda implements OnInit, OnDestroy {
     this.scrollOffsetVenta = 0;
     this.estadoDialogo = 'vender';
   }
-
+  /**
+   * cierra la pantalla de venta.
+   */
   cerrarVenta() {
     this.mostrarPantallaVenta = false;
     this.mostrarMenuPrincipal = true;
     this.estadoDialogo = 'menu_principal';
   }
-
+  /**
+   * Mueve el cursor de venta.
+   *
+   * @param delta Desplazamiento del cursor.
+   */
   moverCursorVenta(delta: number) {
     const totalOpciones = this.itemsVentaVisibles.length + 1;
     let nuevo = this.productoVentaSeleccionadoIndex + delta;
@@ -494,7 +561,9 @@ export class Tienda implements OnInit, OnDestroy {
     }
     this.productoVentaSeleccionadoIndex = nuevo;
   }
-
+  /**
+   * Confirma la venta seleccionada.
+   */
   confirmarVenta() {
     if (this.productoVentaSeleccionadoIndex >= this.itemsVentaVisibles.length) {
       this.cerrarVenta();
@@ -510,7 +579,9 @@ export class Tienda implements OnInit, OnDestroy {
     this.textoDialogoActual = `${item.nombre}. ¿Cuántas unidades quieres vender?`;
     this.estadoDialogo = 'seleccion_cantidad_venta';
   }
-
+  /**
+   * Restablece la interfaz y cierra todos los paneles.
+   */
   cerrarTodo() {
     this.dialogoVisible = false;
     this.mostrarMenuPrincipal = false;
@@ -524,7 +595,9 @@ export class Tienda implements OnInit, OnDestroy {
     this.pY += 15;
     this.actualizarPosicion();
   }
-
+  /**
+   * Procesa la accion del boton A
+   */
   procesarBotonA() {
     if (this.mostrarPanelSiNo) { this.elegirSiNo(this.siNoIndex === 0 ? 'si' : 'no'); return; }
     if (this.mostrarPanelCantidad) { this.confirmarCantidad(); return; }
@@ -540,7 +613,11 @@ export class Tienda implements OnInit, OnDestroy {
       return;
     }
   }
-
+  /**
+   * Inicia el movimiento continuo del personaje.
+   *
+   * @param direccion Dirección del movimiento.
+   */
   iniciarMovimientoCelular(direccion: string) {
     if (this.direccionActual === direccion || this.transicionActiva || this.dialogoVisible || this.mostrarMenuPrincipal || this.mostrarPantallaCompra || this.mostrarPantallaVenta) return;
     this.direccionActual = direccion;
@@ -548,9 +625,13 @@ export class Tienda implements OnInit, OnDestroy {
     if (this.intervaloMovimiento) clearInterval(this.intervaloMovimiento);
     this.intervaloMovimiento = setInterval(() => { this.moverPersonaje(direccion); }, 50);
   }
-
+  /**
+   * Detiene el movimiento desde controles móviles.
+   */
   detenerMovimientoCelular() { this.detenerMovimiento(); }
-
+  /**
+   * Detiene el movimiento del personaje.
+   */
   detenerMovimiento() {
     this.direccionActual = '';
     if (this.intervaloMovimiento) { clearInterval(this.intervaloMovimiento); this.intervaloMovimiento = null; }
@@ -558,6 +639,11 @@ export class Tienda implements OnInit, OnDestroy {
     this.actualizarSprite();
   }
 
+  /**
+   * Mueve el personaje en una dirección específica.
+   *
+   * @param direccion Dirección del movimiento.
+   */
   moverPersonaje(direccion: string) {
     let futuroX = this.pX;
     let futuroY = this.pY;
@@ -571,7 +657,13 @@ export class Tienda implements OnInit, OnDestroy {
     this.actualizarPosicion();
     this.actualizarSprite();
   }
-
+  /**
+   * Verifica colisiones con obstáculos.
+   *
+   * @param futuroX Posición futura en X.
+   * @param futuroY Posición futura en Y.
+   * @returns Verdadero si existe colisión.
+   */
   hayColision(futuroX: number, futuroY: number): boolean {
     const pieX = futuroX + 6; const pieY = futuroY + 30;
     const pieAncho = 20;      const pieAlto = 18;
@@ -580,13 +672,17 @@ export class Tienda implements OnInit, OnDestroy {
     }
     return false;
   }
-
+  /**
+   * Actualiza el sprite mostrado.
+   */
   actualizarSprite() {
     const posX = -(this.frameX * this.anchoFrame);
     const posY = -(this.frameY * this.altoFrame);
     this.posicionFondo = `${posX}px ${posY}px`;
   }
-
+  /**
+   * Actualiza la posicion.
+   */
   actualizarPosicion() {
     this.camaraX = Math.max(0, Math.min(this.pX - this.anchoVista / 2, this.anchoMapa - this.anchoVista));
     this.camaraY = Math.max(0, Math.min(this.pY - this.altoVista / 2, this.altoMapa - this.altoVista));
@@ -594,7 +690,9 @@ export class Tienda implements OnInit, OnDestroy {
     this.spriteY = this.pY - this.camaraY;
     this.verificarInteracciones();
   }
-
+  /**
+   * Verifica las interacciones del personaje.
+   */
   verificarInteracciones() {
     if (this.estaPisando(this.pX, this.pY, this.zonaSalida)) {
       if (!this.transicionActiva) {
@@ -613,7 +711,14 @@ export class Tienda implements OnInit, OnDestroy {
       }
     }
   }
-
+  /**
+   * Determina si el personaje está dentro de una zona.
+   *
+   * @param x Coordenada X.
+   * @param y Coordenada Y.
+   * @param zona Zona evaluada.
+   * @returns Verdadero si existe intersección.
+   */
   estaPisando(x: number, y: number, zona: any): boolean {
     const pieX = x + 6; const pieY = y + 30;
     const pieAncho = 20; const pieAlto = 18;

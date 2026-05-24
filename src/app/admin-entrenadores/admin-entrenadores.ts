@@ -62,7 +62,7 @@ export class AdminEntrenadores implements OnInit {
         );
         console.log('Lista tras filtro:', this.listaUsuarios);
         this.cargando = false;
-        this.cdr.detectChanges();   // fuerza repintado inmediato
+        this.cdr.detectChanges();
       },
       error: (err) => {
         clearTimeout(safetyTimer);
@@ -100,7 +100,6 @@ export class AdminEntrenadores implements OnInit {
 
     this.usuarioService.crearUsuario({ ...this.form }).subscribe({
       next: () => {
-        // Primero salir del form y mostrar mensaje, LUEGO recargar
         this.cargando = false;
         this.modo = 'lista';
         this.mensajeEstado = `¡Entrenador "${nombreGuardado}" registrado exitosamente!`;

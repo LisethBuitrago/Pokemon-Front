@@ -12,7 +12,21 @@ import { PokemonService } from '../services/pokemon.service';
 import { CombateService } from '../services/combate.service';
 import { PokemonModel } from '../models/pokemon.model';
 import { forkJoin } from 'rxjs';
-
+/**
+ * Componente encargado de gestionar la zona del gimnasio.
+ *
+ * Responsabilidades:
+ * - Controlar movimiento del jugador.
+ * - Gestionar colisiones y navegación.
+ * - Administrar combates contra líderes e IA.
+ * - Cargar equipo Pokémon del usuario.
+ * - Manejar música del gimnasio y combate.
+ * - Actualizar estados y resultados de batalla.
+ *
+ * Implementa:
+ * - OnInit: inicialización de recursos.
+ * - OnDestroy: liberación de recursos.
+ */
 @Component({
   selector: 'app-zona-gimnasio',
   standalone: false,
@@ -96,7 +110,14 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
     [1, 1, 1, 1, 1, 4, 1, 0, 0, 0, 4, 1, 1, 1, 1, 1],
     [1, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1],
   ];
-
+  /**
+   * Inicializa el componente:
+   *
+   * - Configura sprites.
+   * - Configura posición inicial.
+   * - Carga equipo Pokémon.
+   * - Configura música.
+   */
   ngOnInit() {
     this.spriteActual =
       this.juegoService.generoSeleccionado === 'mujer'
@@ -113,6 +134,12 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
     this.musicaPelea.volume = 0.3;
   }
 
+  /**
+   * Libera recursos al destruir componente.
+   *
+   * - Detiene movimiento.
+   * - Detiene música.
+   */
   ngOnDestroy() {
     this.detenerMovimiento();
     this.musicaGym.pause();
@@ -120,19 +147,33 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
     this.musicaPelea.pause();
     this.musicaPelea.currentTime = 0;
   }
-
+  /**
+   * Captura eventos del teclado.
+   *
+   * Controla:
+   * - Movimiento
+   * - Confirmaciones
+   *
+   * @param event Evento teclado.
+   */
   mostrarMensajeRetro(mensaje: string) {
     this.mensajeAlerta = mensaje;
     this.mostrarAlerta = true;
     this.cd.detectChanges();
   }
-
+  /**
+   * Detecta liberación de tecla.
+   */
   cerrarAlerta() {
     this.mostrarAlerta = false;
     this.mensajeAlerta = '';
     this.cd.detectChanges();
   }
-
+  /**
+   * Inicia movimiento continuo.
+   *
+   * @param direccion Dirección recibida.
+   */
   cargarEquipoDesdeServidor() {
     const idLocal = localStorage.getItem('idUsuario');
 
@@ -175,7 +216,13 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
       }
     });
   }
-
+  /**
+   * Obtiene ataques válidos
+   * de un Pokémon.
+   *
+   * @param pokemon Pokémon seleccionado.
+   * @returns Lista de ataques disponibles.
+   */
   obtenerAtaquesDisponibles(pokemon: PokemonModel | null): string[] {
     if (!pokemon) return [];
     const ataques = [
@@ -186,7 +233,15 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
     ].filter((a) => a && a.trim() !== '' && a !== '---');
     return [...new Set(ataques)];
   }
-
+  /**
+   * Captura eventos del teclado.
+   *
+   * Controla:
+   * - Movimiento
+   * - Confirmaciones
+   *
+   * @param event Evento teclado.
+   */
   @HostListener('window:keydown', ['$event'])
   manejarTeclado(event: KeyboardEvent) {
     if (this.mostrarAlerta) {
@@ -208,12 +263,18 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
       this.iniciarMovimientoCelular(dir);
     }
   }
-
+  /**
+   * Detecta liberación de tecla.
+   */
   @HostListener('window:keyup')
   soltarTecla() {
     this.detenerMovimientoCelular();
   }
-
+  /**
+   * Inicia movimiento continuo.
+   *
+   * @param direccion Dirección recibida.
+   */
   iniciarMovimientoCelular(direccion: string) {
 
     if (!this.musicaIniciada) {
@@ -233,11 +294,15 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
     if (this.intervaloMovimiento) clearInterval(this.intervaloMovimiento);
     this.intervaloMovimiento = setInterval(() => this.moverPersonaje(direccion), 120);
   }
-
+  /**
+   * Detiene movimiento móvil.
+   */
   detenerMovimientoCelular() {
     this.detenerMovimiento();
   }
-
+  /**
+   * Detiene cualquier movimiento activo.
+   */
   detenerMovimiento() {
     this.direccionActual = '';
     if (this.intervaloMovimiento) {
@@ -247,7 +312,16 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
     this.frameX = 0;
     this.actualizarSprite();
   }
-
+  /**
+   * Mueve al personaje en el mapa.
+   *
+   * Valida:
+   * - Colisiones
+   * - Transiciones
+   * - Inicio de combate
+   *
+   * @param direccion Dirección solicitada.
+   */
   moverPersonaje(direccion: string) {
     let futuroX = this.pX,
       futuroY = this.pY;
@@ -290,7 +364,15 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
     this.actualizarPosicion();
     this.actualizarSprite();
   }
-
+  /**
+   * Genera combate automático.
+   *
+   * Tipos:
+   * - Líder de gimnasio
+   * - Entrenador IA
+   *
+   * @param tipo Tipo combate.
+   */
   generarCombate(tipo: 'lider' | 'ia') {
     if (!this.equipoCargado) {
       this.mostrarMensajeRetro("Sincronizando equipo con la base de datos... Espera un segundo.");
@@ -380,7 +462,10 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
       }
     });
   }
-
+  /**
+   * Retrocede personaje si
+   * una acción no es válida.
+   */
   rebotarPersonaje() {
     if (this.direccionActual === 'w') this.pY += this.paso;
     if (this.direccionActual === 's') this.pY -= this.paso;
@@ -388,7 +473,11 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
     if (this.direccionActual === 'd') this.pX -= this.paso;
     this.actualizarPosicion();
   }
-
+  /**
+   * Ejecuta ataque seleccionado.
+   *
+   * @param ataque Nombre del ataque.
+   */
   ejecutarMovimientoAtaque(ataque: string) {
     if (!this.turnoJugador || !this.pokemonActivo || !this.pokemonRival) return;
 
@@ -426,7 +515,9 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
       this.cd.detectChanges();
     });
   }
-
+  /**
+   * Ejecuta turno automático del rival.
+   */
   ejecutarTurnoRival() {
     if (!this.pokemonActivo || !this.pokemonRival) return;
     const payload = {
@@ -449,7 +540,11 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
       this.cd.detectChanges();
     });
   }
-
+  /**
+   * Finaliza combate activo.
+   *
+   * @param ganoBatalla Indica si el usuario ganó.
+   */
   finalizarCombate(ganoBatalla: boolean) {
     if (this.pokemonActivo && this.pokemonActivo.saludActual > 0) {
       this.actualizarEstadoPokemon(this.pokemonActivo, this.pokemonActivo.estado);
@@ -485,7 +580,10 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
     this.musicaGym.play().catch(e => console.error('Error al reanudar audio:', e));
     this.cd.detectChanges();
   }
-
+  /**
+   * Procesa debilitamiento
+   * de un Pokémon aliado.
+   */
   procesarDebilitamiento() {
     this.actualizarEstadoPokemon(this.pokemonActivo!, 'DEBILITADO');
     this.pokemonActivo = this.equipoJugador.find((p) => p.saludActual > 0) || null;
@@ -496,7 +594,12 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
       this.turnoJugador = true;
     }
   }
-
+  /**
+   * Actualiza estado del Pokémon.
+   *
+   * @param pokemon Pokémon a modificar.
+   * @param nuevoEstado Nuevo estado.
+   */
   actualizarEstadoPokemon(pokemon: PokemonModel, nuevoEstado: string) {
     if (!pokemon.id) return;
     this.pokemonService
@@ -516,6 +619,10 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
       .subscribe();
   }
 
+  /**
+   * Actualiza posición del personaje
+   * y cámara.
+   */
   actualizarPosicion() {
     const offsetCentradoX = (this.anchoVista - this.anchoMapa) / 2;
     const offsetCentradoY = (this.altoVista - this.altoMapa) / 2;
@@ -524,10 +631,17 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
     this.spriteX = this.pX - this.camaraX;
     this.spriteY = this.pY - this.camaraY;
   }
+  /**
+   * Actualiza frame del sprite.
+   */
   actualizarSprite() {
     this.posicionFondo = `${-(this.frameX * this.anchoFrame)}px ${-(this.frameY * this.altoFrame)}px`;
   }
-
+  /**
+   * Cambia subfase actual del combate.
+   *
+   * @param fase Nueva fase.
+   */
   cambiarSubFase(fase: 'menu' | 'ataques') {
     this.subFaseBatalla = fase;
     this.cd.detectChanges();

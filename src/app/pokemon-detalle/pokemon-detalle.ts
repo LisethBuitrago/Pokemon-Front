@@ -2,6 +2,12 @@ import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PokemonService } from '../services/pokemon.service';
 
+/**
+ * Componente encargado de mostrar y administrar
+ * la información detallada de un Pokémon.
+ * Permite consultar, actualizar y eliminar
+ * especies desde el catálogo.
+ */
 @Component({
   selector: 'app-pokemon-detalle',
   standalone: false,
@@ -16,6 +22,10 @@ export class PokemonDetalle implements OnInit {
 
   pokemon: any = null;
 
+  /**
+   * Inicializa el componente y obtiene los datos
+   * del Pokémon según el parámetro recibido en la ruta.
+   */
   ngOnInit() {
     this.route.queryParams.subscribe((params) => {
       const pokeApiId = params['pokeApiId'];
@@ -57,26 +67,34 @@ export class PokemonDetalle implements OnInit {
       }
     });
   }
+
+  /**
+   * Regresa a la pantalla de administración de Pokémon.
+   */
   volver() {
     this.router.navigate(['/admin-pokemon']);
   }
 
+  /**
+   * Actualiza la configuración del Pokémon
+   * y guarda los cambios realizados.
+   */
   actualizar() {
     if (!this.pokemon) return;
 
     const dataEnvio = {
       pokeApiId: this.pokemon.pokeApiId,
-      apodo: this.pokemon.nombreEspecie, // <-- El backend espera 'apodo'
+      apodo: this.pokemon.nombreEspecie,
       nivel: Number(this.pokemon.nivelBase),
       estado: this.pokemon.estadoEspecie
     };
 
-    console.log("Enviando al servidor:", dataEnvio); // <-- MIRA LA CONSOLA CON ESTO
+    console.log("Enviando al servidor:", dataEnvio);
 
     this.pokemonService.actualizarConfiguracion(dataEnvio).subscribe({
       next: (response) => {
         alert("¡Configuración global guardada con éxito!");
-        this.volver(); // Navegar de vuelta es la forma más segura de recargar la lista
+        this.volver();
       },
       error: (err) => {
         console.error("Error detallado:", err);
@@ -84,6 +102,11 @@ export class PokemonDetalle implements OnInit {
       }
     });
   }
+
+  /**
+   * Elimina una especie de Pokémon
+   * del catálogo después de confirmación.
+   */
   desactivar() {
     if (!this.pokemon) return;
 
@@ -100,5 +123,4 @@ export class PokemonDetalle implements OnInit {
       });
     }
   }
-
 }

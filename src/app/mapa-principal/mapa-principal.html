@@ -18,7 +18,7 @@
   <div class="menu-inicio-gba" *ngIf="menuStartAbierto">
     <div class="opcion-item" *ngFor="let opcion of opcionesMenu; let i = index"
          [class.seleccionada]="i === menuSeleccionado">
-      <span class="flecha-retro" *ngIf="i === menuSeleccionado">▶</span>
+      <span class="flecha-retro" *ngIf="i === menuSeleccionado"></span>
       <span class="texto-opcion">{{ opcion }}</span>
     </div>
   </div>
@@ -62,92 +62,54 @@
     <div class="contenedor-pc">
 
       <div class="pestañas-cajas">
-
         <button
           *ngFor="let n of [1,2,3,4,5,6,7,8,9,10]"
           [class.activa]="cajaActiva===n-1"
           (click)="cambiarCaja(n)">
-
           Caja {{n}}
-
         </button>
-
         <button
           class="btn-cerrar-pc"
           (click)="togglePcBill()">
-
           SALIR
-
         </button>
-
       </div>
 
       <div class="cuadricula-almacenamiento">
-
         <div class="slot-pc"
              *ngFor="let slot of [].constructor(15); let i=index"
              [class.bajo-cursor]="i===indexSeleccionado">
-
           <ng-container *ngIf="cajas[cajaActiva][i] as pokemon">
-
             <div class="pokemon-card-pc">
-
               <img
                 [src]="obtenerSpriteMini(pokemon.pokeApiId)"
                 class="sprite-mini-pixel"
                 [alt]="pokemon.nombre">
-
-              <span class="pokemon-nombre">
-          {{pokemon.nombre}}
-        </span>
-
-              <span class="lvl-tag">
-          Nv.{{pokemon.nivel}}
-        </span>
-
+              <span class="pokemon-nombre">{{pokemon.nombre}}</span>
+              <span class="lvl-tag">Nv.{{pokemon.nivel}}</span>
             </div>
-
           </ng-container>
-
-          <div
-            *ngIf="!cajas[cajaActiva][i]"
-            class="vacio-pixel">
-
-          </div>
-
+          <div *ngIf="!cajas[cajaActiva][i]" class="vacio-pixel"></div>
         </div>
-
       </div>
 
-
-  <div class="telon-negro" [class.activo]="transicionActiva">
-    <div class="mensaje-transicion" *ngIf="transicionActiva">Entrando...</div>
-  </div>
+    </div> </div> <div class="telon-negro" [class.activo]="transicionActiva">
+  <div class="mensaje-transicion" *ngIf="transicionActiva">Entrando...</div>
+</div>
 
   <div class="d-pad-contenedor">
     <div></div>
-    <button class="d-pad-boton arriba" (mousedown)="iniciarMovimientoCelular('w')"
-            (touchstart)="$event.preventDefault(); iniciarMovimientoCelular('w')" (mouseup)="detenerMovimientoCelular()"
-            (touchend)="detenerMovimientoCelular()" (mouseleave)="detenerMovimientoCelular()">▲
-    </button>
+    <button class="d-pad-boton arriba" (mousedown)="iniciarMovimientoCelular('w')" (touchstart)="$event.preventDefault(); iniciarMovimientoCelular('w')" (mouseup)="detenerMovimientoCelular()" (touchend)="detenerMovimientoCelular()" (mouseleave)="detenerMovimientoCelular()">▲</button>
     <div></div>
 
-    <button class="d-pad-boton izquierda" (mousedown)="iniciarMovimientoCelular('a')"
-            (touchstart)="$event.preventDefault(); iniciarMovimientoCelular('a')" (mouseup)="detenerMovimientoCelular()"
-            (touchend)="detenerMovimientoCelular()" (mouseleave)="detenerMovimientoCelular()">◀
-    </button>
+    <button class="d-pad-boton izquierda" (mousedown)="iniciarMovimientoCelular('a')" (touchstart)="$event.preventDefault(); iniciarMovimientoCelular('a')" (mouseup)="detenerMovimientoCelular()" (touchend)="detenerMovimientoCelular()" (mouseleave)="detenerMovimientoCelular()">◀</button>
 
     <button class="d-pad-action-a" (click)="procesarDireccion('action')">A</button>
 
-    <button class="d-pad-boton derecha" (mousedown)="iniciarMovimientoCelular('d')"
-            (touchstart)="$event.preventDefault(); iniciarMovimientoCelular('d')" (mouseup)="detenerMovimientoCelular()"
-            (touchend)="detenerMovimientoCelular()" (mouseleave)="detenerMovimientoCelular()">▶
-    </button>
+    <button class="d-pad-boton derecha" (mousedown)="iniciarMovimientoCelular('d')" (touchstart)="$event.preventDefault(); iniciarMovimientoCelular('d')" (mouseup)="detenerMovimientoCelular()" (touchend)="detenerMovimientoCelular()" (mouseleave)="detenerMovimientoCelular()">▶</button>
     <div></div>
-    <button class="d-pad-boton abajo" (mousedown)="iniciarMovimientoCelular('s')"
-            (touchstart)="$event.preventDefault(); iniciarMovimientoCelular('s')" (mouseup)="detenerMovimientoCelular()"
-            (touchend)="detenerMovimientoCelular()" (mouseleave)="detenerMovimientoCelular()">▼
-    </button>
+    <button class="d-pad-boton abajo" (mousedown)="iniciarMovimientoCelular('s')" (touchstart)="$event.preventDefault(); iniciarMovimientoCelular('s')" (mouseup)="detenerMovimientoCelular()" (touchend)="detenerMovimientoCelular()" (mouseleave)="detenerMovimientoCelular()">▼</button>
     <div></div>
   </div>
+
 </div>

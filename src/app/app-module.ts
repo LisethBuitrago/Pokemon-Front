@@ -50,8 +50,21 @@ import { AdminPokemonDetalle } from './admin-pokemon-detalle/admin-pokemon-detal
     Tienda,
     AdminPokemonDetalle,
   ],
-  imports: [BrowserModule, AppRoutingModule, RouterModule, FormsModule, HttpClientModule],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    RouterModule,
+    FormsModule,
+    HttpClientModule
+  ],
   providers: [provideBrowserGlobalErrorListeners()],
   bootstrap: [App],
 })
+
+/**
+ * Módulo principal de la aplicación.
+ * Se encarga de declarar los componentes,
+ * importar módulos y configurar el inicio
+ * del sistema.
+ */
 export class AppModule {}

@@ -4,6 +4,12 @@ import { AuthService } from '../services/auth.service';
 import { UsuarioService } from '../services/usuario.service';
 import { JuegoService } from '../services/juego.service';
 
+/**
+ * Componente encargado de gestionar el inicio de sesión
+ * de los usuarios dentro de la aplicación.
+ * Permite validar credenciales, traducir textos
+ * y redirigir al usuario según su estado.
+ */
 @Component({
   selector: 'app-login-usuario',
   standalone: false,
@@ -38,8 +44,13 @@ export class LoginUsuario implements OnInit {
     visible: false,
     titulo: '¡ERROR!',
     mensaje: '',
+    tipo: 'error' as 'error' | 'conexion',
   };
 
+  /**
+   * Inicializa el componente y traduce
+   * los textos según el idioma seleccionado.
+   */
   ngOnInit() {
     const idiomaActual = localStorage.getItem('idiomaTemporal') || 'es';
 
@@ -61,17 +72,41 @@ export class LoginUsuario implements OnInit {
     }
   }
 
-  private mostrarError(mensaje: string): void {
+  /**
+   * Muestra un mensaje de error dentro
+   * del modal correspondiente.
+   *
+   * @param titulo Título del mensaje.
+   * @param mensaje Contenido del mensaje.
+   * @param tipo Tipo de error mostrado.
+   */
+  private mostrarError(
+    titulo: string,
+    mensaje: string,
+    tipo: 'error' | 'conexion' = 'error'
+  ): void {
+    this.modalError.titulo = titulo;
     this.modalError.mensaje = mensaje;
+    this.modalError.tipo = tipo;
     this.modalError.visible = true;
   }
 
+  /**
+   * Cierra el modal de error.
+   */
   cerrarModal(): void {
     this.modalError.visible = false;
   }
 
+  /**
+   * Verifica si el correo ingresado
+   * cumple con el formato esperado.
+   *
+   * @param correo Correo a validar.
+   */
   private verificarCorreoElectronico(correo: string): void {
     const pattern = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,6}$/;
+
     if (!pattern.test(correo)) {
       throw new Error(
         'El correo ingresado no es válido. Verifica el formato (ejemplo: usuario@dominio.com)'
@@ -79,22 +114,12 @@ export class LoginUsuario implements OnInit {
     }
   }
 
-  private validarCredenciales(): boolean {
-    if (!this.correo || !this.contrasenia) {
-      this.mostrarError('¡Ingresa tu correo y contraseña de entrenador!');
-      return false;
-    }
-
-    try {
-      this.verificarCorreoElectronico(this.correo);
-    } catch (e: any) {
-      this.mostrarError(e.message);
-      return false;
-    }
-
-    return true;
-  }
-
+  /**
+   * Procesa la opción seleccionada
+   * por el usuario.
+   *
+   * @param opcion Opción seleccionada.
+   */
   seleccionarOpcion(opcion: string) {
     const audioBoton = new Audio('botones.mp3');
     audioBoton.play().catch(() => {});
@@ -102,17 +127,27 @@ export class LoginUsuario implements OnInit {
     if (opcion === 'entrar') {
 
       if (!this.correo || !this.contrasenia) {
-        this.mostrarError('¡Ingresa tu correo y contraseña de entrenador!');
+        this.mostrarError(
+          '¡ALTO AHÍ!',
+          '¡Ingresa tu correo y\ncontraseña de entrenador!'
+        );
         return;
       }
 
-      const pattern = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,6}$/;
-      if (!pattern.test(this.correo)) {
-        this.mostrarError('El correo ingresado no es válido. Verifica el formato (ejemplo: usuario@dominio.com)');
+      try {
+        this.verificarCorreoElectronico(this.correo);
+      } catch (e: any) {
+        this.mostrarError(
+          '¡FORMATO INVÁLIDO!',
+          'El correo ingresado no es válido.\nVerifica el formato:\nejemplo@dominio.com'
+        );
         return;
       }
 
-      const credenciales = { correo: this.correo, contrasenia: this.contrasenia };
+      const credenciales = {
+        correo: this.correo,
+        contrasenia: this.contrasenia
+      };
 
       this.authService.login(credenciales).subscribe({
         next: (response: any) => {
@@ -126,22 +161,37 @@ export class LoginUsuario implements OnInit {
           if (response.genero) {
             localStorage.setItem('generoUsuario', response.genero);
             this.juegoService.generoSeleccionado = response.genero;
-
             this.router.navigate(['/mapa-principal']);
-
           } else {
-
             this.router.navigate(['/profesor-oak-presentacion']);
-
           }
         },
-
         error: (err) => {
           console.error(err);
-          this.mostrarError('Correo o contraseña incorrectos. ¡Intenta de nuevo!');
+
+          if (err.status === 401 || err.status === 403) {
+            this.mostrarError(
+              '¡ACCESO DENEGADO!',
+              'Correo o contraseña incorrectos.\n¡Intenta de nuevo, entrenador!',
+              'error'
+            );
+          } else if (err.status === 0) {
+            this.mostrarError(
+              '¡SIN SEÑAL!',
+              'No se pudo conectar con el\nservidor. Revisa tu conexión\no intenta más tarde.',
+              'conexion'
+            );
+          } else {
+            this.mostrarError(
+              '¡ERROR INESPERADO!',
+              `Ocurrió un error al intentar\ningresar. Código: ${err.status}.\nIntenta de nuevo.`,
+              'error'
+            );
+          }
         },
       });
-    }else if (opcion === 'registrar') {
+
+    } else if (opcion === 'registrar') {
       this.router.navigate(['/crearcuenta-usuario']);
     }
   }
