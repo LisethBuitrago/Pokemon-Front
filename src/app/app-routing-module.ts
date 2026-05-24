@@ -42,9 +42,13 @@ const routes: Routes = [
   { path: '**', redirectTo: '' },
 ];
 
-// @ts-ignore
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
 })
+
+/**
+ * Módulo encargado de gestionar las rutas
+ * y navegación entre componentes de la aplicación.
+ */
 export class AppRoutingModule { }

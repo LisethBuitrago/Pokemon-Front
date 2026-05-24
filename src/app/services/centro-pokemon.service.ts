@@ -4,6 +4,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 /**
  * Servicio encargado de gestionar las operaciones
  * relacionadas con el Centro Pokémon.
+ */
 @Injectable({
   providedIn: 'root',
 })

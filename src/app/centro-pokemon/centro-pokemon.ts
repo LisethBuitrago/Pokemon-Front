@@ -3,7 +3,11 @@ import { Router } from '@angular/router';
 import { CentroPokemonService } from '../services/centro-pokemon.service';
 import { JuegoService } from '../services/juego.service';
 import { PokemonService } from '../services/pokemon.service';
-
+/**
+ * Componente encargado de representar el Centro Pokémon dentro del juego.
+ * Gestiona la interacción del personaje con el entorno, el movimiento,
+ * las colisiones, los diálogos con la enfermera y la curación del equipo Pokémon.
+ */
 @Component({
   selector: 'app-centro-pokemon',
   standalone: false,
@@ -82,6 +86,9 @@ export class CentroPokemon implements OnInit, OnDestroy {
   intervaloMovimiento: any;
   direccionActual: string = '';
 
+  /**
+   * Inicializa el componente y configura elementos iniciales.
+   */
   ngOnInit() {
     if (this.juegoService.generoSeleccionado === 'mujer') {
       this.spriteActual = this.spritePersonajeMujer;
@@ -96,13 +103,19 @@ export class CentroPokemon implements OnInit, OnDestroy {
     this.musicaCentro.volume = 0.25;
     this.musicaCentro.play().catch(() => console.log('Audio en espera de interacción.'));
   }
-
+  /**
+   * Libera recursos y detiene procesos activos.
+   */
   ngOnDestroy() {
     this.detenerMovimiento();
     this.musicaCentro.pause();
     this.musicaCentro.currentTime = 0;
   }
-
+  /**
+   * Captura eventos del teclado.
+   *
+   * @param event Evento del teclado.
+   */
   @HostListener('window:keydown', ['$event'])
   manejarTeclado(event: KeyboardEvent) {
     const tecla = event.key.toLowerCase();
@@ -137,12 +150,20 @@ export class CentroPokemon implements OnInit, OnDestroy {
       this.iniciarMovimientoCelular(dir);
     }
   }
-
+  /**
+   * Captura cuando una tecla deja de presionarse.
+   *
+   * @param event Evento del teclado.
+   */
   @HostListener('window:keyup', ['$event'])
   soltarTecla(event: KeyboardEvent) {
     this.detenerMovimientoCelular();
   }
-
+  /**
+   * Inicia el movimiento continuo del personaje.
+   *
+   * @param direccion Dirección del movimiento.
+   */
   iniciarMovimientoCelular(direccion: string) {
     if (this.direccionActual === direccion || this.transicionActiva || this.dialogoVisible) return;
 
@@ -154,11 +175,15 @@ export class CentroPokemon implements OnInit, OnDestroy {
       this.moverPersonaje(direccion);
     }, 50);
   }
-
+  /**
+   * Detiene el movimiento desde dispositivos móviles.
+   */
   detenerMovimientoCelular() {
     this.detenerMovimiento();
   }
-
+  /**
+   * Detiene completamente el movimiento del personaje.
+   */
   detenerMovimiento() {
     this.direccionActual = '';
     if (this.intervaloMovimiento) {
@@ -168,7 +193,11 @@ export class CentroPokemon implements OnInit, OnDestroy {
     this.frameX = 0;
     this.actualizarSprite();
   }
-
+  /**
+   * Mueve el personaje en una dirección específica.
+   *
+   * @param direccion Dirección del movimiento.
+   */
   moverPersonaje(direccion: string) {
     let futuroX = this.pX;
     let futuroY = this.pY;
@@ -190,6 +219,13 @@ export class CentroPokemon implements OnInit, OnDestroy {
     this.actualizarSprite();
   }
 
+  /**
+   * Verifica si existe una colisión.
+   *
+   * @param futuroX Posición futura en X.
+   * @param futuroY Posición futura en Y.
+   * @returns Verdadero si existe colisión.
+   */
   hayColision(futuroX: number, futuroY: number): boolean {
     const pieX = futuroX + 6;
     const pieY = futuroY + 30;
@@ -208,13 +244,17 @@ export class CentroPokemon implements OnInit, OnDestroy {
     }
     return false;
   }
-
+  /**
+   * Actualiza el sprite mostrado.
+   */
   actualizarSprite() {
     const posX = -(this.frameX * this.anchoFrame);
     const posY = -(this.frameY * this.altoFrame);
     this.posicionFondo = `${posX}px ${posY}px`;
   }
-
+  /**
+   * Actualiza la posición de la cámara y del jugador.
+   */
   actualizarPosicion() {
     this.camaraX = Math.max(0, Math.min(this.pX - this.anchoVista / 2, this.anchoMapa - this.anchoVista));
     this.camaraY = Math.max(0, Math.min(this.pY - this.altoVista / 2, this.altoMapa - this.altoVista));
@@ -224,7 +264,9 @@ export class CentroPokemon implements OnInit, OnDestroy {
 
     this.verificarInteracciones();
   }
-
+  /**
+   * Verifica las interacciones con elementos del mapa.
+   */
   verificarInteracciones() {
     if (this.estaPisando(this.pX, this.pY, this.zonaSalida)) {
       if (!this.transicionActiva) {
@@ -249,7 +291,9 @@ export class CentroPokemon implements OnInit, OnDestroy {
       console.log("Sistema de PC encendido...");
     }
   }
-
+  /**
+   * Procesa la interacción con el botón A.
+   */
   procesarBotonA() {
     if (this.dialogoVisible) {
       if (this.mostrarOpciones) {
@@ -260,7 +304,9 @@ export class CentroPokemon implements OnInit, OnDestroy {
       }
     }
   }
-
+  /**
+   * Muestra el siguiente mensaje del diálogo.
+   */
   siguienteMensaje() {
     if (this.mostrarOpciones) return;
 
@@ -275,7 +321,11 @@ export class CentroPokemon implements OnInit, OnDestroy {
   }
 
 
-
+  /**
+   * Procesa la opción elegida por el jugador.
+   *
+   * @param opcion Opción seleccionada.
+   */
   elegirOpcion(opcion: string) {
     this.mostrarOpciones = false;
     this.mensajeActual = 3;
@@ -334,12 +384,23 @@ export class CentroPokemon implements OnInit, OnDestroy {
       this.textosEnfermera[3] = "Esperamos verte de nuevo si tus Pokémon se cansan.";
     }
   }
+  /**
+   * cierra el cuadro de dialogo.
+   */
   cerrarDialogo() {
     this.dialogoVisible = false;
     this.pY += 15;
     this.actualizarPosicion();
   }
 
+  /**
+   * Determina si el personaje está pisando una zona.
+   *
+   * @param x Coordenada X.
+   * @param y Coordenada Y.
+   * @param zona Zona a verificar.
+   * @returns Verdadero si existe contacto.
+   */
   estaPisando(x: number, y: number, zona: any): boolean {
     const pieX = x + 6;
     const pieY = y + 30;
