@@ -1,22 +1,35 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { render, screen, fireEvent } from '@testing-library/angular';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { Idioma } from './idioma';
+import { Router } from '@angular/router';
 
 describe('Idioma', () => {
-  let component: Idioma;
-  let fixture: ComponentFixture<Idioma>;
+  let mockRouter: any;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [Idioma],
-    }).compileComponents();
+  beforeEach(() => {
+    mockRouter = { navigate: vi.fn() };
 
-    fixture = TestBed.createComponent(Idioma);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
+    vi.stubGlobal('Audio', vi.fn().mockImplementation(() => ({
+      play: vi.fn().mockResolvedValue(undefined),
+      pause: vi.fn()
+    })));
+
+    vi.useFakeTimers();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('debe navegar al login después de 800ms al hacer clic', async () => {
+    await render(Idioma, {
+      providers: [
+        { provide: Router, useValue: mockRouter }
+      ]
+    });
+
+    const boton = screen.getByText(/ENTRA PARA CONTINUAR LA AVENTURA/i);
+    fireEvent.click(boton);
+
+    expect(mockRouter.navigate).not.toHaveBeenCalled();
+
+    vi.advanceTimersByTime(800);
+    expect(mockRouter.navigate).toHaveBeenCalledWith(['/login-usuario']);
   });
 });
