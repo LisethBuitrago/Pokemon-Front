@@ -192,7 +192,7 @@ export class AdminEntrenadores implements OnInit {
     });
   }
 
-  cancelar(): void {
+    cancelar(): void {
     this.modo = 'lista';
     this.form = this.formVacio();
     this.limpiarMensajes();

@@ -4,7 +4,6 @@ import { Observable } from 'rxjs';
 import { PokemonModel } from '../models/pokemon.model';
 import { GritoPokemonModel } from '../models/grito-pokemon.model';
 import { SpriteItemModel } from '../models/sprite-item.model';
-import { UsuarioModel } from '../models/usuario.model';
 
 @Injectable({
   providedIn: 'root',
@@ -210,20 +209,12 @@ export class PokemonService {
   }
 
   actualizarConfiguracion(pokemon: any) {
-    const adminToken = localStorage.getItem('admin_token');
-    const userToken = localStorage.getItem('token');
-    const token = adminToken || userToken;
-    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    const token = localStorage.getItem('token');
 
-    const params = new HttpParams()
-      .set('pokeApiId', pokemon.pokeApiId.toString())
-      .set('apodo', pokemon.apodo)
-      .set('nivel', pokemon.nivel.toString())
-      .set('estado', pokemon.estado);
+    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
 
     return this.cliente.put(`${this.urlbase}/pokemon/actualizar-configuracion`, pokemon, {
       headers,
-      params,
     });
   }
 

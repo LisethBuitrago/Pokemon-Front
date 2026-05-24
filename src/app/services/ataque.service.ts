@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { AtaqueModel } from '../models/ataque.model';
 
 @Injectable({
@@ -55,5 +55,22 @@ export class AtaqueService {
     return this.cliente.get<AtaqueModel[]>(this.urlbase + '/buscarportipo?tipo=' + encodeURIComponent(tipo), {
       observe: 'response',
     });
+  }
+  // Si decidiste proteger el endpoint en el backend, úsalo así:
+  getAtaquesAdmin() {
+    const token = localStorage.getItem('admin_token');
+
+    // DEBUG: Esto saldrá en la consola del navegador F12
+    console.log("DEBUG - Token recuperado:", token);
+
+    const headers = new HttpHeaders().set('Authorization', `Bearer ${token || ''}`);
+
+    console.log("DEBUG - Headers enviadas:", headers.get('Authorization'));
+
+    return this.cliente.get<any>(`${this.urlbase}/mostrartodo`, {
+      headers: headers,
+      observe: 'response',
+    });
+
   }
 }
