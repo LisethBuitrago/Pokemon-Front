@@ -121,7 +121,6 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
     this.musicaPelea.currentTime = 0;
   }
 
-  // --- MÉTODOS DE LA ALERTA RETRO ---
   mostrarMensajeRetro(mensaje: string) {
     this.mensajeAlerta = mensaje;
     this.mostrarAlerta = true;
@@ -190,7 +189,6 @@ export class ZonaGimnasio implements OnInit, OnDestroy {
 
   @HostListener('window:keydown', ['$event'])
   manejarTeclado(event: KeyboardEvent) {
-    // Si la alerta está abierta, bloqueamos el movimiento y permitimos cerrarla con Enter o Espacio
     if (this.mostrarAlerta) {
       if (['enter', 'e', ' '].includes(event.key.toLowerCase())) {
         this.cerrarAlerta();

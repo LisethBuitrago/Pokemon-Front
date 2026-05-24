@@ -1,4 +1,3 @@
-/* --- BASE AZUL CON MARCA DE AGUA --- */
 .gameboy-screen {
   position: relative;
   display: flex;
@@ -20,7 +19,6 @@
   opacity: 0.15;
 }
 
-/* --- CUADRO PRINCIPAL (853px y Beige Pastel) --- */
 .cuadro-dialogo {
   position: relative;
   background-color: #f3edd3;
@@ -32,7 +30,6 @@
   z-index: 10;
 }
 
-/* --- BOTÓN SALIR: POSICIÓN FIJA A LA DERECHA (No mueve la tabla) --- */
 .seccion-fuera-extrema-derecha {
   position: absolute;
   right: 50px;
@@ -59,7 +56,6 @@
   white-space: nowrap;
 }
 
-/* --- ELEMENTOS INTERNOS --- */
 .sprite-panel {
   position: absolute;
   width: 70px;
@@ -117,7 +113,6 @@
 .p-name { flex: 1; font-weight: bold; }
 .type-tag { font-size: 10px; color: #2b74ba; margin-left: 8px; }
 
-/* --- BOTÓN ACEPTAR CENTRADO --- */
 .footer-gba-actions-final {
   display: flex;
   justify-content: center;

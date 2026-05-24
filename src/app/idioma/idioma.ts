@@ -13,7 +13,6 @@ export class Idioma {
   /** Indica si la transición de carga está activa */
   estaCargando = false;
 
-  /** Controla el puntero visual */
   opcionSeleccionada: number | null = null;
 
   /** URL de la imagen de fondo */

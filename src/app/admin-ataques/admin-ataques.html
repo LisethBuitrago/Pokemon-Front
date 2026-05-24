@@ -29,14 +29,20 @@
 
     <div class="visor-contenido">
       <ul class="pixel-list">
+        <li *ngIf="listaAtaques.length === 0" style="justify-content: center; color: #666; padding: 20px;">
+          CARGANDO CATÁLOGO...
+        </li>
+
         <li *ngFor="let a of listaFiltrada"
             [class.selected]="ataqueSeleccionado === a.id"
             (click)="seleccionarAtaque(a.id)">
-          <span class="p-id">#{{ a.id }}</span>
+
+          <span class="p-id">{{ a.id }}</span>
           <span class="p-name">{{ a.nombre | uppercase }}</span>
+
           <div class="p-types">
             <span class="type-tag">[{{ a.tipo | uppercase }}]</span>
-            <span class="stats-tag">{{ a.stats | uppercase }}</span>
+            <span class="stats-tag">{{ a.stats }}</span>
           </div>
         </li>
       </ul>
@@ -45,7 +51,7 @@
     <div class="footer-gba-actions-final">
       <div class="btn-wrap">
         <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" class="pokebola-btn">
-        <button class="btn-action-gba">[ EDITAR ATAQUE ]</button>
+        <button class="btn-action-gba" (click)="editarAtaque()">[ EDITAR ATAQUE ]</button>
         <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" class="pokebola-btn">
       </div>
     </div>

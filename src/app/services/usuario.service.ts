@@ -9,16 +9,11 @@ export class UsuarioService {
   private cliente = inject(HttpClient);
   private readonly urlbase: string = 'http://localhost:8080';
 
-  // ─── Helpers ────────────────────────────────────────────────────────────────
-
-  /** Construye headers con el JWT almacenado en localStorage. */
   private authHeaders(): HttpHeaders {
     const token = localStorage.getItem('admin_token') ?? '';
     console.log('TOKEN ENVIADO:', token ? token.substring(0, 50) + '...' : 'VACÍO - no hay admin_token en localStorage');
     return new HttpHeaders({ Authorization: 'Bearer ' + token });
   }
-
-  // ─── Endpoints públicos / usuario normal ────────────────────────────────────
 
   login(correo: string, contrasenia: string) {
     return this.cliente.post(
@@ -43,9 +38,6 @@ export class UsuarioService {
     );
   }
 
-  // ─── Endpoints solo ADMIN (requieren JWT con rol ADMINISTRADOR) ─────────────
-
-  /** Obtiene todos los usuarios. Solo ADMIN. Alias: getUsuariosAdmin() */
   getUsuarios() {
     return this.cliente.get<UsuarioModel[]>(`${this.urlbase}/usuario/mostrartodo`, {
       headers: this.authHeaders(),
@@ -53,12 +45,10 @@ export class UsuarioService {
     });
   }
 
-  /** Alias de getUsuarios() preservado de la rama Natalia. */
   getUsuariosAdmin() {
     return this.getUsuarios();
   }
 
-  /** Busca un usuario por id. Preservado de la rama Natalia. */
   getUsuarioPorId(id: number) {
     return this.cliente.get<UsuarioModel>(
       `${this.urlbase}/usuario/buscarporid?id=${id}`,
@@ -66,14 +56,12 @@ export class UsuarioService {
     );
   }
 
-  /** Lista pública de usuarios sin autenticación. Preservado de la rama Natalia. */
   getUsuariosPublico() {
     return this.cliente.get<UsuarioModel[]>(`${this.urlbase}/usuario/listapublica`, {
       observe: 'response',
     });
   }
 
-  /** Busca usuarios por nombre. Solo ADMIN. */
   buscarPorNombre(nombre: string) {
     return this.cliente.get<UsuarioModel[]>(
       `${this.urlbase}/usuario/buscarpornombre?nombre=${encodeURIComponent(nombre)}`,
@@ -81,7 +69,6 @@ export class UsuarioService {
     );
   }
 
-  /** Busca usuarios por correo. Solo ADMIN. */
   buscarPorCorreo(correo: string) {
     return this.cliente.get<UsuarioModel[]>(
       `${this.urlbase}/usuario/buscarporcorreo?correo=${encodeURIComponent(correo)}`,
@@ -89,7 +76,6 @@ export class UsuarioService {
     );
   }
 
-  /** Busca usuarios por rol. Solo ADMIN. */
   buscarPorRol(rol: string) {
     return this.cliente.get<UsuarioModel[]>(
       `${this.urlbase}/usuario/buscarporrol?rol=${encodeURIComponent(rol)}`,
@@ -97,11 +83,6 @@ export class UsuarioService {
     );
   }
 
-  /**
-   * Crea un nuevo usuario (desde el panel admin).
-   * Envía el body como JSON — el controller lo recibe con @RequestBody.
-   * Solo ADMIN. Alias: adminCrearUsuario()
-   */
   crearUsuario(usuario: Partial<UsuarioModel> & { contrasenia: string }) {
     return this.cliente.post(
       `${this.urlbase}/usuario/crear`,
@@ -110,16 +91,10 @@ export class UsuarioService {
     );
   }
 
-  /** Alias de crearUsuario() preservado de la rama Natalia. */
   adminCrearUsuario(usuario: UsuarioModel) {
     return this.crearUsuario(usuario as Partial<UsuarioModel> & { contrasenia: string });
   }
 
-  /**
-   * Actualiza un usuario existente. Solo ADMIN.
-   * El id debe venir dentro del objeto usuario.
-   * Alias: adminActualizarUsuario()
-   */
   actualizarUsuario(usuario: UsuarioModel & { contrasenia?: string }) {
     return this.cliente.put(
       `${this.urlbase}/usuario/actualizar`,
@@ -128,12 +103,10 @@ export class UsuarioService {
     );
   }
 
-  /** Alias de actualizarUsuario() preservado de la rama Natalia. */
   adminActualizarUsuario(usuario: UsuarioModel) {
     return this.actualizarUsuario(usuario);
   }
 
-  /** Elimina un usuario por id. Solo ADMIN. Preservado de main_copy. */
   eliminarUsuario(id: number) {
     return this.cliente.delete(`${this.urlbase}/usuario/eliminar?id=${id}`, {
       headers: this.authHeaders(),

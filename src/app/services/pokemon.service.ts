@@ -4,7 +4,6 @@ import { Observable } from 'rxjs';
 import { PokemonModel } from '../models/pokemon.model';
 import { GritoPokemonModel } from '../models/grito-pokemon.model';
 import { SpriteItemModel } from '../models/sprite-item.model';
-import { UsuarioModel } from '../models/usuario.model';
 
 @Injectable({
   providedIn: 'root',
@@ -209,28 +208,16 @@ export class PokemonService {
     );
   }
 
-  // Conflicto resuelto: se combinan los HttpParams de Natalia (necesarios para @RequestParam en Spring)
-  // con el body del objeto pokemon de main_copy (por si el controlador también usa @RequestBody).
-  // El token prioriza admin_token y hace fallback a token de usuario.
   actualizarConfiguracion(pokemon: any) {
-    const adminToken = localStorage.getItem('admin_token');
-    const userToken = localStorage.getItem('token');
-    const token = adminToken || userToken;
-    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    const token = localStorage.getItem('token');
 
-    const params = new HttpParams()
-      .set('pokeApiId', pokemon.pokeApiId.toString())
-      .set('apodo', pokemon.apodo)
-      .set('nivel', pokemon.nivel.toString())
-      .set('estado', pokemon.estado);
+    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
 
     return this.cliente.put(`${this.urlbase}/pokemon/actualizar-configuracion`, pokemon, {
       headers,
-      params,
     });
   }
 
-  // Getter preservado de main_copy
   public get clienteHttp() {
     return this.cliente;
   }

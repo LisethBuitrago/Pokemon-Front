@@ -1,5 +1,6 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
+import { AtaqueService } from '../services/ataque.service';
 
 @Component({
   selector: 'app-admin-ataques',
@@ -7,40 +8,77 @@ import { Router } from '@angular/router';
   templateUrl: './admin-ataques.html',
   styleUrl: './admin-ataques.css'
 })
-export class AdminAtaques {
+export class AdminAtaques implements OnInit {
   private router = inject(Router);
+  private ataqueService = inject(AtaqueService);
+  private cdr = inject(ChangeDetectorRef); // Inyección clave para actualizar la vista
 
   textoBusqueda: string = '';
-  ataqueSeleccionado: string = 'A-002';
+  // Usamos 'any' o 'number' dependiendo de cómo lo manejes en el HTML,
+  // si tu HTML usa 'id', asegúrate de que coincida.
+  ataqueSeleccionado: any = null;
+  listaAtaques: any[] = [];
 
-  listaAtaques = [
-    { id: 'A-001', nombre: 'PLACAJE', tipo: 'NORMAL', stats: '40p/100%/35pp' },
-    { id: 'A-002', nombre: 'LANZALLAMAS', tipo: 'FUEGO', stats: '90p/100%/15pp' },
-    { id: 'A-003', nombre: 'HIDROBOMBA', tipo: 'AGUA', stats: '110p/80%/5pp' },
-    { id: 'A-004', nombre: 'HOJA AGUDA', tipo: 'PLANTA', stats: '90p/100%/15pp' },
-    { id: 'A-005', nombre: 'RAYO', tipo: 'ELÉCTRICO', stats: '90p/100%/15pp' },
-    { id: 'A-006', nombre: 'PSIQUICO', tipo: 'PSÍQUICO', stats: '90p/100%/10pp' },
-    { id: 'A-007', nombre: 'RAYO HIELO', tipo: 'HIELO', stats: '90p/100%/10pp' },
-  ];
+  ngOnInit() {
+    this.cargarDatos();
+  }
+
+  cargarDatos() {
+    this.ataqueService.getAtaquesAdmin().subscribe({
+      next: (res: any) => {
+        // Obtenemos los datos, asegurando que sea un array
+        const datos = Array.isArray(res) ? res : (res.body || []);
+
+        console.log("DEBUG - Datos finales para mapear:", datos);
+
+        // Mapeamos los datos para que el HTML los entienda (id, nombre, stats)
+        this.listaAtaques = datos.map((item: any) => ({
+          id: item.id, // Mantenemos el ID original para que la comparación sea exacta
+          nombre: item.nombre ? item.nombre.toUpperCase() : 'SIN NOMBRE',
+          tipo: 'N/A',
+          stats: item.poderModificado != null ? `${item.poderModificado} POT` : '0 POT'
+        }));
+
+        // ¡IMPORTANTE! Esto le dice a Angular: "He cambiado los datos, píntalos ahora"
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error al cargar ataques:', err);
+        alert('No se pudo obtener la lista de ataques.');
+      }
+    });
+  }
 
   get listaFiltrada() {
+    if (!this.listaAtaques) return [];
+    const busqueda = this.textoBusqueda.toLowerCase();
+
     return this.listaAtaques.filter(a =>
-      a.nombre.toLowerCase().includes(this.textoBusqueda.toLowerCase()) ||
-      a.id.includes(this.textoBusqueda)
+      (a.nombre && a.nombre.toLowerCase().includes(busqueda)) ||
+      (a.id && a.id.toString().includes(busqueda))
     );
   }
 
-  seleccionarAtaque(id: string) {
+  seleccionarAtaque(id: any) {
     this.ataqueSeleccionado = id;
   }
 
-  // NAVEGACIÓN UNIFICADA
+  editarAtaque() {
+    if (!this.ataqueSeleccionado) {
+      alert('Por favor selecciona un ataque primero');
+      return;
+    }
+    console.log('Navegando a edición para ID:', this.ataqueSeleccionado);
+  }
+
+  // --- NAVEGACIÓN ---
   irAPokemon() { this.router.navigate(['/admin-pokemon']); }
   irAAtaques() { this.router.navigate(['/admin-ataques']); }
   irAObjetos() { this.router.navigate(['/admin-objetos']); }
   irAEntrenadores() { this.router.navigate(['/admin-entrenadores']); }
 
   cerrarSesion() {
+    localStorage.removeItem('admin_token');
     this.router.navigate(['/login-administrador']);
   }
 }

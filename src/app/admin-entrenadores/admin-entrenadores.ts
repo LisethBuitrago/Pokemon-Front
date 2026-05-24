@@ -16,17 +16,14 @@ export class AdminEntrenadores implements OnInit {
   private usuarioService = inject(UsuarioService);
   private cdr = inject(ChangeDetectorRef);
 
-  // ─── Estado ───────────────────────────────────────────────────────────────
   modo: Modo = 'lista';
   mensajeEstado: string = '';
   mensajeError: string = '';
   cargando: boolean = false;
 
-  // ─── Datos ────────────────────────────────────────────────────────────────
   listaUsuarios: UsuarioModel[] = [];
   usuarioSeleccionadoId: number | null = null;
 
-  // ─── Formulario ───────────────────────────────────────────────────────────
   form: {
     id?: number;
     nombre: string;
@@ -37,17 +34,14 @@ export class AdminEntrenadores implements OnInit {
     rol: string;
   } = this.formVacio();
 
-  // ──────────────────────────────────────────────────────────────────────────
   ngOnInit(): void {
     this.cargarUsuarios();
   }
 
-  // ──────────────────────────────────────────────────────────────────────────
   cargarUsuarios(): void {
     this.cargando = true;
     this.limpiarMensajes();
 
-    // ── Seguro de emergencia: si tras 2 s sigue cargando, forzar detección ──
     const safetyTimer = setTimeout(() => {
       if (this.cargando) {
         this.cargando = false;
@@ -61,8 +55,6 @@ export class AdminEntrenadores implements OnInit {
         const todos = res.body ?? [];
         console.log('Usuarios recibidos del backend:', todos);
 
-        // ── FIX: incluye usuarios con rol null, vacío o 'USUARIO'
-        //    Excluye únicamente ADMINISTRADOR / ROLE_ADMINISTRADOR
         this.listaUsuarios = todos.filter(
           (u) =>
             u.rol !== 'ADMINISTRADOR' &&
@@ -85,7 +77,6 @@ export class AdminEntrenadores implements OnInit {
     });
   }
 
-  // ──────────────────────────────────────────────────────────────────────────
   seleccionarUsuario(id: number): void {
     this.usuarioSeleccionadoId = id === this.usuarioSeleccionadoId ? null : id;
     this.limpiarMensajes();
@@ -95,7 +86,6 @@ export class AdminEntrenadores implements OnInit {
     return this.listaUsuarios.find((u) => u.id === this.usuarioSeleccionadoId);
   }
 
-  // ──────────────────────────────────────────────────────────────────────────
   abrirCrear(): void {
     this.form = this.formVacio();
     this.modo = 'crear';
@@ -128,7 +118,6 @@ export class AdminEntrenadores implements OnInit {
     });
   }
 
-  // ──────────────────────────────────────────────────────────────────────────
   abrirEditar(): void {
     const u = this.usuarioSeleccionado;
     if (!u) { this.mensajeError = 'Selecciona un entrenador primero.'; return; }
@@ -178,7 +167,6 @@ export class AdminEntrenadores implements OnInit {
     });
   }
 
-  // ──────────────────────────────────────────────────────────────────────────
   eliminarSeleccionado(): void {
     const u = this.usuarioSeleccionado;
     if (!u) { this.mensajeError = 'Selecciona un entrenador primero.'; return; }
@@ -204,8 +192,7 @@ export class AdminEntrenadores implements OnInit {
     });
   }
 
-  // ──────────────────────────────────────────────────────────────────────────
-  cancelar(): void {
+    cancelar(): void {
     this.modo = 'lista';
     this.form = this.formVacio();
     this.limpiarMensajes();
@@ -225,7 +212,6 @@ export class AdminEntrenadores implements OnInit {
 
   private limpiarMensajes(): void { this.mensajeEstado = ''; this.mensajeError = ''; }
 
-  // ──────────────────────────────────────────────────────────────────────────
   irAPokemon()      { this.router.navigate(['/admin-pokemon']); }
   irAAtaques()      { this.router.navigate(['/admin-ataques']); }
   irAObjetos()      { this.router.navigate(['/admin-objetos']); }
