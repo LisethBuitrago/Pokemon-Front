@@ -48,7 +48,6 @@ import { AdminPokemonDetalle } from './admin-pokemon-detalle/admin-pokemon-detal
     ZonaGimnasio,
     PokemonDetalle,
     Tienda,
-    AdminPokemonDetalle,
   ],
   imports: [
     BrowserModule,
