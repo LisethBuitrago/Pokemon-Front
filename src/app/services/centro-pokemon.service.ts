@@ -18,7 +18,7 @@ export class CentroPokemonService {
   /**
    * URL base de los endpoints relacionados con el Centro Pokémon.
    */
-  private readonly urlbase: string = 'http://localhost:8080/centropokemon';
+  private readonly urlbase: string = 'https://gpcueb.org/pokemon-pokedes/centropokemon';
 
   /**
    * Obtiene las cabeceras HTTP necesarias para las solicitudes

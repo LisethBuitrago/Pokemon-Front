@@ -19,7 +19,7 @@ export class CapturaService {
   /**
    * URL base de los endpoints relacionados con capturas.
    */
-  private readonly urlbase: string = 'http://localhost:8080/captura';
+  private readonly urlbase: string = 'https://gpcueb.org/pokemon-pokedes/captura';
 
   /**
    * Registra una nueva captura de Pokémon.

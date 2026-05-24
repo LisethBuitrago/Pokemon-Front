@@ -19,7 +19,7 @@ export class UsuarioService {
   /**
    * URL base de los endpoints del sistema.
    */
-  private readonly urlbase: string = 'http://localhost:8080';
+  private readonly urlbase: string = 'https://gpcueb.org/pokemon-pokedes';
 
   /**
    * Genera las cabeceras de autenticación necesarias

@@ -25,7 +25,7 @@ import { SpriteItemModel } from '../models/sprite-item.model';
 })
 export class PokemonService {
   private cliente = inject(HttpClient);
-  private readonly urlbase: string = 'http://localhost:8080';
+  private readonly urlbase: string = 'https://gpcueb.org/pokemon-pokedes';
   /**
    * Obtiene cabeceras de autenticación para administrador.
    *

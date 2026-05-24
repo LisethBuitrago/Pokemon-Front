@@ -29,7 +29,7 @@ export class AuthAdminService {
   /**
    * URL base del módulo de autenticación.
    */
-  private apiUrl = 'http://localhost:8080/pokemon/auth';
+  private apiUrl = 'https://gpcueb.org/pokemon-pokedes/pokemon/auth';
 
   /**
    * Realiza el proceso de autenticación

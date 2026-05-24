@@ -19,7 +19,7 @@ export class AuthService {
   /**
    * URL base de los endpoints de autenticación.
    */
-  private apiUrl = 'http://localhost:8080/pokemon/auth';
+  private apiUrl = 'https://gpcueb.org/pokemon-pokedes/pokemon/auth';
 
   /**
    * Registra un nuevo usuario en el sistema.

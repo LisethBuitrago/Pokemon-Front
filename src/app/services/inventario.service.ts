@@ -19,7 +19,7 @@ export class InventarioService {
   /**
    * URL base de los endpoints relacionados con el inventario.
    */
-  private readonly urlbase: string = 'http://localhost:8080/inventario';
+  private readonly urlbase: string = 'https://gpcueb.org/pokemon-pokedes/inventario';
 
   /**
    * Obtiene la mochila de un usuario con los elementos disponibles.

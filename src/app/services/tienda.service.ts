@@ -18,7 +18,7 @@ export class TiendaService {
   /**
    * URL base de los endpoints relacionados con la tienda.
    */
-  private readonly urlbase: string = 'http://localhost:8080/tienda';
+  private readonly urlbase: string = 'https://gpcueb.org/pokemon-pokedes';
 
   /**
    * Realiza la compra de un ítem para un usuario.

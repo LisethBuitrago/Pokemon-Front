@@ -19,7 +19,7 @@ export class AtaqueService {
   /**
    * URL base de los endpoints relacionados con ataques.
    */
-  private readonly urlbase: string = 'http://localhost:8080/ataque';
+  private readonly urlbase: string = 'https://gpcueb.org/pokemon-pokedes/ataque';
 
   /**
    * Obtiene la lista completa de ataques registrados.

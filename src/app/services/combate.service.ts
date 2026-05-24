@@ -19,7 +19,7 @@ export class CombateService {
   /**
    * URL base de los endpoints relacionados con combates.
    */
-  private readonly urlbase: string = 'http://localhost:8080/combate';
+  private readonly urlbase: string = 'https://gpcueb.org/pokemon-pokedes/combate';
 
   /**
    * Registra un combate realizado.
