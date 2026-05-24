@@ -1,6 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 
+/**
+ * Componente encargado de gestionar la pantalla de selección
+ * e ingreso al juego según el idioma configurado.
+ */
 @Component({
   selector: 'app-idioma',
   standalone: false,
@@ -24,7 +28,9 @@ export class Idioma {
   entrarAlJuego() {
     const audioBoton = new Audio('/botones.mp3');
     audioBoton.play().catch(e => console.log("Audio bloqueado por el navegador"));
+
     this.estaCargando = true;
+
     setTimeout(() => {
       this.router.navigate(['/login-usuario']);
     }, 800);

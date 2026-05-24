@@ -15,7 +15,11 @@ import { PokemonService } from '../services/pokemon.service';
 import { CombateService } from '../services/combate.service';
 
 import { PokemonModel } from '../models/pokemon.model';
-
+/**
+ * Componente encargado de gestionar la zona de captura.
+ * Controla la exploración, encuentros salvajes,
+ * combates, captura de Pokémon y movimiento del jugador.
+ */
 @Component({
   selector: 'app-zona-captura',
   standalone: false,
@@ -125,7 +129,10 @@ export class ZonaCaptura implements OnInit, OnDestroy {
     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,],
     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 4, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,],
   ];
-
+  /**
+   * Inicializa el componente y configura
+   * recursos, sprites y datos iniciales.
+   */
   ngOnInit(): void {
 
     const generoGuardado = localStorage.getItem('generoUsuario');
@@ -144,6 +151,9 @@ export class ZonaCaptura implements OnInit, OnDestroy {
     this.musicaPelea.volume = 0.3
   }
 
+  /**
+   * Carga el equipo Pokémon del usuario.
+   */
   cargarEquipoLocal() {
     const idUsuario = Number(localStorage.getItem('idUsuario')) || 1;
 
@@ -188,7 +198,12 @@ export class ZonaCaptura implements OnInit, OnDestroy {
       },
     });
   }
-
+  /**
+   * Detecta eventos del teclado y procesa
+   * el movimiento del personaje.
+   *
+   * @param event Evento generado por el teclado.
+   */
   @HostListener('window:keydown', ['$event'])
   moverse(event: KeyboardEvent) {
     if (this.faseActual === 'batalla' || this.menuStartAbierto) return;
@@ -196,6 +211,11 @@ export class ZonaCaptura implements OnInit, OnDestroy {
     this.procesarDireccion(event.key.toLowerCase());
   }
 
+  /**
+   * Procesa una dirección de movimiento.
+   *
+   * @param tecla Tecla presionada.
+   */
   procesarDireccion(tecla: string) {
 
     if (!this.musicaIniciada) {
@@ -265,6 +285,9 @@ export class ZonaCaptura implements OnInit, OnDestroy {
     }, this.velocidadPaso);
   }
 
+  /**
+   * Genera un encuentro con un Pokémon salvaje.
+   */
   generarCombateSalvaje() {
     this.estaMoviendose = true;
     this.musicaMapa.pause();
@@ -382,11 +405,20 @@ export class ZonaCaptura implements OnInit, OnDestroy {
       },
     });
   }
-
+  /**
+   * Cambia la subfase actual del combate.
+   *
+   * @param fase Nueva subfase.
+   */
   cambiarSubFase(fase: 'menu' | 'ataques') {
     this.subFaseBatalla = fase;
   }
-
+  /**
+   * Obtiene los ataques disponibles de un Pokémon.
+   *
+   * @param pokemon Pokémon evaluado.
+   * @returns Lista de ataques disponibles.
+   */
   obtenerAtaques(pokemon: any): string[] {
     if (!pokemon) return [];
 
@@ -397,7 +429,11 @@ export class ZonaCaptura implements OnInit, OnDestroy {
       pokemon.nombreAtaque4,
     ].filter((ataque) => ataque && ataque !== 'null' && ataque !== 'undefined');
   }
-
+  /**
+   * Ejecuta un ataque del jugador.
+   *
+   * @param ataque Ataque seleccionado.
+   */
   ejecutarMovimientoAtaque(ataque: string) {
     if (!this.turnoJugador || !this.pokemonActivo || !this.pokemonSalvaje) {
       return;
@@ -447,7 +483,9 @@ export class ZonaCaptura implements OnInit, OnDestroy {
       },
     });
   }
-
+  /**
+   * Ejecuta el turno del Pokémon rival.
+   */
   ejecutarTurnoRival() {
     if (!this.pokemonSalvaje || !this.pokemonActivo) {
       return;
@@ -493,7 +531,10 @@ export class ZonaCaptura implements OnInit, OnDestroy {
       },
     });
   }
-
+  /**
+   * Gestiona el debilitamiento
+   * del Pokémon activo.
+   */
   procesarDebilitamiento() {
     this.logsBatalla.unshift(`¡${this.pokemonActivo.apodo} se debilitó!`);
     if (this.pokemonActivo) {
@@ -524,6 +565,10 @@ export class ZonaCaptura implements OnInit, OnDestroy {
     }
   }
 
+  /**
+   * Ejecuta el intento de captura
+   * mediante una Pokéball.
+   */
   lanzarPokeball() {
     this.animacionCaptura = true;
 
@@ -603,7 +648,9 @@ export class ZonaCaptura implements OnInit, OnDestroy {
       });
     }, 700);
   }
-
+  /**
+   * Procesa la huida del combate.
+   */
   intentarHuida() {
     this.logsBatalla.unshift('¡Escapaste sin problemas!');
 
@@ -611,7 +658,10 @@ export class ZonaCaptura implements OnInit, OnDestroy {
       this.finalizarCombate();
     }, 1000);
   }
-
+  /**
+   * Finaliza el combate actual y
+   * restablece el estado de exploración.
+   */
   finalizarCombate() {
     this.transicionOscura = true;
     if (this.pokemonActivo && this.pokemonActivo.saludActual > 0) {
@@ -634,23 +684,36 @@ export class ZonaCaptura implements OnInit, OnDestroy {
       this.cd.detectChanges();
     }, 2000);
   }
-
+  /**
+   * Inicia el movimiento continuo
+   * desde controles móviles.
+   *
+   * @param tecla Dirección de movimiento.
+   */
   iniciarMovimientoCelular(tecla: string) {
     this.intervaloCelular = setInterval(() => {
       this.procesarDireccion(tecla);
     }, this.velocidadPaso);
   }
 
+  /**
+   * Detiene el movimiento desde
+   * controles móviles.
+   */
   detenerMovimientoCelular() {
     clearInterval(this.intervaloCelular);
   }
-
+  /**
+   * Actualiza el sprite mostrado.
+   */
   actualizarSprite() {
     this.posicionFondo = `${-(this.frameX * this.anchoFrame)}px ${-(
       this.frameY * this.altoFrame
     )}px`;
   }
-
+  /**
+   * Actualiza posición y cámara.
+   */
   actualizarPosicion() {
     this.camaraX = Math.max(
       0,
@@ -666,7 +729,13 @@ export class ZonaCaptura implements OnInit, OnDestroy {
 
     this.spriteY = this.pY - this.camaraY;
   }
-
+  /**
+   * Actualiza el estado actual
+   * de un Pokémon.
+   *
+   * @param pokemon Pokémon a actualizar.
+   * @param nuevoEstado Estado a asignar.
+   */
   actualizarEstadoPokemon(pokemon: PokemonModel, nuevoEstado: string) {
     if (!pokemon.id) return;
 
@@ -688,7 +757,10 @@ export class ZonaCaptura implements OnInit, OnDestroy {
         error: (err) => console.error('Error guardando la salud del Pokémon:', err)
       });
   }
-
+  /**
+   * Libera recursos y detiene
+   * música y procesos activos.
+   */
   ngOnDestroy(): void {
     this.detenerMovimientoCelular();
     this.musicaMapa.pause();
@@ -696,7 +768,9 @@ export class ZonaCaptura implements OnInit, OnDestroy {
     this.musicaPelea.pause();
     this.musicaPelea.currentTime = 0;
   }
-
+  /**
+   * Abre o cierra el menú Start.
+   */
   toggleMenuStart() {
     this.menuStartAbierto = !this.menuStartAbierto;
   }

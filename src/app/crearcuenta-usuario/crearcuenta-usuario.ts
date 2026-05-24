@@ -2,7 +2,11 @@ import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 import { UsuarioService } from '../services/usuario.service';
-
+/**
+ * Componente encargado de gestionar la creación de cuentas de usuario.
+ * Permite registrar entrenadores, validar información ingresada,
+ * enviar códigos de verificación y registrar usuarios en el sistema.
+ */
 @Component({
   selector: 'app-crearcuenta-usuario',
   standalone: false,
@@ -42,7 +46,10 @@ export class CrearCuentaUsuario implements OnInit {
     verificar: 'VERIFICAR CÓDIGO',
     ingresaCodigo: 'CÓDIGO DE CORREO',
   };
-
+  /**
+   * Inicializa el componente y realiza la traducción
+   * de los textos según el idioma seleccionado.
+   */
   ngOnInit() {
     const idioma = localStorage.getItem('idiomaTemporal') || 'es';
     if (idioma !== 'es') {
@@ -63,16 +70,27 @@ export class CrearCuentaUsuario implements OnInit {
       });
     }
   }
-
+  /**
+   * Muestra un mensaje de error dentro del modal.
+   *
+   * @param mensaje Mensaje que será mostrado.
+   */
   mostrarError(mensaje: string): void {
     this.modalError.mensaje = mensaje;
     this.modalError.visible = true;
   }
-
+  /**
+   * Cierra la ventana modal de error.
+   */
   cerrarModal(): void {
     this.modalError.visible = false;
   }
-
+  /**
+   * Valida el nombre ingresado por el usuario.
+   *
+   * @param nombre Nombre a validar.
+   * @returns Mensaje de error o null si es válido.
+   */
   private validarNombre(nombre: string): string | null {
     if (!nombre || nombre.trim().length === 0) {
       return 'El nombre no puede estar vacío';
@@ -89,7 +107,12 @@ export class CrearCuentaUsuario implements OnInit {
     }
     return null;
   }
-
+  /**
+   * Valida el correo electrónico ingresado.
+   *
+   * @param correo Correo a validar.
+   * @returns Mensaje de error o null si es válido.
+   */
   private validarCorreo(correo: string): string | null {
     if (!correo || correo.trim().length === 0) {
       return 'El correo no puede estar vacío';
@@ -100,7 +123,12 @@ export class CrearCuentaUsuario implements OnInit {
     }
     return null;
   }
-
+  /**
+   * Valida la contraseña ingresada.
+   *
+   * @param contrasenia Contraseña a validar.
+   * @returns Mensaje de error o null si es válida.
+   */
   private validarContrasenia(contrasenia: string): string | null {
     if (!contrasenia || contrasenia.length === 0) {
       return 'La contraseña no puede estar vacía';
@@ -116,7 +144,11 @@ export class CrearCuentaUsuario implements OnInit {
     }
     return null;
   }
-
+  /**
+   * Procesa las opciones seleccionadas por el usuario.
+   *
+   * @param opcion Opción seleccionada.
+   */
   seleccionarOpcion(opcion: string) {
     const audioBoton = new Audio('botones.mp3');
     audioBoton.play().catch(() => {});
@@ -158,7 +190,10 @@ export class CrearCuentaUsuario implements OnInit {
       this.router.navigate(['/login-usuario']);
     }
   }
-
+  /**
+   * Verifica el código ingresado por el usuario
+   * y registra la cuenta si es correcto.
+   */
   verificarCodigo() {
     const audioBoton = new Audio('botones.mp3');
     audioBoton.play().catch(() => {});
