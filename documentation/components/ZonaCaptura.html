@@ -1,0 +1,4317 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>pokemon-front documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">pokemon-front documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  ZonaCaptura</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/zona-captura/zona-captura.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Componente encargado de gestionar la zona de captura.
+Controla la exploración, encuentros salvajes,
+combates, captura de Pokémon y movimiento del jugador.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.io/api/core/OnInit" target="_blank" >OnInit</a></code>
+                    <code><a href="https://angular.io/api/core/OnDestroy" target="_blank" >OnDestroy</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-zona-captura</code></td>
+            </tr>
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./zona-captura.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./zona-captura.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#altoFrame" >altoFrame</a>
+                            </li>
+                            <li>
+                                <a href="#altoMapa" >altoMapa</a>
+                            </li>
+                            <li>
+                                <a href="#altoVista" >altoVista</a>
+                            </li>
+                            <li>
+                                <a href="#anchoFrame" >anchoFrame</a>
+                            </li>
+                            <li>
+                                <a href="#anchoMapa" >anchoMapa</a>
+                            </li>
+                            <li>
+                                <a href="#anchoVista" >anchoVista</a>
+                            </li>
+                            <li>
+                                <a href="#animacionCaptura" >animacionCaptura</a>
+                            </li>
+                            <li>
+                                <a href="#camaraX" >camaraX</a>
+                            </li>
+                            <li>
+                                <a href="#camaraY" >camaraY</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#cd" >cd</a>
+                            </li>
+                            <li>
+                                <a href="#colisiones" >colisiones</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#combateService" >combateService</a>
+                            </li>
+                            <li>
+                                <a href="#equipoJugador" >equipoJugador</a>
+                            </li>
+                            <li>
+                                <a href="#estaMoviendose" >estaMoviendose</a>
+                            </li>
+                            <li>
+                                <a href="#faseActual" >faseActual</a>
+                            </li>
+                            <li>
+                                <a href="#frameX" >frameX</a>
+                            </li>
+                            <li>
+                                <a href="#frameY" >frameY</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#intervaloCelular" >intervaloCelular</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#juegoService" >juegoService</a>
+                            </li>
+                            <li>
+                                <a href="#logsBatalla" >logsBatalla</a>
+                            </li>
+                            <li>
+                                <a href="#menuAbierto" >menuAbierto</a>
+                            </li>
+                            <li>
+                                <a href="#menuSeleccionado" >menuSeleccionado</a>
+                            </li>
+                            <li>
+                                <a href="#menuStartAbierto" >menuStartAbierto</a>
+                            </li>
+                            <li>
+                                <a href="#musicaIniciada" >musicaIniciada</a>
+                            </li>
+                            <li>
+                                <a href="#musicaMapa" >musicaMapa</a>
+                            </li>
+                            <li>
+                                <a href="#musicaPelea" >musicaPelea</a>
+                            </li>
+                            <li>
+                                <a href="#opcionesMenu" >opcionesMenu</a>
+                            </li>
+                            <li>
+                                <a href="#paso" >paso</a>
+                            </li>
+                            <li>
+                                <a href="#pokeball" >pokeball</a>
+                            </li>
+                            <li>
+                                <a href="#pokemonActivo" >pokemonActivo</a>
+                            </li>
+                            <li>
+                                <a href="#pokemonCapturadoExitosamente" >pokemonCapturadoExitosamente</a>
+                            </li>
+                            <li>
+                                <a href="#pokemonSalvaje" >pokemonSalvaje</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#pokemonService" >pokemonService</a>
+                            </li>
+                            <li>
+                                <a href="#posicionFondo" >posicionFondo</a>
+                            </li>
+                            <li>
+                                <a href="#pX" >pX</a>
+                            </li>
+                            <li>
+                                <a href="#pY" >pY</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#router" >router</a>
+                            </li>
+                            <li>
+                                <a href="#spriteActual" >spriteActual</a>
+                            </li>
+                            <li>
+                                <a href="#spritePersonajeHombre" >spritePersonajeHombre</a>
+                            </li>
+                            <li>
+                                <a href="#spritePersonajeMujer" >spritePersonajeMujer</a>
+                            </li>
+                            <li>
+                                <a href="#spriteX" >spriteX</a>
+                            </li>
+                            <li>
+                                <a href="#spriteY" >spriteY</a>
+                            </li>
+                            <li>
+                                <a href="#subFaseBatalla" >subFaseBatalla</a>
+                            </li>
+                            <li>
+                                <a href="#transicionOscura" >transicionOscura</a>
+                            </li>
+                            <li>
+                                <a href="#turnoJugador" >turnoJugador</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#usuarioService" >usuarioService</a>
+                            </li>
+                            <li>
+                                <a href="#velocidadPaso" >velocidadPaso</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#actualizarEstadoPokemon" >actualizarEstadoPokemon</a>
+                            </li>
+                            <li>
+                                <a href="#actualizarPosicion" >actualizarPosicion</a>
+                            </li>
+                            <li>
+                                <a href="#actualizarSprite" >actualizarSprite</a>
+                            </li>
+                            <li>
+                                <a href="#cambiarSubFase" >cambiarSubFase</a>
+                            </li>
+                            <li>
+                                <a href="#cargarEquipoLocal" >cargarEquipoLocal</a>
+                            </li>
+                            <li>
+                                <a href="#detenerMovimientoCelular" >detenerMovimientoCelular</a>
+                            </li>
+                            <li>
+                                <a href="#ejecutarMovimientoAtaque" >ejecutarMovimientoAtaque</a>
+                            </li>
+                            <li>
+                                <a href="#ejecutarTurnoRival" >ejecutarTurnoRival</a>
+                            </li>
+                            <li>
+                                <a href="#finalizarCombate" >finalizarCombate</a>
+                            </li>
+                            <li>
+                                <a href="#generarCombateSalvaje" >generarCombateSalvaje</a>
+                            </li>
+                            <li>
+                                <a href="#iniciarMovimientoCelular" >iniciarMovimientoCelular</a>
+                            </li>
+                            <li>
+                                <a href="#intentarHuida" >intentarHuida</a>
+                            </li>
+                            <li>
+                                <a href="#lanzarPokeball" >lanzarPokeball</a>
+                            </li>
+                            <li>
+                                    <span class="modifier"></span>
+                                <a href="#moverse" >moverse</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnDestroy" >ngOnDestroy</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#obtenerAtaques" >obtenerAtaques</a>
+                            </li>
+                            <li>
+                                <a href="#procesarDebilitamiento" >procesarDebilitamiento</a>
+                            </li>
+                            <li>
+                                <a href="#procesarDireccion" >procesarDireccion</a>
+                            </li>
+                            <li>
+                                <a href="#toggleMenuStart" >toggleMenuStart</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>HostListeners</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#window:keydown" >window:keydown</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+        </tbody>
+    </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    <h3>HostListeners</h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="window:keydown"></a>
+                    <span class="name">
+                        <span ><b>window:keydown</b></span>
+                        <a href="#window:keydown"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                    <i>Arguments : </i><code>'$event' </code>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>window:keydown(event: KeyboardEvent)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="207"
+                                    class="link-to-prism">src/app/zona-captura/zona-captura.ts:207</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Detecta eventos del teclado y procesa
+el movimiento del personaje.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Evento generado por el teclado.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="actualizarEstadoPokemon"></a>
+                    <span class="name">
+                        <span ><b>actualizarEstadoPokemon</b></span>
+                        <a href="#actualizarEstadoPokemon"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>actualizarEstadoPokemon(pokemon: <a href="../interfaces/PokemonModel.html" target="_self">PokemonModel</a>, nuevoEstado: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="738"
+                                    class="link-to-prism">src/app/zona-captura/zona-captura.ts:738</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Actualiza el estado actual
+de un Pokémon.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>pokemon</td>
+                                            <td>
+                                                            <code><a href="../interfaces/PokemonModel.html" target="_self" >PokemonModel</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Pokémon a actualizar.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>nuevoEstado</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Estado a asignar.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="actualizarPosicion"></a>
+                    <span class="name">
+                        <span ><b>actualizarPosicion</b></span>
+                        <a href="#actualizarPosicion"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>actualizarPosicion()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="716"
+                                    class="link-to-prism">src/app/zona-captura/zona-captura.ts:716</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Actualiza posición y cámara.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="actualizarSprite"></a>
+                    <span class="name">
+                        <span ><b>actualizarSprite</b></span>
+                        <a href="#actualizarSprite"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>actualizarSprite()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="708"
+                                    class="link-to-prism">src/app/zona-captura/zona-captura.ts:708</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Actualiza el sprite mostrado.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cambiarSubFase"></a>
+                    <span class="name">
+                        <span ><b>cambiarSubFase</b></span>
+                        <a href="#cambiarSubFase"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cambiarSubFase(fase: "menu" | "ataques")</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="412"
+                                    class="link-to-prism">src/app/zona-captura/zona-captura.ts:412</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Cambia la subfase actual del combate.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>fase</td>
+                                            <td>
+                                                        <code>&quot;menu&quot; | &quot;ataques&quot;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Nueva subfase.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cargarEquipoLocal"></a>
+                    <span class="name">
+                        <span ><b>cargarEquipoLocal</b></span>
+                        <a href="#cargarEquipoLocal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cargarEquipoLocal()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="156"
+                                    class="link-to-prism">src/app/zona-captura/zona-captura.ts:156</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Carga el equipo Pokémon del usuario.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="detenerMovimientoCelular"></a>
+                    <span class="name">
+                        <span ><b>detenerMovimientoCelular</b></span>
+                        <a href="#detenerMovimientoCelular"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>detenerMovimientoCelular()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="702"
+                                    class="link-to-prism">src/app/zona-captura/zona-captura.ts:702</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Detiene el movimiento desde
+controles móviles.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ejecutarMovimientoAtaque"></a>
+                    <span class="name">
+                        <span ><b>ejecutarMovimientoAtaque</b></span>
+                        <a href="#ejecutarMovimientoAtaque"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ejecutarMovimientoAtaque(ataque: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="436"
+                                    class="link-to-prism">src/app/zona-captura/zona-captura.ts:436</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Ejecuta un ataque del jugador.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>ataque</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Ataque seleccionado.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ejecutarTurnoRival"></a>
+                    <span class="name">
+                        <span ><b>ejecutarTurnoRival</b></span>
+                        <a href="#ejecutarTurnoRival"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ejecutarTurnoRival()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="488"
+                                    class="link-to-prism">src/app/zona-captura/zona-captura.ts:488</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Ejecuta el turno del Pokémon rival.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="finalizarCombate"></a>
+                    <span class="name">
+                        <span ><b>finalizarCombate</b></span>
+                        <a href="#finalizarCombate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>finalizarCombate()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="664"
+                                    class="link-to-prism">src/app/zona-captura/zona-captura.ts:664</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Finaliza el combate actual y
+restablece el estado de exploración.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="generarCombateSalvaje"></a>
+                    <span class="name">
+                        <span ><b>generarCombateSalvaje</b></span>
+                        <a href="#generarCombateSalvaje"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>generarCombateSalvaje()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="290"
+                                    class="link-to-prism">src/app/zona-captura/zona-captura.ts:290</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Genera un encuentro con un Pokémon salvaje.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="iniciarMovimientoCelular"></a>
+                    <span class="name">
+                        <span ><b>iniciarMovimientoCelular</b></span>
+                        <a href="#iniciarMovimientoCelular"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>iniciarMovimientoCelular(tecla: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="692"
+                                    class="link-to-prism">src/app/zona-captura/zona-captura.ts:692</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Inicia el movimiento continuo
+desde controles móviles.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>tecla</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Dirección de movimiento.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="intentarHuida"></a>
+                    <span class="name">
+                        <span ><b>intentarHuida</b></span>
+                        <a href="#intentarHuida"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>intentarHuida()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="653"
+                                    class="link-to-prism">src/app/zona-captura/zona-captura.ts:653</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Procesa la huida del combate.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="lanzarPokeball"></a>
+                    <span class="name">
+                        <span ><b>lanzarPokeball</b></span>
+                        <a href="#lanzarPokeball"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>lanzarPokeball()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="571"
+                                    class="link-to-prism">src/app/zona-captura/zona-captura.ts:571</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Ejecuta el intento de captura
+mediante una Pokéball.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="moverse"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                        <span ><b>moverse</b></span>
+                        <a href="#moverse"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>moverse(event: KeyboardEvent)</code>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <b>Decorators : </b>
+                    <br />
+                    <code>@HostListener(&#x27;window:keydown&#x27;, [&#x27;$event&#x27;])<br /></code>
+                </td>
+            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="207"
+                                    class="link-to-prism">src/app/zona-captura/zona-captura.ts:207</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Detecta eventos del teclado y procesa
+el movimiento del personaje.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>KeyboardEvent</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Evento generado por el teclado.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnDestroy"></a>
+                    <span class="name">
+                        <span ><b>ngOnDestroy</b></span>
+                        <a href="#ngOnDestroy"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnDestroy()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="763"
+                                    class="link-to-prism">src/app/zona-captura/zona-captura.ts:763</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Libera recursos y detiene
+música y procesos activos.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="136"
+                                    class="link-to-prism">src/app/zona-captura/zona-captura.ts:136</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Inicializa el componente y configura
+recursos, sprites y datos iniciales.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="obtenerAtaques"></a>
+                    <span class="name">
+                        <span ><b>obtenerAtaques</b></span>
+                        <a href="#obtenerAtaques"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>obtenerAtaques(pokemon: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="421"
+                                    class="link-to-prism">src/app/zona-captura/zona-captura.ts:421</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Obtiene los ataques disponibles de un Pokémon.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>pokemon</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Pokémon evaluado.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>string[]</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Lista de ataques disponibles.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="procesarDebilitamiento"></a>
+                    <span class="name">
+                        <span ><b>procesarDebilitamiento</b></span>
+                        <a href="#procesarDebilitamiento"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>procesarDebilitamiento()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="537"
+                                    class="link-to-prism">src/app/zona-captura/zona-captura.ts:537</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gestiona el debilitamiento
+del Pokémon activo.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="procesarDireccion"></a>
+                    <span class="name">
+                        <span ><b>procesarDireccion</b></span>
+                        <a href="#procesarDireccion"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>procesarDireccion(tecla: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="218"
+                                    class="link-to-prism">src/app/zona-captura/zona-captura.ts:218</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Procesa una dirección de movimiento.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>tecla</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Tecla presionada.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="toggleMenuStart"></a>
+                    <span class="name">
+                        <span ><b>toggleMenuStart</b></span>
+                        <a href="#toggleMenuStart"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>toggleMenuStart()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="773"
+                                    class="link-to-prism">src/app/zona-captura/zona-captura.ts:773</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Abre o cierra el menú Start.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="altoFrame"></a>
+                    <span class="name">
+                        <span ><b>altoFrame</b></span>
+                        <a href="#altoFrame"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>48</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="73" class="link-to-prism">src/app/zona-captura/zona-captura.ts:73</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="altoMapa"></a>
+                    <span class="name">
+                        <span ><b>altoMapa</b></span>
+                        <a href="#altoMapa"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>768</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">src/app/zona-captura/zona-captura.ts:56</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="altoVista"></a>
+                    <span class="name">
+                        <span ><b>altoVista</b></span>
+                        <a href="#altoVista"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>600</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="58" class="link-to-prism">src/app/zona-captura/zona-captura.ts:58</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="anchoFrame"></a>
+                    <span class="name">
+                        <span ><b>anchoFrame</b></span>
+                        <a href="#anchoFrame"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>32</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="72" class="link-to-prism">src/app/zona-captura/zona-captura.ts:72</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="anchoMapa"></a>
+                    <span class="name">
+                        <span ><b>anchoMapa</b></span>
+                        <a href="#anchoMapa"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>1024</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/zona-captura/zona-captura.ts:55</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="anchoVista"></a>
+                    <span class="name">
+                        <span ><b>anchoVista</b></span>
+                        <a href="#anchoVista"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>800</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">src/app/zona-captura/zona-captura.ts:57</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="animacionCaptura"></a>
+                    <span class="name">
+                        <span ><b>animacionCaptura</b></span>
+                        <a href="#animacionCaptura"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="94" class="link-to-prism">src/app/zona-captura/zona-captura.ts:94</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="camaraX"></a>
+                    <span class="name">
+                        <span ><b>camaraX</b></span>
+                        <a href="#camaraX"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="63" class="link-to-prism">src/app/zona-captura/zona-captura.ts:63</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="camaraY"></a>
+                    <span class="name">
+                        <span ><b>camaraY</b></span>
+                        <a href="#camaraY"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="64" class="link-to-prism">src/app/zona-captura/zona-captura.ts:64</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cd"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>cd</b></span>
+                        <a href="#cd"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(ChangeDetectorRef)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/zona-captura/zona-captura.ts:35</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="colisiones"></a>
+                    <span class="name">
+                        <span ><b>colisiones</b></span>
+                        <a href="#colisiones"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number[][]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,],
+    [1, 1, 1, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1,],
+    [1, 1, 1, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1,],
+    [1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1,],
+    [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 1,],
+    [3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 1,],
+    [1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1, 1,],
+    [3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1,],
+    [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1,],
+    [1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,],
+    [1, 1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 4, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,],
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="106" class="link-to-prism">src/app/zona-captura/zona-captura.ts:106</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="combateService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>combateService</b></span>
+                        <a href="#combateService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(CombateService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/zona-captura/zona-captura.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="equipoJugador"></a>
+                    <span class="name">
+                        <span ><b>equipoJugador</b></span>
+                        <a href="#equipoJugador"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/PokemonModel.html" target="_self" >PokemonModel[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="84" class="link-to-prism">src/app/zona-captura/zona-captura.ts:84</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="estaMoviendose"></a>
+                    <span class="name">
+                        <span ><b>estaMoviendose</b></span>
+                        <a href="#estaMoviendose"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="69" class="link-to-prism">src/app/zona-captura/zona-captura.ts:69</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="faseActual"></a>
+                    <span class="name">
+                        <span ><b>faseActual</b></span>
+                        <a href="#faseActual"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>&quot;exploracion&quot; | &quot;batalla&quot;</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;exploracion&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/zona-captura/zona-captura.ts:42</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="frameX"></a>
+                    <span class="name">
+                        <span ><b>frameX</b></span>
+                        <a href="#frameX"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="75" class="link-to-prism">src/app/zona-captura/zona-captura.ts:75</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="frameY"></a>
+                    <span class="name">
+                        <span ><b>frameY</b></span>
+                        <a href="#frameY"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="76" class="link-to-prism">src/app/zona-captura/zona-captura.ts:76</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="intervaloCelular"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>intervaloCelular</b></span>
+                        <a href="#intervaloCelular"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="80" class="link-to-prism">src/app/zona-captura/zona-captura.ts:80</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="juegoService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>juegoService</b></span>
+                        <a href="#juegoService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(JuegoService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/zona-captura/zona-captura.ts:31</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="logsBatalla"></a>
+                    <span class="name">
+                        <span ><b>logsBatalla</b></span>
+                        <a href="#logsBatalla"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="88" class="link-to-prism">src/app/zona-captura/zona-captura.ts:88</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="menuAbierto"></a>
+                    <span class="name">
+                        <span ><b>menuAbierto</b></span>
+                        <a href="#menuAbierto"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="92" class="link-to-prism">src/app/zona-captura/zona-captura.ts:92</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="menuSeleccionado"></a>
+                    <span class="name">
+                        <span ><b>menuSeleccionado</b></span>
+                        <a href="#menuSeleccionado"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="104" class="link-to-prism">src/app/zona-captura/zona-captura.ts:104</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="menuStartAbierto"></a>
+                    <span class="name">
+                        <span ><b>menuStartAbierto</b></span>
+                        <a href="#menuStartAbierto"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="98" class="link-to-prism">src/app/zona-captura/zona-captura.ts:98</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="musicaIniciada"></a>
+                    <span class="name">
+                        <span ><b>musicaIniciada</b></span>
+                        <a href="#musicaIniciada"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/zona-captura/zona-captura.ts:40</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="musicaMapa"></a>
+                    <span class="name">
+                        <span ><b>musicaMapa</b></span>
+                        <a href="#musicaMapa"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new Audio(&#x27;/zonacaptura.mp3&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/zona-captura/zona-captura.ts:38</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="musicaPelea"></a>
+                    <span class="name">
+                        <span ><b>musicaPelea</b></span>
+                        <a href="#musicaPelea"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new Audio(&#x27;/pelea.mp3&#x27;)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/zona-captura/zona-captura.ts:39</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="opcionesMenu"></a>
+                    <span class="name">
+                        <span ><b>opcionesMenu</b></span>
+                        <a href="#opcionesMenu"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[&#x27;POKÉDEX&#x27;, &#x27;POKÉMON&#x27;, &#x27;MOCHILA&#x27;, &#x27;PC DE BILL&#x27;, &#x27;ENTRENADOR&#x27;, &#x27;SALIR&#x27;]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="102" class="link-to-prism">src/app/zona-captura/zona-captura.ts:102</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="paso"></a>
+                    <span class="name">
+                        <span ><b>paso</b></span>
+                        <a href="#paso"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>32</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">src/app/zona-captura/zona-captura.ts:54</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="pokeball"></a>
+                    <span class="name">
+                        <span ><b>pokeball</b></span>
+                        <a href="#pokeball"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;/pokeball.png&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/zona-captura/zona-captura.ts:37</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="pokemonActivo"></a>
+                    <span class="name">
+                        <span ><b>pokemonActivo</b></span>
+                        <a href="#pokemonActivo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="86" class="link-to-prism">src/app/zona-captura/zona-captura.ts:86</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="pokemonCapturadoExitosamente"></a>
+                    <span class="name">
+                        <span ><b>pokemonCapturadoExitosamente</b></span>
+                        <a href="#pokemonCapturadoExitosamente"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="100" class="link-to-prism">src/app/zona-captura/zona-captura.ts:100</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="pokemonSalvaje"></a>
+                    <span class="name">
+                        <span ><b>pokemonSalvaje</b></span>
+                        <a href="#pokemonSalvaje"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="82" class="link-to-prism">src/app/zona-captura/zona-captura.ts:82</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="pokemonService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>pokemonService</b></span>
+                        <a href="#pokemonService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(PokemonService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/zona-captura/zona-captura.ts:33</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="posicionFondo"></a>
+                    <span class="name">
+                        <span ><b>posicionFondo</b></span>
+                        <a href="#posicionFondo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;0px 0px&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="78" class="link-to-prism">src/app/zona-captura/zona-captura.ts:78</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="pX"></a>
+                    <span class="name">
+                        <span ><b>pX</b></span>
+                        <a href="#pX"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>512</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="60" class="link-to-prism">src/app/zona-captura/zona-captura.ts:60</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="pY"></a>
+                    <span class="name">
+                        <span ><b>pY</b></span>
+                        <a href="#pY"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>384</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="61" class="link-to-prism">src/app/zona-captura/zona-captura.ts:61</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="router"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>router</b></span>
+                        <a href="#router"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Router)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/zona-captura/zona-captura.ts:30</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="spriteActual"></a>
+                    <span class="name">
+                        <span ><b>spriteActual</b></span>
+                        <a href="#spriteActual"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/zona-captura/zona-captura.ts:51</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="spritePersonajeHombre"></a>
+                    <span class="name">
+                        <span ><b>spritePersonajeHombre</b></span>
+                        <a href="#spritePersonajeHombre"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;https://res.cloudinary.com/dqmacbgi6/image/upload/f_auto,q_auto/overworld_sprite_template_for_pokemon_games_by_cynthiacelestic_d8h0v36_cpg5j4&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/zona-captura/zona-captura.ts:48</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="spritePersonajeMujer"></a>
+                    <span class="name">
+                        <span ><b>spritePersonajeMujer</b></span>
+                        <a href="#spritePersonajeMujer"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;https://res.cloudinary.com/dqmacbgi6/image/upload/f_auto,q_auto/green_manga_by_miused_dfz6h8l_ntt5ih&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/zona-captura/zona-captura.ts:45</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="spriteX"></a>
+                    <span class="name">
+                        <span ><b>spriteX</b></span>
+                        <a href="#spriteX"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="66" class="link-to-prism">src/app/zona-captura/zona-captura.ts:66</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="spriteY"></a>
+                    <span class="name">
+                        <span ><b>spriteY</b></span>
+                        <a href="#spriteY"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="67" class="link-to-prism">src/app/zona-captura/zona-captura.ts:67</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="subFaseBatalla"></a>
+                    <span class="name">
+                        <span ><b>subFaseBatalla</b></span>
+                        <a href="#subFaseBatalla"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>&quot;menu&quot; | &quot;ataques&quot;</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;menu&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/zona-captura/zona-captura.ts:43</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="transicionOscura"></a>
+                    <span class="name">
+                        <span ><b>transicionOscura</b></span>
+                        <a href="#transicionOscura"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="96" class="link-to-prism">src/app/zona-captura/zona-captura.ts:96</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="turnoJugador"></a>
+                    <span class="name">
+                        <span ><b>turnoJugador</b></span>
+                        <a href="#turnoJugador"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="90" class="link-to-prism">src/app/zona-captura/zona-captura.ts:90</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="usuarioService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>usuarioService</b></span>
+                        <a href="#usuarioService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(UsuarioService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/zona-captura/zona-captura.ts:32</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="velocidadPaso"></a>
+                    <span class="name">
+                        <span ><b>velocidadPaso</b></span>
+                        <a href="#velocidadPaso"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>100</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="70" class="link-to-prism">src/app/zona-captura/zona-captura.ts:70</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+  Component,
+  HostListener,
+  inject,
+  OnInit,
+  OnDestroy,
+  ChangeDetectorRef,
+} from &#x27;@angular/core&#x27;;
+
+import { Router } from &#x27;@angular/router&#x27;;
+
+import { JuegoService } from &#x27;../services/juego.service&#x27;;
+import { UsuarioService } from &#x27;../services/usuario.service&#x27;;
+import { PokemonService } from &#x27;../services/pokemon.service&#x27;;
+import { CombateService } from &#x27;../services/combate.service&#x27;;
+
+import { PokemonModel } from &#x27;../models/pokemon.model&#x27;;
+/**
+ * Componente encargado de gestionar la zona de captura.
+ * Controla la exploración, encuentros salvajes,
+ * combates, captura de Pokémon y movimiento del jugador.
+ */
+@Component({
+  selector: &#x27;app-zona-captura&#x27;,
+  standalone: false,
+  templateUrl: &#x27;./zona-captura.html&#x27;,
+  styleUrl: &#x27;./zona-captura.css&#x27;,
+})
+export class ZonaCaptura implements OnInit, OnDestroy {
+  private router &#x3D; inject(Router);
+  private juegoService &#x3D; inject(JuegoService);
+  private usuarioService &#x3D; inject(UsuarioService);
+  private pokemonService &#x3D; inject(PokemonService);
+  private combateService &#x3D; inject(CombateService);
+  private cd &#x3D; inject(ChangeDetectorRef);
+
+  pokeball: string &#x3D; &#x27;/pokeball.png&#x27;;
+  musicaMapa &#x3D; new Audio(&#x27;/zonacaptura.mp3&#x27;);
+  musicaPelea &#x3D; new Audio(&#x27;/pelea.mp3&#x27;);
+  musicaIniciada &#x3D; false;
+
+  faseActual: &#x27;exploracion&#x27; | &#x27;batalla&#x27; &#x3D; &#x27;exploracion&#x27;;
+  subFaseBatalla: &#x27;menu&#x27; | &#x27;ataques&#x27; &#x3D; &#x27;menu&#x27;;
+
+  spritePersonajeMujer &#x3D;
+    &#x27;https://res.cloudinary.com/dqmacbgi6/image/upload/f_auto,q_auto/green_manga_by_miused_dfz6h8l_ntt5ih&#x27;;
+
+  spritePersonajeHombre &#x3D;
+    &#x27;https://res.cloudinary.com/dqmacbgi6/image/upload/f_auto,q_auto/overworld_sprite_template_for_pokemon_games_by_cynthiacelestic_d8h0v36_cpg5j4&#x27;;
+
+  spriteActual &#x3D; &#x27;&#x27;;
+
+
+  paso &#x3D; 32;
+  anchoMapa &#x3D; 1024;
+  altoMapa &#x3D; 768;
+  anchoVista &#x3D; 800;
+  altoVista &#x3D; 600;
+
+  pX &#x3D; 512;
+  pY &#x3D; 384;
+
+  camaraX &#x3D; 0;
+  camaraY &#x3D; 0;
+
+  spriteX &#x3D; 0;
+  spriteY &#x3D; 0;
+
+  estaMoviendose &#x3D; false;
+  velocidadPaso &#x3D; 100;
+
+  anchoFrame &#x3D; 32;
+  altoFrame &#x3D; 48;
+
+  frameX &#x3D; 0;
+  frameY &#x3D; 0;
+
+  posicionFondo &#x3D; &#x27;0px 0px&#x27;;
+
+  private intervaloCelular: any &#x3D; null;
+
+  pokemonSalvaje: any &#x3D; null;
+
+  equipoJugador: PokemonModel[] &#x3D; [];
+
+  pokemonActivo: any &#x3D; null;
+
+  logsBatalla: string[] &#x3D; [];
+
+  turnoJugador &#x3D; true;
+
+  menuAbierto &#x3D; true;
+
+  animacionCaptura &#x3D; false;
+
+  transicionOscura &#x3D; false;
+
+  menuStartAbierto &#x3D; false;
+
+  pokemonCapturadoExitosamente &#x3D; false;
+
+  opcionesMenu: string[] &#x3D; [&#x27;POKÉDEX&#x27;, &#x27;POKÉMON&#x27;, &#x27;MOCHILA&#x27;, &#x27;PC DE BILL&#x27;, &#x27;ENTRENADOR&#x27;, &#x27;SALIR&#x27;];
+
+  menuSeleccionado: number &#x3D; 0;
+
+  colisiones: number[][] &#x3D; [
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,],
+    [1, 1, 1, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1,],
+    [1, 1, 1, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1,],
+    [1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 1, 1, 1, 1, 1, 1,],
+    [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 1,],
+    [3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 1,],
+    [1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 1,],
+    [1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1, 1,],
+    [3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1,],
+    [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1,],
+    [1, 1, 1, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,],
+    [1, 1, 1, 1, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 4, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,],
+  ];
+  /**
+   * Inicializa el componente y configura
+   * recursos, sprites y datos iniciales.
+   */
+  ngOnInit(): void {
+
+    const generoGuardado &#x3D; this.juegoService.generoSeleccionado || localStorage.getItem(&#x27;generoUsuario&#x27;) || &#x27;hombre&#x27;;
+    this.spriteActual &#x3D;
+      generoGuardado &#x3D;&#x3D;&#x3D; &#x27;mujer&#x27;
+        ? this.spritePersonajeMujer
+        : this.spritePersonajeHombre;
+
+    this.actualizarPosicion();
+    this.actualizarSprite();
+    this.cargarEquipoLocal();
+    this.musicaMapa.loop &#x3D; true;
+    this.musicaMapa.volume &#x3D; 0.3;
+    this.musicaPelea.loop &#x3D; true;
+    this.musicaPelea.volume &#x3D; 0.3
+  }
+
+  /**
+   * Carga el equipo Pokémon del usuario.
+   */
+  cargarEquipoLocal() {
+    const idUsuario &#x3D; Number(localStorage.getItem(&#x27;idUsuario&#x27;)) || 1;
+
+    this.pokemonService.buscarPorEntrenador(idUsuario).subscribe({
+      next: (respuesta: any) &#x3D;&gt; {
+        this.equipoJugador &#x3D; (respuesta.body || []).map((p: any) &#x3D;&gt; ({
+          ...p,
+
+          apodo: p.apodo || &#x27;Pokémon&#x27;,
+
+          nombreAtaque1: p.nombreAtaque1 || &#x27;Placaje&#x27;,
+
+          nombreAtaque2: p.nombreAtaque2 || &#x27;Gruñido&#x27;,
+
+          nombreAtaque3: p.nombreAtaque3 || &#x27;Ataque Rápido&#x27;,
+
+          nombreAtaque4: p.nombreAtaque4 || &#x27;Protección&#x27;,
+
+          ataque: p.ataque || 15,
+
+          defensa: p.defensa || 15,
+
+          velocidad: p.velocidad || 15,
+
+          saludActual: p.saludActual ?? 100,
+
+          saludMaxima: p.saludMaxima ?? 100,
+
+          estado: p.estado || &#x27;OK&#x27;,
+
+          tipos: p.tipos || [&#x27;NORMAL&#x27;],
+        }));
+
+        this.pokemonActivo &#x3D;
+          this.equipoJugador.find((p) &#x3D;&gt; p.saludActual &gt; 0) || this.equipoJugador[0];
+
+        this.cd.detectChanges();
+      },
+
+      error: (err) &#x3D;&gt; {
+        console.error(&#x27;ERROR CARGANDO EQUIPO:&#x27;, err);
+      },
+    });
+  }
+  /**
+   * Detecta eventos del teclado y procesa
+   * el movimiento del personaje.
+   *
+   * @param event Evento generado por el teclado.
+   */
+  @HostListener(&#x27;window:keydown&#x27;, [&#x27;$event&#x27;])
+  moverse(event: KeyboardEvent) {
+    if (this.faseActual &#x3D;&#x3D;&#x3D; &#x27;batalla&#x27; || this.menuStartAbierto) return;
+
+    this.procesarDireccion(event.key.toLowerCase());
+  }
+
+  /**
+   * Procesa una dirección de movimiento.
+   *
+   * @param tecla Tecla presionada.
+   */
+  procesarDireccion(tecla: string) {
+
+    if (!this.musicaIniciada) {
+      this.musicaMapa.play().catch(err &#x3D;&gt; console.log(&#x27;Autoplay bloqueado por el navegador&#x27;, err));
+      this.musicaIniciada &#x3D; true;
+    }
+
+    if (this.estaMoviendose || this.faseActual &#x3D;&#x3D;&#x3D; &#x27;batalla&#x27; || this.menuStartAbierto) return;
+
+    let proximoX &#x3D; this.pX;
+    let proximoY &#x3D; this.pY;
+
+    switch (tecla) {
+      case &#x27;w&#x27;:
+      case &#x27;arrowup&#x27;:
+        proximoY -&#x3D; this.paso;
+        this.frameY &#x3D; 3;
+        break;
+
+      case &#x27;s&#x27;:
+      case &#x27;arrowdown&#x27;:
+        proximoY +&#x3D; this.paso;
+        this.frameY &#x3D; 0;
+        break;
+
+      case &#x27;a&#x27;:
+      case &#x27;arrowleft&#x27;:
+        proximoX -&#x3D; this.paso;
+        this.frameY &#x3D; 1;
+        break;
+
+      case &#x27;d&#x27;:
+      case &#x27;arrowright&#x27;:
+        proximoX +&#x3D; this.paso;
+        this.frameY &#x3D; 2;
+        break;
+
+      default:
+        return;
+    }
+
+    this.estaMoviendose &#x3D; true;
+
+    this.pX &#x3D; proximoX;
+    this.pY &#x3D; proximoY;
+
+    this.frameX &#x3D; (this.frameX + 1) % 4;
+
+    this.actualizarSprite();
+
+    this.actualizarPosicion();
+
+    const fila &#x3D; Math.floor(this.pY / this.paso);
+    const columna &#x3D; Math.floor(this.pX / this.paso);
+
+    const valorZona &#x3D; this.colisiones[fila]?.[columna];
+
+    if (valorZona &#x3D;&#x3D;&#x3D; 3 &amp;&amp; Math.random() &lt; 0.12) {
+      this.generarCombateSalvaje();
+    }
+    if (valorZona &#x3D;&#x3D;&#x3D; 4) {
+      this.router.navigate([&#x27;/mapa-principal&#x27;]);
+    }
+
+    setTimeout(() &#x3D;&gt; {
+      this.estaMoviendose &#x3D; false;
+    }, this.velocidadPaso);
+  }
+
+  /**
+   * Genera un encuentro con un Pokémon salvaje.
+   */
+  generarCombateSalvaje() {
+    this.estaMoviendose &#x3D; true;
+    this.musicaMapa.pause();
+    this.musicaPelea.play().catch(e &#x3D;&gt; console.error(&#x27;Error al iniciar música de pelea:&#x27;, e));
+    const idsPoseidos &#x3D; this.equipoJugador.map((p: any) &#x3D;&gt; p.pokeApiId);
+
+    let idAleatorio: number;
+
+    do {
+      idAleatorio &#x3D; Math.floor(Math.random() * 151) + 1;
+    } while (idsPoseidos.includes(idAleatorio));
+
+    this.pokemonService.obtenerPokemonSalvaje(idAleatorio).subscribe({
+      next: (respuesta) &#x3D;&gt; {
+        const data &#x3D; respuesta.body;
+
+        let ataques &#x3D; [&#x27;Placaje&#x27;];
+
+        if (data.listaMovimientos?.length &gt; 0) {
+          ataques &#x3D; data.listaMovimientos
+            .slice(0, 4)
+            .map((m: any) &#x3D;&gt; m.informacionMovimiento.nombre);
+        }
+
+        let hp &#x3D; 50;
+        let atk &#x3D; 10;
+        let def &#x3D; 10;
+        let vel &#x3D; 10;
+
+        if (data.estadisticas) {
+          data.estadisticas.forEach((e: any) &#x3D;&gt; {
+            if (e.informacionEstadistica.nombre &#x3D;&#x3D;&#x3D; &#x27;hp&#x27;) {
+              hp &#x3D; e.valorBase;
+            }
+
+            if (e.informacionEstadistica.nombre &#x3D;&#x3D;&#x3D; &#x27;attack&#x27;) {
+              atk &#x3D; e.valorBase;
+            }
+
+            if (e.informacionEstadistica.nombre &#x3D;&#x3D;&#x3D; &#x27;defense&#x27;) {
+              def &#x3D; e.valorBase;
+            }
+
+            if (e.informacionEstadistica.nombre &#x3D;&#x3D;&#x3D; &#x27;speed&#x27;) {
+              vel &#x3D; e.valorBase;
+            }
+          });
+        }
+
+        const nombrePokemon &#x3D;
+          data.nombre ||
+          data.name ||
+          data.apodo ||
+          &#x27;Pokemon&#x27;;
+
+        this.pokemonSalvaje &#x3D; {
+          pokeApiId: data.id,
+
+          apodo:
+            nombrePokemon.charAt(0).toUpperCase() +
+            nombrePokemon.slice(1),
+
+          nivel: Math.floor(Math.random() * 10) + 5,
+
+          experienciaAcumulada: 0,
+
+          saludActual: hp,
+          saludMaxima: hp,
+
+          nombreAtaque1: ataques[0] || &#x27;Placaje&#x27;,
+          nombreAtaque2: ataques[1] || &#x27;Placaje&#x27;,
+          nombreAtaque3: ataques[2] || &#x27;Placaje&#x27;,
+          nombreAtaque4: ataques[3] || &#x27;Placaje&#x27;,
+
+          ataque: atk,
+          defensa: def,
+          velocidad: vel,
+
+          tipos:
+            data.listaTipos?.map((t: any) &#x3D;&gt;
+              t.informacionTipo.nombreTipo.toUpperCase(),
+            ) || [&#x27;NORMAL&#x27;],
+
+          estado: &#x27;OK&#x27;,
+
+          estadoAlterado: &#x27;NORMAL&#x27;,
+        };
+
+        if (!this.pokemonActivo) {
+          this.cargarEquipoLocal();
+        }
+
+        this.faseActual &#x3D; &#x27;batalla&#x27;;
+
+        this.subFaseBatalla &#x3D; &#x27;menu&#x27;;
+
+        this.turnoJugador &#x3D; true;
+
+        this.logsBatalla &#x3D; [
+          &#x60;¡Un ${this.pokemonSalvaje.apodo} salvaje apareció!&#x60;,
+          &#x60;¡Adelante, ${this.pokemonActivo?.apodo || &#x27;Pokémon&#x27;}!&#x60;,
+        ];
+
+        this.estaMoviendose &#x3D; false;
+
+        this.cd.detectChanges();
+      },
+
+      error: (err) &#x3D;&gt; {
+        console.error(err);
+
+        this.estaMoviendose &#x3D; false;
+
+        this.cd.detectChanges();
+      },
+    });
+  }
+  /**
+   * Cambia la subfase actual del combate.
+   *
+   * @param fase Nueva subfase.
+   */
+  cambiarSubFase(fase: &#x27;menu&#x27; | &#x27;ataques&#x27;) {
+    this.subFaseBatalla &#x3D; fase;
+  }
+  /**
+   * Obtiene los ataques disponibles de un Pokémon.
+   *
+   * @param pokemon Pokémon evaluado.
+   * @returns Lista de ataques disponibles.
+   */
+  obtenerAtaques(pokemon: any): string[] {
+    if (!pokemon) return [];
+
+    return [
+      pokemon.nombreAtaque1,
+      pokemon.nombreAtaque2,
+      pokemon.nombreAtaque3,
+      pokemon.nombreAtaque4,
+    ].filter((ataque) &#x3D;&gt; ataque &amp;&amp; ataque !&#x3D;&#x3D; &#x27;null&#x27; &amp;&amp; ataque !&#x3D;&#x3D; &#x27;undefined&#x27;);
+  }
+  /**
+   * Ejecuta un ataque del jugador.
+   *
+   * @param ataque Ataque seleccionado.
+   */
+  ejecutarMovimientoAtaque(ataque: string) {
+    if (!this.turnoJugador || !this.pokemonActivo || !this.pokemonSalvaje) {
+      return;
+    }
+
+    this.turnoJugador &#x3D; false;
+
+    this.logsBatalla.unshift(&#x60;¡${this.pokemonActivo.apodo} usó ${ataque}!&#x60;);
+
+    this.turnoJugador &#x3D; false;
+
+    const payload &#x3D; {
+      nivel: this.pokemonActivo.nivel,
+      atk: this.pokemonActivo.ataque || 10,
+      def: this.pokemonSalvaje.defensa || 10,
+      tipoAtk: this.pokemonActivo.tipos?.[0]?.toLowerCase() || &#x27;normal&#x27;,
+      tipoDef: this.pokemonSalvaje.tipos?.[0]?.toLowerCase() || &#x27;normal&#x27;,
+    };
+
+    this.combateService.calcularDanio(payload).subscribe({
+      next: (danio: number) &#x3D;&gt; {
+        this.pokemonSalvaje.saludActual &#x3D; Math.max(0, this.pokemonSalvaje.saludActual - danio);
+        this.logsBatalla.unshift(&#x60;¡Hiciste ${danio} puntos de daño!&#x60;);
+        this.cd.detectChanges();
+
+        if (this.pokemonSalvaje.saludActual &lt;&#x3D; 0) {
+          this.logsBatalla.unshift(&#x60;¡${this.pokemonSalvaje.apodo} fue derrotado!&#x60;);
+
+          this.cd.detectChanges();
+
+          setTimeout(() &#x3D;&gt; {
+            this.finalizarCombate();
+          }, 2000);
+        } else {
+          setTimeout(() &#x3D;&gt; {
+            this.ejecutarTurnoRival();
+          }, 1500);
+        }
+      },
+
+      error: (err) &#x3D;&gt; {
+        console.error(&#x27;ERROR CALCULANDO DAÑO:&#x27;, err);
+
+        this.turnoJugador &#x3D; true;
+
+        this.cd.detectChanges();
+      },
+    });
+  }
+  /**
+   * Ejecuta el turno del Pokémon rival.
+   */
+  ejecutarTurnoRival() {
+    if (!this.pokemonSalvaje || !this.pokemonActivo) {
+      return;
+    }
+
+    const ataquesRival &#x3D; this.obtenerAtaques(this.pokemonSalvaje);
+
+    const ataque &#x3D; ataquesRival[Math.floor(Math.random() * ataquesRival.length)];
+
+    this.logsBatalla.unshift(&#x60;¡${this.pokemonSalvaje.apodo} usó ${ataque}!&#x60;);
+
+    const payload &#x3D; {
+      nivel: this.pokemonSalvaje.nivel,
+      atk: this.pokemonSalvaje.ataque || 10,
+      def: this.pokemonActivo.defensa || 10,
+      tipoAtk: this.pokemonSalvaje.tipos?.[0]?.toLowerCase() || &#x27;normal&#x27;,
+      tipoDef: this.pokemonActivo.tipos?.[0]?.toLowerCase() || &#x27;normal&#x27;,
+    };
+
+    this.combateService.calcularDanio(payload).subscribe({
+      next: (danio: number) &#x3D;&gt; {
+        this.pokemonActivo.saludActual &#x3D; Math.max(0, this.pokemonActivo.saludActual - danio);
+        this.logsBatalla.unshift(&#x60;¡Recibiste ${danio} puntos de daño!&#x60;);
+        this.cd.detectChanges();
+
+        if (this.pokemonActivo.saludActual &lt;&#x3D; 0) {
+          this.procesarDebilitamiento();
+        } else {
+          this.turnoJugador &#x3D; true;
+
+          this.subFaseBatalla &#x3D; &#x27;menu&#x27;;
+
+          this.cd.detectChanges();
+        }
+      },
+
+      error: (err) &#x3D;&gt; {
+        console.error(&#x27;ERROR TURNO RIVAL:&#x27;, err);
+
+        this.turnoJugador &#x3D; true;
+
+        this.cd.detectChanges();
+      },
+    });
+  }
+  /**
+   * Gestiona el debilitamiento
+   * del Pokémon activo.
+   */
+  procesarDebilitamiento() {
+    this.logsBatalla.unshift(&#x60;¡${this.pokemonActivo.apodo} se debilitó!&#x60;);
+    if (this.pokemonActivo) {
+      this.actualizarEstadoPokemon(this.pokemonActivo, &#x27;DEBILITADO&#x27;);
+    }
+    const siguientePokemon &#x3D; this.equipoJugador.find((p) &#x3D;&gt; p.saludActual &gt; 0);
+
+    if (siguientePokemon) {
+      setTimeout(() &#x3D;&gt; {
+        this.pokemonActivo &#x3D; siguientePokemon;
+
+        this.logsBatalla.unshift(&#x60;¡Adelante, ${this.pokemonActivo.apodo}!&#x60;);
+
+        this.turnoJugador &#x3D; true;
+
+        this.cambiarSubFase(&#x27;menu&#x27;);
+
+        this.cd.detectChanges();
+      }, 1500);
+    } else {
+      setTimeout(() &#x3D;&gt; {
+        this.logsBatalla.unshift(&#x27;¡No te quedan Pokémon! Has perdido.&#x27;);
+
+        this.cd.detectChanges();
+
+        setTimeout(() &#x3D;&gt; this.finalizarCombate(), 2000);
+      }, 1500);
+    }
+  }
+
+  /**
+   * Ejecuta el intento de captura
+   * mediante una Pokéball.
+   */
+  lanzarPokeball() {
+    this.animacionCaptura &#x3D; true;
+
+    const sonidoCaptura &#x3D; new Audio(&#x27;/obtonerpokemon.mp3&#x27;);
+
+    sonidoCaptura.volume &#x3D; 0.5;
+
+    sonidoCaptura.play();
+
+    this.logsBatalla.unshift(&#x27;¡Lanzaste una Pokéball!&#x27;);
+
+    setTimeout(() &#x3D;&gt; {
+      this.animacionCaptura &#x3D; false;
+
+      const idUsuario &#x3D; Number(localStorage.getItem(&#x27;idUsuario&#x27;)) || 1;
+
+      const pokemonCapturado: PokemonModel &#x3D; {
+        pokeApiId: this.pokemonSalvaje.pokeApiId,
+
+        apodo: this.pokemonSalvaje.apodo,
+
+        nivel: this.pokemonSalvaje.nivel,
+
+        experienciaAcumulada: 0,
+
+        saludActual: this.pokemonSalvaje.saludActual,
+
+        saludMaxima: this.pokemonSalvaje.saludMaxima,
+
+        nombreAtaque1: this.pokemonSalvaje.nombreAtaque1,
+
+        nombreAtaque2: this.pokemonSalvaje.nombreAtaque2,
+
+        nombreAtaque3: this.pokemonSalvaje.nombreAtaque3,
+
+        nombreAtaque4: this.pokemonSalvaje.nombreAtaque4,
+
+        idUsuarioPropietario: idUsuario,
+
+        estado: &#x27;OK&#x27;,
+
+        ataque: this.pokemonSalvaje.ataque,
+
+        defensa: this.pokemonSalvaje.defensa,
+
+        velocidad: this.pokemonSalvaje.velocidad,
+
+        tipos: this.pokemonSalvaje.tipos || [&#x27;NORMAL&#x27;],
+
+        estadoAlterado: this.pokemonSalvaje.estadoAlterado || &#x27;NORMAL&#x27;,
+      };
+
+      this.pokemonService.capturarPokemon(pokemonCapturado).subscribe({
+        next: () &#x3D;&gt; {
+          this.logsBatalla.unshift(&#x60;¡${pokemonCapturado.apodo} fue capturado exitosamente!&#x60;);
+
+          this.pokemonCapturadoExitosamente &#x3D; true;
+
+          this.equipoJugador.push(pokemonCapturado);
+
+          this.cd.detectChanges();
+
+          setTimeout(() &#x3D;&gt; {
+            this.finalizarCombate();
+          }, 2000);
+        },
+
+        error: (err) &#x3D;&gt; {
+          console.error(err);
+
+          this.logsBatalla.unshift(&#x27;¡El Pokémon escapó!&#x27;);
+
+          setTimeout(() &#x3D;&gt; {
+            this.ejecutarTurnoRival();
+          }, 1000);
+        },
+      });
+    }, 700);
+  }
+  /**
+   * Procesa la huida del combate.
+   */
+  intentarHuida() {
+    this.logsBatalla.unshift(&#x27;¡Escapaste sin problemas!&#x27;);
+
+    setTimeout(() &#x3D;&gt; {
+      this.finalizarCombate();
+    }, 1000);
+  }
+  /**
+   * Finaliza el combate actual y
+   * restablece el estado de exploración.
+   */
+  finalizarCombate() {
+    this.transicionOscura &#x3D; true;
+    if (this.pokemonActivo &amp;&amp; this.pokemonActivo.saludActual &gt; 0) {
+      this.actualizarEstadoPokemon(this.pokemonActivo, this.pokemonActivo.estado || &#x27;OK&#x27;);
+    }
+    setTimeout(() &#x3D;&gt; {
+      this.faseActual &#x3D; &#x27;exploracion&#x27;;
+
+      this.pokemonSalvaje &#x3D; null;
+
+      this.transicionOscura &#x3D; false;
+
+      this.pokemonCapturadoExitosamente &#x3D; false;
+
+      this.logsBatalla &#x3D; [];
+
+      this.musicaPelea.pause();
+      this.musicaPelea.currentTime &#x3D; 0;
+      this.musicaMapa.play().catch(e &#x3D;&gt; console.error(&#x27;Error al reanudar audio:&#x27;, e));
+      this.cd.detectChanges();
+    }, 2000);
+  }
+  /**
+   * Inicia el movimiento continuo
+   * desde controles móviles.
+   *
+   * @param tecla Dirección de movimiento.
+   */
+  iniciarMovimientoCelular(tecla: string) {
+    this.intervaloCelular &#x3D; setInterval(() &#x3D;&gt; {
+      this.procesarDireccion(tecla);
+    }, this.velocidadPaso);
+  }
+
+  /**
+   * Detiene el movimiento desde
+   * controles móviles.
+   */
+  detenerMovimientoCelular() {
+    clearInterval(this.intervaloCelular);
+  }
+  /**
+   * Actualiza el sprite mostrado.
+   */
+  actualizarSprite() {
+    this.posicionFondo &#x3D; &#x60;${-(this.frameX * this.anchoFrame)}px ${-(
+      this.frameY * this.altoFrame
+    )}px&#x60;;
+  }
+  /**
+   * Actualiza posición y cámara.
+   */
+  actualizarPosicion() {
+    this.camaraX &#x3D; Math.max(
+      0,
+      Math.min(this.anchoMapa - this.anchoVista, this.pX - this.anchoVista / 2),
+    );
+
+    this.camaraY &#x3D; Math.max(
+      0,
+      Math.min(this.altoMapa - this.altoVista, this.pY - this.altoVista / 2),
+    );
+
+    this.spriteX &#x3D; this.pX - this.camaraX;
+
+    this.spriteY &#x3D; this.pY - this.camaraY;
+  }
+  /**
+   * Actualiza el estado actual
+   * de un Pokémon.
+   *
+   * @param pokemon Pokémon a actualizar.
+   * @param nuevoEstado Estado a asignar.
+   */
+  actualizarEstadoPokemon(pokemon: PokemonModel, nuevoEstado: string) {
+    if (!pokemon.id) return;
+
+    this.pokemonService
+      .actualizarPokemonUsuario(
+        pokemon.id,
+        pokemon.apodo,
+        pokemon.nivel,
+        pokemon.experienciaAcumulada,
+        pokemon.saludActual,
+        pokemon.saludMaxima,
+        pokemon.nombreAtaque1,
+        pokemon.nombreAtaque2,
+        pokemon.nombreAtaque3,
+        pokemon.nombreAtaque4,
+        nuevoEstado,
+      )
+      .subscribe({
+        error: (err) &#x3D;&gt; console.error(&#x27;Error guardando la salud del Pokémon:&#x27;, err)
+      });
+  }
+  /**
+   * Libera recursos y detiene
+   * música y procesos activos.
+   */
+  ngOnDestroy(): void {
+    this.detenerMovimientoCelular();
+    this.musicaMapa.pause();
+    this.musicaMapa.currentTime &#x3D; 0;
+    this.musicaPelea.pause();
+    this.musicaPelea.currentTime &#x3D; 0;
+  }
+  /**
+   * Abre o cierra el menú Start.
+   */
+  toggleMenuStart() {
+    this.menuStartAbierto &#x3D; !this.menuStartAbierto;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;pantalla-gba&quot;&gt;
+
+  &lt;ng-container *ngIf&#x3D;&quot;faseActual &#x3D;&#x3D;&#x3D; &#x27;exploracion&#x27;&quot;&gt;
+
+    &lt;div
+      class&#x3D;&quot;mundo&quot;
+      [style.transform]&#x3D;&quot;&#x27;translate(&#x27; + -camaraX + &#x27;px, &#x27; + -camaraY + &#x27;px)&#x27;&quot;&gt;
+
+      &lt;img src&#x3D;&quot;zona_captura.jpeg&quot; class&#x3D;&quot;imagen-mapa&quot;&gt;
+
+    &lt;/div&gt;
+
+    &lt;div
+      class&#x3D;&quot;personaje&quot;
+      [style.left.px]&#x3D;&quot;spriteX&quot;
+      [style.top.px]&#x3D;&quot;spriteY&quot;
+      [style.background-image]&#x3D;&quot;&#x27;url(&#x27; + spriteActual + &#x27;)&#x27;&quot;
+      [style.background-position]&#x3D;&quot;posicionFondo&quot;&gt;
+
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;d-pad-contenedor&quot;&gt;
+
+      &lt;div&gt;&lt;/div&gt;
+
+      &lt;button
+        class&#x3D;&quot;d-pad-boton arriba&quot;
+        (mousedown)&#x3D;&quot;iniciarMovimientoCelular(&#x27;w&#x27;)&quot;
+        (mouseup)&#x3D;&quot;detenerMovimientoCelular()&quot;
+        (mouseleave)&#x3D;&quot;detenerMovimientoCelular()&quot;&gt;
+
+        ▲
+
+      &lt;/button&gt;
+
+      &lt;div&gt;&lt;/div&gt;
+
+      &lt;button
+        class&#x3D;&quot;d-pad-boton izquierda&quot;
+        (mousedown)&#x3D;&quot;iniciarMovimientoCelular(&#x27;a&#x27;)&quot;
+        (mouseup)&#x3D;&quot;detenerMovimientoCelular()&quot;
+        (mouseleave)&#x3D;&quot;detenerMovimientoCelular()&quot;&gt;
+
+        ◀
+
+      &lt;/button&gt;
+
+      &lt;div&gt;&lt;/div&gt;
+
+      &lt;button
+        class&#x3D;&quot;d-pad-boton derecha&quot;
+        (mousedown)&#x3D;&quot;iniciarMovimientoCelular(&#x27;d&#x27;)&quot;
+        (mouseup)&#x3D;&quot;detenerMovimientoCelular()&quot;
+        (mouseleave)&#x3D;&quot;detenerMovimientoCelular()&quot;&gt;
+
+        ▶
+
+      &lt;/button&gt;
+
+      &lt;div&gt;&lt;/div&gt;
+
+      &lt;button
+        class&#x3D;&quot;d-pad-boton abajo&quot;
+        (mousedown)&#x3D;&quot;iniciarMovimientoCelular(&#x27;s&#x27;)&quot;
+        (mouseup)&#x3D;&quot;detenerMovimientoCelular()&quot;
+        (mouseleave)&#x3D;&quot;detenerMovimientoCelular()&quot;&gt;
+
+        ▼
+
+      &lt;/button&gt;
+
+      &lt;div&gt;&lt;/div&gt;
+
+    &lt;/div&gt;
+
+  &lt;/ng-container&gt;
+
+  &lt;ng-container *ngIf&#x3D;&quot;faseActual &#x3D;&#x3D;&#x3D; &#x27;batalla&#x27;&quot;&gt;
+
+    &lt;div class&#x3D;&quot;arena-combate&quot;&gt;
+
+      &lt;div
+        class&#x3D;&quot;info-rival cuadro-retro-pequeno&quot;
+        *ngIf&#x3D;&quot;pokemonSalvaje&quot;&gt;
+
+        &lt;div class&#x3D;&quot;nombre-nivel&quot;&gt;
+          {{ pokemonSalvaje.apodo }}
+          &lt;span&gt;Lv.{{ pokemonSalvaje.nivel }}&lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;barra-vida-contenedor&quot;&gt;
+
+          &lt;div
+            class&#x3D;&quot;barra-vida-progreso&quot;
+            [style.width.%]&#x3D;&quot;
+              (pokemonSalvaje.saludActual /
+              pokemonSalvaje.saludMaxima) * 100&quot;&gt;
+
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;hp-texto&quot;&gt;
+          {{ pokemonSalvaje.saludActual }}
+          /
+          {{ pokemonSalvaje.saludMaxima }}
+        &lt;/div&gt;
+
+      &lt;/div&gt;
+
+      &lt;div
+        class&#x3D;&quot;info-jugador cuadro-retro-pequeno&quot;
+        *ngIf&#x3D;&quot;pokemonActivo&quot;&gt;
+
+        &lt;div class&#x3D;&quot;nombre-nivel&quot;&gt;
+          {{ pokemonActivo.apodo }}
+          &lt;span&gt;Lv.{{ pokemonActivo.nivel }}&lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;barra-vida-contenedor&quot;&gt;
+
+          &lt;div
+            class&#x3D;&quot;barra-vida-progreso&quot;
+            [style.width.%]&#x3D;&quot;
+              (pokemonActivo.saludActual /
+              pokemonActivo.saludMaxima) * 100&quot;&gt;
+
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;hp-texto&quot;&gt;
+          {{ pokemonActivo.saludActual }}
+          /
+          {{ pokemonActivo.saludMaxima }}
+        &lt;/div&gt;
+
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;flash-captura&quot; *ngIf&#x3D;&quot;animacionCaptura&quot;&gt;&lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;fade-negro&quot; *ngIf&#x3D;&quot;transicionOscura&quot;&gt;&lt;/div&gt;
+
+      &lt;div
+        class&#x3D;&quot;contenedor-sprite-rival&quot;
+        style&#x3D;&quot;position:absolute;top:80px;right:100px;width:200px;height:200px;&quot;&gt;
+
+        &lt;img
+          *ngIf&#x3D;&quot;pokemonSalvaje&quot;
+          [class.capturado]&#x3D;&quot;animacionCaptura&quot;
+          [src]&#x3D;&quot;&#x27;https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/&#x27; + pokemonSalvaje?.pokeApiId + &#x27;.png&#x27;&quot;
+          style&#x3D;&quot;width:100%;height:100%;image-rendering:pixelated;&quot;&gt;
+
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;captura-overlay&quot; *ngIf&#x3D;&quot;animacionCaptura&quot;&gt;
+
+        &lt;img [src]&#x3D;&quot;pokeball&quot; class&#x3D;&quot;pokeball-captura&quot;&gt;
+
+      &lt;/div&gt;
+
+      &lt;div
+        class&#x3D;&quot;contenedor-sprite-jugador&quot;
+        style&#x3D;&quot;position:absolute;bottom:130px;left:80px;width:250px;height:250px;&quot;&gt;
+
+        &lt;img
+          *ngIf&#x3D;&quot;pokemonActivo&quot;
+          [src]&#x3D;&quot;&#x27;https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/&#x27; + pokemonActivo?.pokeApiId + &#x27;.png&#x27;&quot;
+          style&#x3D;&quot;width:100%;height:100%;image-rendering:pixelated;&quot;&gt;
+
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;interfaz-consola cuadro-retro-batalla&quot;&gt;
+
+        &lt;div class&#x3D;&quot;caja-logs&quot;&gt;
+
+          &lt;div
+            *ngFor&#x3D;&quot;let log of logsBatalla; let i &#x3D; index&quot;
+            [class.log-reciente]&#x3D;&quot;i &#x3D;&#x3D;&#x3D; 0&quot;&gt;
+
+            &lt;span *ngIf&#x3D;&quot;i &#x3D;&#x3D;&#x3D; 0&quot;&gt;▶ &lt;/span&gt;
+
+            {{ log }}
+
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+        &lt;div
+          class&#x3D;&quot;caja-comandos&quot;
+          *ngIf&#x3D;&quot;
+            subFaseBatalla &#x3D;&#x3D;&#x3D; &#x27;menu&#x27; &amp;&amp;
+            turnoJugador &amp;&amp;
+            !animacionCaptura &amp;&amp;
+            !pokemonCapturadoExitosamente&quot;&gt;
+
+          &lt;button
+            class&#x3D;&quot;btn-gba&quot;
+            (click)&#x3D;&quot;cambiarSubFase(&#x27;ataques&#x27;)&quot;&gt;
+
+            LUCHA
+
+          &lt;/button&gt;
+
+          &lt;button
+            class&#x3D;&quot;btn-gba btn-huir&quot;
+            (click)&#x3D;&quot;intentarHuida()&quot;&gt;
+
+            HUIR
+
+          &lt;/button&gt;
+
+          &lt;button
+            class&#x3D;&quot;btn-gba btn-capturar&quot;
+            style&#x3D;&quot;grid-column: span 2;&quot;
+            (click)&#x3D;&quot;lanzarPokeball()&quot;&gt;
+
+            &lt;img
+              [src]&#x3D;&quot;pokeball&quot;
+              style&#x3D;&quot;width:18px;margin-right:5px;vertical-align:middle;&quot;&gt;
+
+            CAPTURAR
+
+          &lt;/button&gt;
+
+        &lt;/div&gt;
+
+        &lt;div
+          class&#x3D;&quot;caja-comandos&quot;
+          *ngIf&#x3D;&quot;
+            subFaseBatalla &#x3D;&#x3D;&#x3D; &#x27;ataques&#x27; &amp;&amp;
+            turnoJugador &amp;&amp;
+            !animacionCaptura &amp;&amp;
+            !pokemonCapturadoExitosamente&quot;&gt;
+
+          &lt;button
+            class&#x3D;&quot;btn-gba&quot;
+            *ngFor&#x3D;&quot;let ataque of obtenerAtaques(pokemonActivo)&quot;
+            (click)&#x3D;&quot;ejecutarMovimientoAtaque(ataque)&quot;&gt;
+
+            {{ ataque }}
+
+          &lt;/button&gt;
+
+          &lt;button
+            class&#x3D;&quot;btn-gba btn-cancelar&quot;
+            (click)&#x3D;&quot;cambiarSubFase(&#x27;menu&#x27;)&quot;&gt;
+
+            VOLVER
+
+          &lt;/button&gt;
+
+        &lt;/div&gt;
+
+      &lt;/div&gt;
+
+      &lt;div
+        class&#x3D;&quot;mensaje-captura cuadro-retro-pequeno&quot;
+        *ngIf&#x3D;&quot;pokemonCapturadoExitosamente&quot;&gt;
+
+        &lt;p style&#x3D;&quot;margin-top:0;&quot;&gt;
+
+          ¡{{ pokemonSalvaje?.apodo }} fue capturado!
+
+        &lt;/p&gt;
+
+        &lt;button
+          class&#x3D;&quot;btn-gba&quot;
+          (click)&#x3D;&quot;finalizarCombate()&quot;&gt;
+
+          ACEPTAR
+
+        &lt;/button&gt;
+
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+
+  &lt;/ng-container&gt;
+
+  &lt;div
+    class&#x3D;&quot;menu-inicio-gba&quot;
+    *ngIf&#x3D;&quot;menuStartAbierto&quot;&gt;
+
+    &lt;div
+      class&#x3D;&quot;opcion-item&quot;
+      *ngFor&#x3D;&quot;let opcion of opcionesMenu; let i &#x3D; index&quot;
+      [class.seleccionada]&#x3D;&quot;i &#x3D;&#x3D;&#x3D; menuSeleccionado&quot;&gt;
+
+      &lt;span
+        class&#x3D;&quot;flecha-retro&quot;
+        *ngIf&#x3D;&quot;i &#x3D;&#x3D;&#x3D; menuSeleccionado&quot;&gt;
+
+        ▶
+
+      &lt;/span&gt;
+
+      &lt;span class&#x3D;&quot;texto-opcion&quot;&gt;
+
+        {{ opcion }}
+
+      &lt;/span&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="pantalla-gba">  <ng-container *ngIf="faseActual === \'exploracion\'">    <div      class="mundo"      [style.transform]="\'translate(\' + -camaraX + \'px, \' + -camaraY + \'px)\'">      <img src="zona_captura.jpeg" class="imagen-mapa">    </div>    <div      class="personaje"      [style.left.px]="spriteX"      [style.top.px]="spriteY"      [style.background-image]="\'url(\' + spriteActual + \')\'"      [style.background-position]="posicionFondo">    </div>    <div class="d-pad-contenedor">      <div></div>      <button        class="d-pad-boton arriba"        (mousedown)="iniciarMovimientoCelular(\'w\')"        (mouseup)="detenerMovimientoCelular()"        (mouseleave)="detenerMovimientoCelular()">        ▲      </button>      <div></div>      <button        class="d-pad-boton izquierda"        (mousedown)="iniciarMovimientoCelular(\'a\')"        (mouseup)="detenerMovimientoCelular()"        (mouseleave)="detenerMovimientoCelular()">        ◀      </button>      <div></div>      <button        class="d-pad-boton derecha"        (mousedown)="iniciarMovimientoCelular(\'d\')"        (mouseup)="detenerMovimientoCelular()"        (mouseleave)="detenerMovimientoCelular()">        ▶      </button>      <div></div>      <button        class="d-pad-boton abajo"        (mousedown)="iniciarMovimientoCelular(\'s\')"        (mouseup)="detenerMovimientoCelular()"        (mouseleave)="detenerMovimientoCelular()">        ▼      </button>      <div></div>    </div>  </ng-container>  <ng-container *ngIf="faseActual === \'batalla\'">    <div class="arena-combate">      <div        class="info-rival cuadro-retro-pequeno"        *ngIf="pokemonSalvaje">        <div class="nombre-nivel">          {{ pokemonSalvaje.apodo }}          <span>Lv.{{ pokemonSalvaje.nivel }}</span>        </div>        <div class="barra-vida-contenedor">          <div            class="barra-vida-progreso"            [style.width.%]="              (pokemonSalvaje.saludActual /              pokemonSalvaje.saludMaxima) * 100">          </div>        </div>        <div class="hp-texto">          {{ pokemonSalvaje.saludActual }}          /          {{ pokemonSalvaje.saludMaxima }}        </div>      </div>      <div        class="info-jugador cuadro-retro-pequeno"        *ngIf="pokemonActivo">        <div class="nombre-nivel">          {{ pokemonActivo.apodo }}          <span>Lv.{{ pokemonActivo.nivel }}</span>        </div>        <div class="barra-vida-contenedor">          <div            class="barra-vida-progreso"            [style.width.%]="              (pokemonActivo.saludActual /              pokemonActivo.saludMaxima) * 100">          </div>        </div>        <div class="hp-texto">          {{ pokemonActivo.saludActual }}          /          {{ pokemonActivo.saludMaxima }}        </div>      </div>      <div class="flash-captura" *ngIf="animacionCaptura"></div>      <div class="fade-negro" *ngIf="transicionOscura"></div>      <div        class="contenedor-sprite-rival"        style="position:absolute;top:80px;right:100px;width:200px;height:200px;">        <img          *ngIf="pokemonSalvaje"          [class.capturado]="animacionCaptura"          [src]="\'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/\' + pokemonSalvaje?.pokeApiId + \'.png\'"          style="width:100%;height:100%;image-rendering:pixelated;">      </div>      <div class="captura-overlay" *ngIf="animacionCaptura">        <img [src]="pokeball" class="pokeball-captura">      </div>      <div        class="contenedor-sprite-jugador"        style="position:absolute;bottom:130px;left:80px;width:250px;height:250px;">        <img          *ngIf="pokemonActivo"          [src]="\'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/\' + pokemonActivo?.pokeApiId + \'.png\'"          style="width:100%;height:100%;image-rendering:pixelated;">      </div>      <div class="interfaz-consola cuadro-retro-batalla">        <div class="caja-logs">          <div            *ngFor="let log of logsBatalla; let i = index"            [class.log-reciente]="i === 0">            <span *ngIf="i === 0">▶ </span>            {{ log }}          </div>        </div>        <div          class="caja-comandos"          *ngIf="            subFaseBatalla === \'menu\' &&            turnoJugador &&            !animacionCaptura &&            !pokemonCapturadoExitosamente">          <button            class="btn-gba"            (click)="cambiarSubFase(\'ataques\')">            LUCHA          </button>          <button            class="btn-gba btn-huir"            (click)="intentarHuida()">            HUIR          </button>          <button            class="btn-gba btn-capturar"            style="grid-column: span 2;"            (click)="lanzarPokeball()">            <img              [src]="pokeball"              style="width:18px;margin-right:5px;vertical-align:middle;">            CAPTURAR          </button>        </div>        <div          class="caja-comandos"          *ngIf="            subFaseBatalla === \'ataques\' &&            turnoJugador &&            !animacionCaptura &&            !pokemonCapturadoExitosamente">          <button            class="btn-gba"            *ngFor="let ataque of obtenerAtaques(pokemonActivo)"            (click)="ejecutarMovimientoAtaque(ataque)">            {{ ataque }}          </button>          <button            class="btn-gba btn-cancelar"            (click)="cambiarSubFase(\'menu\')">            VOLVER          </button>        </div>      </div>      <div        class="mensaje-captura cuadro-retro-pequeno"        *ngIf="pokemonCapturadoExitosamente">        <p style="margin-top:0;">          ¡{{ pokemonSalvaje?.apodo }} fue capturado!        </p>        <button          class="btn-gba"          (click)="finalizarCombate()">          ACEPTAR        </button>      </div>    </div>  </ng-container>  <div    class="menu-inicio-gba"    *ngIf="menuStartAbierto">    <div      class="opcion-item"      *ngFor="let opcion of opcionesMenu; let i = index"      [class.seleccionada]="i === menuSeleccionado">      <span        class="flecha-retro"        *ngIf="i === menuSeleccionado">        ▶      </span>      <span class="texto-opcion">        {{ opcion }}      </span>    </div>  </div></div></div>'
+    var COMPONENTS = [{'name': 'AdminAtaques', 'selector': 'app-admin-ataques'},{'name': 'AdminEntrenadores', 'selector': 'app-admin-entrenadores'},{'name': 'AdminObjetos', 'selector': 'app-admin-objetos'},{'name': 'AdminPokemon', 'selector': 'app-admin-pokemon'},{'name': 'AdminPokemonDetalle', 'selector': 'app-admin-pokemon-detalle'},{'name': 'App', 'selector': 'app-root'},{'name': 'CajaDialogo', 'selector': 'app-caja-dialogo'},{'name': 'CentroPokemon', 'selector': 'app-centro-pokemon'},{'name': 'CrearCuentaUsuario', 'selector': 'app-crearcuenta-usuario'},{'name': 'Idioma', 'selector': 'app-idioma'},{'name': 'Inicio', 'selector': 'app-inicio'},{'name': 'LoginAdministrador', 'selector': 'app-login-administrador'},{'name': 'LoginUsuario', 'selector': 'app-login-usuario'},{'name': 'MapaPrincipal', 'selector': 'app-mapa-principal'},{'name': 'Pokemon', 'selector': 'app-pokemon'},{'name': 'PokemonDetalle', 'selector': 'app-pokemon-detalle'},{'name': 'ProfesorOakPresentacion', 'selector': 'app-profesor-oak-presentacion'},{'name': 'Tienda', 'selector': 'app-tienda'},{'name': 'ZonaCaptura', 'selector': 'app-zona-captura'},{'name': 'ZonaGimnasio', 'selector': 'app-zona-gimnasio'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'ZonaCaptura'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'ZonaCaptura.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

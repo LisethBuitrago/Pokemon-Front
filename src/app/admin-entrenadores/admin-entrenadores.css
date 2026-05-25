@@ -1,0 +1,329 @@
+.gameboy-screen {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100vw;
+  background-color: #2b74ba;
+  font-family: 'Press Start 2P', cursive;
+  overflow: hidden;
+}
+
+.gameboy-screen::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: url('/fondologinusuario.jpg');
+  background-repeat: repeat;
+  opacity: 0.15;
+}
+
+.cuadro-dialogo {
+  position: relative;
+  background-color: #f3edd3;
+  border: 4px solid #202020;
+  outline: 10px solid #58aed9;
+  padding: 15px;
+  width: 853px;
+  box-shadow: inset 0 0 0 2px #202020;
+  z-index: 10;
+}
+
+.seccion-fuera-extrema-derecha {
+  position: absolute;
+  right: 50px;
+  bottom: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 20;
+}
+
+.btn-exit-retro-final {
+  background: #e2d9b5;
+  border: 3px solid #202020;
+  padding: 10px 15px;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.header-admin-title {
+  text-align: center;
+  font-size: 18px;
+  margin-top: 10px;
+  margin-bottom: 25px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #202020;
+}
+
+.nav-menu-horizontal {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 15px;
+}
+
+.menu-item { font-size: 11px; color: #202020; cursor: pointer; }
+.selector  { margin-right: 8px; color: #2b74ba; }
+.menu-item.active { font-weight: bold; }
+.menu-item.active .selector { color: #d13030; }
+
+.search-container-gba {
+  display: flex;
+  border: 3px solid #202020;
+  margin: 0 40px 10px 40px;
+  background-color: #ffffff;
+}
+
+.search-icon-box { background: white; padding: 8px; border-right: 3px solid #202020; }
+.input-retro     { flex: 1; border: none; padding: 10px; font-family: inherit; outline: none; background: transparent; }
+
+.visor-contenido {
+  height: 260px;
+  overflow-y: auto;
+  background-color: #fbf8eb;
+  border: 6px solid #58aed9;
+  border-radius: 8px;
+  margin: 0 40px;
+}
+
+.pixel-list { list-style: none; padding: 0; margin: 0; }
+
+.pixel-list li {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  border-bottom: 2px solid #eee;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.pixel-list li:hover    { background-color: #f0eacc; }
+.pixel-list li.selected { background-color: #e2d9b5; }
+
+.empty-row  { justify-content: center; color: #888; cursor: default !important; }
+
+.p-id      { width: 60px;  color: #666; font-size: 10px; }
+.p-name    { flex: 1;      font-weight: bold; }
+.type-tag  { font-size: 10px; color: #d13030; margin-right: 15px; }
+.region-tag{ font-size: 10px; color: #2b74ba; }
+
+.msg-estado,
+.msg-error {
+  font-size: 10px;
+  padding: 6px 12px;
+  margin: 4px 40px 8px 40px;
+  border: 2px solid;
+  border-radius: 4px;
+}
+
+.msg-estado { background: #d4edda; border-color: #28a745; color: #155724; }
+.msg-error  { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+
+.loading-retro {
+  text-align: center;
+  font-size: 10px;
+  color: #2b74ba;
+  padding: 8px 0;
+  margin: 0 40px;
+}
+
+.form-titulo {
+  text-align: center;
+  font-size: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #202020;
+  color: #d13030;
+}
+
+.form-retro {
+  margin: 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px dashed #ccc;
+  padding-bottom: 8px;
+}
+
+.form-label {
+  width: 110px;
+  font-size: 10px;
+  color: #333;
+  flex-shrink: 0;
+}
+
+.input-retro-field {
+  flex: 1;
+  border: 2px solid #202020;
+  padding: 7px 10px;
+  font-family: inherit;
+  font-size: 11px;
+  background: #ffffff;
+  outline: none;
+}
+
+.input-retro-field:focus {
+  border-color: #2b74ba;
+  background: #f0f8ff;
+}
+
+.select-retro {
+  cursor: pointer;
+}
+
+.footer-gba-actions-final {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+  padding-bottom: 10px;
+}
+
+.btn-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #e2d9b5;
+  border: 3px solid #202020;
+  padding: 8px 20px;
+  border-radius: 8px;
+}
+
+.btn-action-gba {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 8px;
+  transition: color 0.15s;
+}
+
+.btn-action-gba:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-crear    { color: #1a6e2e; }
+.btn-crear:hover    { color: #28a745; }
+
+.btn-editar   { color: #2b74ba; }
+.btn-editar:hover   { color: #0056b3; }
+
+.btn-eliminar { color: #d13030; }
+.btn-eliminar:hover { color: #a00000; }
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding: 12px;
+}
+
+.trainer-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f3edd3;
+  border: 3px solid #202020;
+  border-radius: 6px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: background 0.1s, box-shadow 0.1s;
+  box-shadow: 2px 2px 0 #202020;
+}
+
+.trainer-card:hover {
+  background: #e8dfc0;
+  box-shadow: 3px 3px 0 #202020;
+}
+
+.trainer-card.selected {
+  background: #d6c98a;
+  border-color: #d13030;
+  box-shadow: 3px 3px 0 #d13030;
+}
+
+.card-avatar {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  background: #2b74ba;
+  color: #f3edd3;
+  border: 2px solid #202020;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-family: 'Press Start 2P', cursive;
+}
+
+.trainer-card.selected .card-avatar {
+  background: #d13030;
+}
+
+.card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-name {
+  font-size: 9px;
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 3px;
+}
+
+.card-correo {
+  font-size: 7px;
+  color: #555;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-rol {
+  font-size: 7px;
+  color: #d13030;
+}
+
+.card-id {
+  font-size: 7px;
+  color: #2b74ba;
+}
+
+.card-check {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font-size: 10px;
+  color: #d13030;
+}
+
+.empty-row {
+  text-align: center;
+  color: #888;
+  font-size: 10px;
+  padding: 40px 20px;
+}

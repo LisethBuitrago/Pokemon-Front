@@ -1,0 +1,120 @@
+<div class="gameboy-screen">
+
+  <div class="seccion-fuera-extrema-derecha">
+    <button class="btn-exit-retro-final" (click)="cerrarSesion()">▶ SALIR</button>
+  </div>
+
+  <div class="cuadro-dialogo">
+
+    <div class="header-admin-title">⚔ GESTIÓN DE ENTRENADORES ⚔</div>
+
+    <nav class="nav-menu-horizontal">
+      <span class="menu-item" (click)="irAPokemon()"><span class="selector">▷</span>POKÉMON</span>
+      <span class="menu-item" (click)="irAAtaques()"><span class="selector">▷</span>ATAQUES</span>
+      <span class="menu-item" (click)="irAObjetos()"><span class="selector">▷</span>OBJETOS</span>
+      <span class="menu-item active" (click)="irAEntrenadores()"><span class="selector">▶</span>ENTRENADORES</span>
+    </nav>
+
+    <div *ngIf="mensajeEstado" class="msg-estado">✔ {{ mensajeEstado }}</div>
+    <div *ngIf="mensajeError"  class="msg-error" >✘ {{ mensajeError }}</div>
+
+    <ng-container *ngIf="modo === 'lista'">
+
+      <div *ngIf="cargando" class="loading-retro">Cargando entrenadores...</div>
+
+      <div class="visor-contenido">
+        <div *ngIf="listaUsuarios.length === 0 && !cargando" class="empty-row">
+          No hay entrenadores registrados.
+        </div>
+
+        <div class="cards-grid">
+          <div
+            *ngFor="let u of listaUsuarios"
+            class="trainer-card"
+            [class.selected]="usuarioSeleccionadoId === u.id"
+            (click)="seleccionarUsuario(u.id)"
+          >
+            <div class="card-avatar">{{ (u.nombre || '?').charAt(0).toUpperCase() }}</div>
+
+            <div class="card-body">
+              <div class="card-name">{{ u.nombre }}</div>
+              <div class="card-correo">{{ u.correo }}</div>
+              <div class="card-meta">
+                <span class="card-rol">{{ u.rol || 'USUARIO' }}</span>
+                <span class="card-id">#{{ u.id }}</span>
+              </div>
+            </div>
+
+            <div *ngIf="usuarioSeleccionadoId === u.id" class="card-check">✔</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-gba-actions-final">
+        <div class="btn-wrap">
+          <button class="btn-action-gba btn-crear"    (click)="abrirCrear()">＋ NUEVO</button>
+          <button class="btn-action-gba btn-editar"   (click)="abrirEditar()">✏ EDITAR</button>
+          <button class="btn-action-gba btn-eliminar" (click)="eliminarSeleccionado()">✖ ELIMINAR</button>
+        </div>
+      </div>
+
+    </ng-container>
+
+    <ng-container *ngIf="modo === 'crear' || modo === 'editar'">
+
+      <div class="form-titulo">
+        {{ modo === 'crear' ? '▶ REGISTRAR NUEVO ENTRENADOR' : '▶ EDITAR ENTRENADOR #' + form.id }}
+      </div>
+
+      <div class="form-retro">
+
+        <div class="form-row">
+          <label class="form-label">NOMBRE</label>
+          <input class="input-retro-field" type="text"     [(ngModel)]="form.nombre"    placeholder="Nombre de entrenador" maxlength="50" />
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">CORREO</label>
+          <input class="input-retro-field" type="email"    [(ngModel)]="form.correo"    placeholder="correo@ejemplo.com"   maxlength="100" />
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">{{ modo === 'editar' ? 'NUEVA CLAVE' : 'CONTRASEÑA' }}</label>
+          <input class="input-retro-field" type="password" [(ngModel)]="form.contrasenia"
+                 [placeholder]="modo === 'editar' ? 'Vacío = sin cambio' : 'Mínimo 8 caracteres'" maxlength="80" />
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">IDIOMA</label>
+          <select class="input-retro-field select-retro" [(ngModel)]="form.idiomaPreferido">
+            <option value="ES">Español</option>
+            <option value="EN">Inglés</option>
+            <option value="PT">Portugués</option>
+            <option value="FR">Francés</option>
+            <option value="DE">Alemán</option>
+            <option value="JA">Japonés</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">DINERO</label>
+          <input class="input-retro-field" type="number" [(ngModel)]="form.dinero" min="0" placeholder="0" />
+        </div>
+
+      </div>
+
+      <div class="footer-gba-actions-final">
+        <div class="btn-wrap">
+          <button class="btn-action-gba btn-crear"
+                  (click)="modo === 'crear' ? confirmarCrear() : confirmarEditar()"
+                  [disabled]="cargando">
+            {{ cargando ? 'Guardando...' : '✔ CONFIRMAR' }}
+          </button>
+          <button class="btn-action-gba btn-eliminar" (click)="cancelar()">✖ CANCELAR</button>
+        </div>
+      </div>
+
+    </ng-container>
+
+  </div>
+</div>

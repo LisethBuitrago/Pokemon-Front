@@ -1,0 +1,1757 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>pokemon-front documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">pokemon-front documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  CrearCuentaUsuario</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/crearcuenta-usuario/crearcuenta-usuario.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Componente encargado de gestionar la creación de cuentas de usuario.
+Permite registrar entrenadores, validar información ingresada,
+enviar códigos de verificación y registrar usuarios en el sistema.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.io/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-crearcuenta-usuario</code></td>
+            </tr>
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./crearcuenta-usuario.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./crearcuenta-usuario.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#authService" >authService</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#cd" >cd</a>
+                            </li>
+                            <li>
+                                <a href="#codigoCorrectoDelBack" >codigoCorrectoDelBack</a>
+                            </li>
+                            <li>
+                                <a href="#codigoIngresado" >codigoIngresado</a>
+                            </li>
+                            <li>
+                                <a href="#contrasenia" >contrasenia</a>
+                            </li>
+                            <li>
+                                <a href="#correo" >correo</a>
+                            </li>
+                            <li>
+                                <a href="#correoIcono" >correoIcono</a>
+                            </li>
+                            <li>
+                                <a href="#esperandoCodigo" >esperandoCodigo</a>
+                            </li>
+                            <li>
+                                <a href="#key" >key</a>
+                            </li>
+                            <li>
+                                <a href="#modalError" >modalError</a>
+                            </li>
+                            <li>
+                                <a href="#nombre" >nombre</a>
+                            </li>
+                            <li>
+                                <a href="#pokeball" >pokeball</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#router" >router</a>
+                            </li>
+                            <li>
+                                <a href="#textos" >textos</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#usuarioService" >usuarioService</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#cerrarModal" >cerrarModal</a>
+                            </li>
+                            <li>
+                                <a href="#mostrarError" >mostrarError</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#seleccionarOpcion" >seleccionarOpcion</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#validarContrasenia" >validarContrasenia</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#validarCorreo" >validarCorreo</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#validarNombre" >validarNombre</a>
+                            </li>
+                            <li>
+                                <a href="#verificarCodigo" >verificarCodigo</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cerrarModal"></a>
+                    <span class="name">
+                        <span ><b>cerrarModal</b></span>
+                        <a href="#cerrarModal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cerrarModal()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="85"
+                                    class="link-to-prism">src/app/crearcuenta-usuario/crearcuenta-usuario.ts:85</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Cierra la ventana modal de error.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="mostrarError"></a>
+                    <span class="name">
+                        <span ><b>mostrarError</b></span>
+                        <a href="#mostrarError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>mostrarError(mensaje: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="78"
+                                    class="link-to-prism">src/app/crearcuenta-usuario/crearcuenta-usuario.ts:78</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Muestra un mensaje de error dentro del modal.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>mensaje</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Mensaje que será mostrado.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="53"
+                                    class="link-to-prism">src/app/crearcuenta-usuario/crearcuenta-usuario.ts:53</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Inicializa el componente y realiza la traducción
+de los textos según el idioma seleccionado.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="seleccionarOpcion"></a>
+                    <span class="name">
+                        <span ><b>seleccionarOpcion</b></span>
+                        <a href="#seleccionarOpcion"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>seleccionarOpcion(opcion: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="152"
+                                    class="link-to-prism">src/app/crearcuenta-usuario/crearcuenta-usuario.ts:152</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Procesa las opciones seleccionadas por el usuario.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>opcion</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Opción seleccionada.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="validarContrasenia"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>validarContrasenia</b></span>
+                        <a href="#validarContrasenia"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>validarContrasenia(contrasenia: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="132"
+                                    class="link-to-prism">src/app/crearcuenta-usuario/crearcuenta-usuario.ts:132</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Valida la contraseña ingresada.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>contrasenia</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Contraseña a validar.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>string | null</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Mensaje de error o null si es válida.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="validarCorreo"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>validarCorreo</b></span>
+                        <a href="#validarCorreo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>validarCorreo(correo: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="116"
+                                    class="link-to-prism">src/app/crearcuenta-usuario/crearcuenta-usuario.ts:116</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Valida el correo electrónico ingresado.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>correo</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Correo a validar.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>string | null</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Mensaje de error o null si es válido.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="validarNombre"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>validarNombre</b></span>
+                        <a href="#validarNombre"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>validarNombre(nombre: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="94"
+                                    class="link-to-prism">src/app/crearcuenta-usuario/crearcuenta-usuario.ts:94</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Valida el nombre ingresado por el usuario.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>nombre</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Nombre a validar.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>string | null</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Mensaje de error o null si es válido.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="verificarCodigo"></a>
+                    <span class="name">
+                        <span ><b>verificarCodigo</b></span>
+                        <a href="#verificarCodigo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>verificarCodigo()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="197"
+                                    class="link-to-prism">src/app/crearcuenta-usuario/crearcuenta-usuario.ts:197</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Verifica el código ingresado por el usuario
+y registra la cuenta si es correcto.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="authService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>authService</b></span>
+                        <a href="#authService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(AuthService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/crearcuenta-usuario/crearcuenta-usuario.ts:18</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cd"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>cd</b></span>
+                        <a href="#cd"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(ChangeDetectorRef)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/crearcuenta-usuario/crearcuenta-usuario.ts:20</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="codigoCorrectoDelBack"></a>
+                    <span class="name">
+                        <span ><b>codigoCorrectoDelBack</b></span>
+                        <a href="#codigoCorrectoDelBack"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/crearcuenta-usuario/crearcuenta-usuario.ts:31</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="codigoIngresado"></a>
+                    <span class="name">
+                        <span ><b>codigoIngresado</b></span>
+                        <a href="#codigoIngresado"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/crearcuenta-usuario/crearcuenta-usuario.ts:32</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="contrasenia"></a>
+                    <span class="name">
+                        <span ><b>contrasenia</b></span>
+                        <a href="#contrasenia"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/crearcuenta-usuario/crearcuenta-usuario.ts:28</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="correo"></a>
+                    <span class="name">
+                        <span ><b>correo</b></span>
+                        <a href="#correo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/crearcuenta-usuario/crearcuenta-usuario.ts:27</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="correoIcono"></a>
+                    <span class="name">
+                        <span ><b>correoIcono</b></span>
+                        <a href="#correoIcono"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;https://static.vecteezy.com/system/resources/previews/072/539/271/non_2x/pixel-art-mail-email-envelope-icon-illustration-free-png.png&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/crearcuenta-usuario/crearcuenta-usuario.ts:23</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="esperandoCodigo"></a>
+                    <span class="name">
+                        <span ><b>esperandoCodigo</b></span>
+                        <a href="#esperandoCodigo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/crearcuenta-usuario/crearcuenta-usuario.ts:30</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="key"></a>
+                    <span class="name">
+                        <span ><b>key</b></span>
+                        <a href="#key"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;https://img.magnific.com/vector-premium/elemento-juego-key-pixel-art-clave-pixel-juego_158677-595.jpg&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/crearcuenta-usuario/crearcuenta-usuario.ts:24</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="modalError"></a>
+                    <span class="name">
+                        <span ><b>modalError</b></span>
+                        <a href="#modalError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+    visible: false,
+    titulo: &#x27;¡ERROR!&#x27;,
+    mensaje: &#x27;&#x27;,
+  }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/crearcuenta-usuario/crearcuenta-usuario.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="nombre"></a>
+                    <span class="name">
+                        <span ><b>nombre</b></span>
+                        <a href="#nombre"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/crearcuenta-usuario/crearcuenta-usuario.ts:26</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="pokeball"></a>
+                    <span class="name">
+                        <span ><b>pokeball</b></span>
+                        <a href="#pokeball"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;https://art.pixilart.com/60a7c101219ee5f.png&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/crearcuenta-usuario/crearcuenta-usuario.ts:22</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="router"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>router</b></span>
+                        <a href="#router"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Router)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/crearcuenta-usuario/crearcuenta-usuario.ts:17</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="textos"></a>
+                    <span class="name">
+                        <span ><b>textos</b></span>
+                        <a href="#textos"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+    titulo: &#x27;CREAR CUENTA&#x27;,
+    usuario: &#x27;USUARIO&#x27;,
+    correoLabel: &#x27;CORREO&#x27;,
+    contraseniaLabel: &#x27;CONTRASEÑA&#x27;,
+    registrar: &#x27;REGISTRAR&#x27;,
+    verificar: &#x27;VERIFICAR CÓDIGO&#x27;,
+    ingresaCodigo: &#x27;CÓDIGO DE CORREO&#x27;,
+  }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/crearcuenta-usuario/crearcuenta-usuario.ts:40</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="usuarioService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>usuarioService</b></span>
+                        <a href="#usuarioService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(UsuarioService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/crearcuenta-usuario/crearcuenta-usuario.ts:19</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, inject, OnInit, ChangeDetectorRef } from &#x27;@angular/core&#x27;;
+import { Router } from &#x27;@angular/router&#x27;;
+import { AuthService } from &#x27;../services/auth.service&#x27;;
+import { UsuarioService } from &#x27;../services/usuario.service&#x27;;
+/**
+ * Componente encargado de gestionar la creación de cuentas de usuario.
+ * Permite registrar entrenadores, validar información ingresada,
+ * enviar códigos de verificación y registrar usuarios en el sistema.
+ */
+@Component({
+  selector: &#x27;app-crearcuenta-usuario&#x27;,
+  standalone: false,
+  templateUrl: &#x27;./crearcuenta-usuario.html&#x27;,
+  styleUrl: &#x27;./crearcuenta-usuario.css&#x27;,
+})
+export class CrearCuentaUsuario implements OnInit {
+  private router &#x3D; inject(Router);
+  private authService &#x3D; inject(AuthService);
+  private usuarioService &#x3D; inject(UsuarioService);
+  private cd &#x3D; inject(ChangeDetectorRef);
+
+  pokeball: string &#x3D; &#x27;https://art.pixilart.com/60a7c101219ee5f.png&#x27;;
+  correoIcono: string &#x3D; &#x27;https://static.vecteezy.com/system/resources/previews/072/539/271/non_2x/pixel-art-mail-email-envelope-icon-illustration-free-png.png&#x27;;
+  key: string &#x3D; &#x27;https://img.magnific.com/vector-premium/elemento-juego-key-pixel-art-clave-pixel-juego_158677-595.jpg&#x27;;
+
+  nombre: string &#x3D; &#x27;&#x27;;
+  correo: string &#x3D; &#x27;&#x27;;
+  contrasenia: string &#x3D; &#x27;&#x27;;
+
+  esperandoCodigo: boolean &#x3D; false;
+  codigoCorrectoDelBack: string &#x3D; &#x27;&#x27;;
+  codigoIngresado: string &#x3D; &#x27;&#x27;;
+
+  modalError &#x3D; {
+    visible: false,
+    titulo: &#x27;¡ERROR!&#x27;,
+    mensaje: &#x27;&#x27;,
+  };
+
+  textos &#x3D; {
+    titulo: &#x27;CREAR CUENTA&#x27;,
+    usuario: &#x27;USUARIO&#x27;,
+    correoLabel: &#x27;CORREO&#x27;,
+    contraseniaLabel: &#x27;CONTRASEÑA&#x27;,
+    registrar: &#x27;REGISTRAR&#x27;,
+    verificar: &#x27;VERIFICAR CÓDIGO&#x27;,
+    ingresaCodigo: &#x27;CÓDIGO DE CORREO&#x27;,
+  };
+  /**
+   * Inicializa el componente y realiza la traducción
+   * de los textos según el idioma seleccionado.
+   */
+  ngOnInit() {
+    const idioma &#x3D; localStorage.getItem(&#x27;idiomaTemporal&#x27;) || &#x27;es&#x27;;
+    if (idioma !&#x3D;&#x3D; &#x27;es&#x27;) {
+      const cadena &#x3D; &#x60;${this.textos.titulo}|${this.textos.usuario}|${this.textos.correoLabel}|${this.textos.contraseniaLabel}|${this.textos.registrar}|${this.textos.verificar}|${this.textos.ingresaCodigo}&#x60;;
+      this.usuarioService.traducirTexto(cadena, idioma).subscribe({
+        next: (res) &#x3D;&gt; {
+          const partes &#x3D; res.split(&#x27;|&#x27;);
+          this.textos.titulo &#x3D; partes[0]?.trim() || this.textos.titulo;
+          this.textos.usuario &#x3D; partes[1]?.trim() || this.textos.usuario;
+          this.textos.correoLabel &#x3D; partes[2]?.trim() || this.textos.correoLabel;
+          this.textos.contraseniaLabel &#x3D; partes[3]?.trim() || this.textos.contraseniaLabel;
+          this.textos.registrar &#x3D; partes[4]?.trim() || this.textos.registrar;
+          this.textos.verificar &#x3D; partes[5]?.trim() || this.textos.verificar;
+          this.textos.ingresaCodigo &#x3D; partes[6]?.trim() || this.textos.ingresaCodigo;
+          this.cd.detectChanges();
+        },
+        error: (err) &#x3D;&gt; console.error(&#x27;Error al traducir:&#x27;, err),
+      });
+    }
+  }
+  /**
+   * Muestra un mensaje de error dentro del modal.
+   *
+   * @param mensaje Mensaje que será mostrado.
+   */
+  mostrarError(mensaje: string): void {
+    this.modalError.mensaje &#x3D; mensaje;
+    this.modalError.visible &#x3D; true;
+  }
+  /**
+   * Cierra la ventana modal de error.
+   */
+  cerrarModal(): void {
+    this.modalError.visible &#x3D; false;
+  }
+  /**
+   * Valida el nombre ingresado por el usuario.
+   *
+   * @param nombre Nombre a validar.
+   * @returns Mensaje de error o null si es válido.
+   */
+  private validarNombre(nombre: string): string | null {
+    if (!nombre || nombre.trim().length &#x3D;&#x3D;&#x3D; 0) {
+      return &#x27;El nombre no puede estar vacío&#x27;;
+    }
+    if (nombre.includes(&#x27;  &#x27;)) {
+      return &#x27;El nombre no puede contener espacios dobles&#x27;;
+    }
+    if (!/^[A-Za-zÁÉÍÓÚáéíóúÑñ ]+$/.test(nombre)) {
+      return &#x27;El nombre solo debe contener letras y espacios&#x27;;
+    }
+    const palabras &#x3D; nombre.trim().split(/\s+/);
+    if (palabras.length &lt; 1 || palabras.length &gt; 2) {
+      return &#x27;El nombre debe tener mínimo una palabra y máximo dos&#x27;;
+    }
+    return null;
+  }
+  /**
+   * Valida el correo electrónico ingresado.
+   *
+   * @param correo Correo a validar.
+   * @returns Mensaje de error o null si es válido.
+   */
+  private validarCorreo(correo: string): string | null {
+    if (!correo || correo.trim().length &#x3D;&#x3D;&#x3D; 0) {
+      return &#x27;El correo no puede estar vacío&#x27;;
+    }
+    const pattern &#x3D; /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,6}$/;
+    if (!pattern.test(correo)) {
+      return &#x27;El correo ingresado no es válido. Verifica el formato (ejemplo: usuario@dominio.com)&#x27;;
+    }
+    return null;
+  }
+  /**
+   * Valida la contraseña ingresada.
+   *
+   * @param contrasenia Contraseña a validar.
+   * @returns Mensaje de error o null si es válida.
+   */
+  private validarContrasenia(contrasenia: string): string | null {
+    if (!contrasenia || contrasenia.length &#x3D;&#x3D;&#x3D; 0) {
+      return &#x27;La contraseña no puede estar vacía&#x27;;
+    }
+    if (contrasenia.includes(&#x27; &#x27;)) {
+      return &#x27;La contraseña no debe contener espacios&#x27;;
+    }
+    if (contrasenia.length &lt; 8) {
+      return &#x27;La contraseña debe tener al menos 8 caracteres&#x27;;
+    }
+    if (!/^(?&#x3D;.*[A-Z])(?&#x3D;.*[0-9]).+$/.test(contrasenia)) {
+      return &#x27;La contraseña debe contener al menos una mayúscula y un número&#x27;;
+    }
+    return null;
+  }
+  /**
+   * Procesa las opciones seleccionadas por el usuario.
+   *
+   * @param opcion Opción seleccionada.
+   */
+  seleccionarOpcion(opcion: string) {
+    const audioBoton &#x3D; new Audio(&#x27;botones.mp3&#x27;);
+    audioBoton.play().catch(() &#x3D;&gt; {});
+
+    if (opcion &#x3D;&#x3D;&#x3D; &#x27;registrar&#x27;) {
+
+      const errorNombre &#x3D; this.validarNombre(this.nombre);
+      if (errorNombre) {
+        this.mostrarError(errorNombre);
+        return;
+      }
+
+      const errorCorreo &#x3D; this.validarCorreo(this.correo);
+      if (errorCorreo) {
+        this.mostrarError(errorCorreo);
+        return;
+      }
+
+      const errorContrasenia &#x3D; this.validarContrasenia(this.contrasenia);
+      if (errorContrasenia) {
+        this.mostrarError(errorContrasenia);
+        return;
+      }
+
+      this.authService.solicitarCodigo(this.correo, this.nombre).subscribe({
+        next: (codigoRecibido) &#x3D;&gt; {
+          this.codigoCorrectoDelBack &#x3D; codigoRecibido;
+          this.esperandoCodigo &#x3D; true;
+          this.cd.detectChanges();
+          this.mostrarError(&#x27;¡Te hemos enviado un código a tu correo! Revísalo.&#x27;);
+          this.modalError.titulo &#x3D; &#x27;¡LISTO!&#x27;;
+        },
+        error: () &#x3D;&gt; {
+          this.mostrarError(&#x27;Hubo un error al enviar el correo. Revisa que esté bien escrito.&#x27;);
+        },
+      });
+
+    } else if (opcion &#x3D;&#x3D;&#x3D; &#x27;login&#x27;) {
+      this.router.navigate([&#x27;/login-usuario&#x27;]);
+    }
+  }
+  /**
+   * Verifica el código ingresado por el usuario
+   * y registra la cuenta si es correcto.
+   */
+  verificarCodigo() {
+    const audioBoton &#x3D; new Audio(&#x27;botones.mp3&#x27;);
+    audioBoton.play().catch(() &#x3D;&gt; {});
+
+    if (this.codigoIngresado.trim() &#x3D;&#x3D;&#x3D; this.codigoCorrectoDelBack.trim()) {
+      const idiomaSeleccionado &#x3D; localStorage.getItem(&#x27;idiomaTemporal&#x27;) || &#x27;es&#x27;;
+      const payload &#x3D; {
+        nombre: this.nombre,
+        correo: this.correo,
+        contrasenia: this.contrasenia,
+        rol: &#x27;USUARIO&#x27;,
+        idiomaPreferido: idiomaSeleccionado,
+        dinero: 3000,
+      };
+
+      this.authService.registrarUsuario(payload).subscribe({
+        next: () &#x3D;&gt; {
+          this.modalError.titulo &#x3D; &#x27;¡LISTO!&#x27;;
+          this.mostrarError(&#x27;¡Registro exitoso! Cuenta creada en el sistema.&#x27;);
+          setTimeout(() &#x3D;&gt; this.router.navigate([&#x27;/login-usuario&#x27;]), 2000);
+        },
+        error: (err) &#x3D;&gt; {
+          console.error(err);
+          if (err.status &#x3D;&#x3D;&#x3D; 409) {
+            this.mostrarError(&#x27;Ese nombre de entrenador ya está en uso.&#x27;);
+            this.esperandoCodigo &#x3D; false;
+            this.cd.detectChanges();
+          } else {
+            this.mostrarError(&#x27;No se pudo completar el registro. Intenta de nuevo.&#x27;);
+          }
+        },
+      });
+    } else {
+      this.mostrarError(&#x27;Código incorrecto. Por favor, verifica el correo.&#x27;);
+    }
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;gameboy-screen&quot;&gt;
+  &lt;div class&#x3D;&quot;cuadro-dialogo login-box&quot;&gt;
+    &lt;h2 class&#x3D;&quot;titulo-pokemon&quot;&gt;{{ textos.titulo }}&lt;/h2&gt;
+
+    &lt;div class&#x3D;&quot;formulario&quot; *ngIf&#x3D;&quot;!esperandoCodigo&quot;&gt;
+      &lt;div class&#x3D;&quot;fila-formulario&quot;&gt;
+        &lt;div class&#x3D;&quot;etiqueta-con-icono&quot;&gt;
+          &lt;img [src]&#x3D;&quot;pokeball&quot; alt&#x3D;&quot;pokeball&quot; class&#x3D;&quot;icono-gba&quot;&gt;
+          &lt;label&gt;{{ textos.usuario }}&lt;/label&gt;
+        &lt;/div&gt;
+        &lt;input type&#x3D;&quot;text&quot; [(ngModel)]&#x3D;&quot;nombre&quot; name&#x3D;&quot;nombre&quot; class&#x3D;&quot;input-gba&quot; placeholder&#x3D;&quot;Tu nombre&quot;&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;fila-formulario&quot;&gt;
+        &lt;div class&#x3D;&quot;etiqueta-con-icono&quot;&gt;
+          &lt;img [src]&#x3D;&quot;correoIcono&quot; alt&#x3D;&quot;correo&quot; class&#x3D;&quot;icono-gba&quot;&gt;
+          &lt;label&gt;{{ textos.correoLabel }}&lt;/label&gt;
+        &lt;/div&gt;
+        &lt;input type&#x3D;&quot;email&quot; [(ngModel)]&#x3D;&quot;correo&quot; name&#x3D;&quot;correo&quot; class&#x3D;&quot;input-gba&quot; placeholder&#x3D;&quot;tu@email.com&quot;&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;fila-formulario&quot;&gt;
+        &lt;div class&#x3D;&quot;etiqueta-con-icono-key&quot;&gt;
+          &lt;img [src]&#x3D;&quot;key&quot; alt&#x3D;&quot;llave&quot; class&#x3D;&quot;icono-key&quot;&gt;
+          &lt;label&gt;{{ textos.contraseniaLabel }}&lt;/label&gt;
+        &lt;/div&gt;
+        &lt;input type&#x3D;&quot;password&quot; [(ngModel)]&#x3D;&quot;contrasenia&quot; name&#x3D;&quot;contrasenia&quot; class&#x3D;&quot;input-gba&quot; placeholder&#x3D;&quot;******&quot;&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;contenedor-entrar&quot;&gt;
+        &lt;button class&#x3D;&quot;btn-gba&quot; (click)&#x3D;&quot;seleccionarOpcion(&#x27;registrar&#x27;)&quot;&gt;
+          &lt;span class&#x3D;&quot;flecha&quot;&gt;▶&lt;/span&gt; {{ textos.registrar }}
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;formulario&quot; *ngIf&#x3D;&quot;esperandoCodigo&quot;&gt;
+      &lt;div class&#x3D;&quot;fila-formulario&quot;
+           style&#x3D;&quot;display: flex; flex-direction: column; align-items: center; gap: 15px; margin-top: 20px;&quot;&gt;
+        &lt;label style&#x3D;&quot;font-size: 12px; text-align: center; line-height: 1.5; color: white;&quot;&gt;Hemos enviado un código
+          a:&lt;br&gt; {{ correo }}&lt;/label&gt;
+
+        &lt;div class&#x3D;&quot;etiqueta-con-icono-key&quot; style&#x3D;&quot;margin-top: 10px;&quot;&gt;
+          &lt;img [src]&#x3D;&quot;key&quot; alt&#x3D;&quot;llave&quot; class&#x3D;&quot;icono-key&quot;&gt;
+          &lt;label&gt;{{ textos.ingresaCodigo }}&lt;/label&gt;
+        &lt;/div&gt;
+        &lt;input type&#x3D;&quot;text&quot; [(ngModel)]&#x3D;&quot;codigoIngresado&quot; name&#x3D;&quot;codigoIngresado&quot; class&#x3D;&quot;input-gba&quot; placeholder&#x3D;&quot;Ej: 1234&quot;
+               style&#x3D;&quot;text-align: center; font-size: 20px; letter-spacing: 5px;&quot;&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;contenedor-entrar&quot;&gt;
+        &lt;button class&#x3D;&quot;btn-gba&quot; (click)&#x3D;&quot;verificarCodigo()&quot;&gt;
+          &lt;span class&#x3D;&quot;flecha&quot;&gt;▶&lt;/span&gt; {{ textos.verificar }}
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;cuadro-dialogo registro-box&quot;&gt;
+    &lt;p&gt;¿Ya tienes una cuenta?&lt;/p&gt;
+    &lt;button class&#x3D;&quot;btn-texto&quot; (click)&#x3D;&quot;seleccionarOpcion(&#x27;login&#x27;)&quot;&gt;
+      &lt;span class&#x3D;&quot;flecha&quot;&gt;▶&lt;/span&gt; INICIAR SESION
+    &lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Modal de error --&gt;
+  &lt;div class&#x3D;&quot;modal-overlay&quot; *ngIf&#x3D;&quot;modalError.visible&quot; (click)&#x3D;&quot;cerrarModal()&quot;&gt;
+    &lt;div class&#x3D;&quot;cuadro-dialogo modal-error&quot; (click)&#x3D;&quot;$event.stopPropagation()&quot;&gt;
+      &lt;h2 class&#x3D;&quot;titulo-pokemon&quot;&gt;{{ modalError.titulo }}&lt;/h2&gt;
+      &lt;p class&#x3D;&quot;modal-mensaje&quot;&gt;{{ modalError.mensaje }}&lt;/p&gt;
+      &lt;div class&#x3D;&quot;contenedor-entrar&quot;&gt;
+        &lt;button class&#x3D;&quot;btn-gba&quot; (click)&#x3D;&quot;cerrarModal()&quot;&gt;
+          &lt;span class&#x3D;&quot;flecha&quot;&gt;▶&lt;/span&gt; ACEPTAR
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="gameboy-screen">  <div class="cuadro-dialogo login-box">    <h2 class="titulo-pokemon">{{ textos.titulo }}</h2>    <div class="formulario" *ngIf="!esperandoCodigo">      <div class="fila-formulario">        <div class="etiqueta-con-icono">          <img [src]="pokeball" alt="pokeball" class="icono-gba">          <label>{{ textos.usuario }}</label>        </div>        <input type="text" [(ngModel)]="nombre" name="nombre" class="input-gba" placeholder="Tu nombre">      </div>      <div class="fila-formulario">        <div class="etiqueta-con-icono">          <img [src]="correoIcono" alt="correo" class="icono-gba">          <label>{{ textos.correoLabel }}</label>        </div>        <input type="email" [(ngModel)]="correo" name="correo" class="input-gba" placeholder="tu@email.com">      </div>      <div class="fila-formulario">        <div class="etiqueta-con-icono-key">          <img [src]="key" alt="llave" class="icono-key">          <label>{{ textos.contraseniaLabel }}</label>        </div>        <input type="password" [(ngModel)]="contrasenia" name="contrasenia" class="input-gba" placeholder="******">      </div>      <div class="contenedor-entrar">        <button class="btn-gba" (click)="seleccionarOpcion(\'registrar\')">          <span class="flecha">▶</span> {{ textos.registrar }}        </button>      </div>    </div>    <div class="formulario" *ngIf="esperandoCodigo">      <div class="fila-formulario"           style="display: flex; flex-direction: column; align-items: center; gap: 15px; margin-top: 20px;">        <label style="font-size: 12px; text-align: center; line-height: 1.5; color: white;">Hemos enviado un código          a:<br> {{ correo }}</label>        <div class="etiqueta-con-icono-key" style="margin-top: 10px;">          <img [src]="key" alt="llave" class="icono-key">          <label>{{ textos.ingresaCodigo }}</label>        </div>        <input type="text" [(ngModel)]="codigoIngresado" name="codigoIngresado" class="input-gba" placeholder="Ej: 1234"               style="text-align: center; font-size: 20px; letter-spacing: 5px;">      </div>      <div class="contenedor-entrar">        <button class="btn-gba" (click)="verificarCodigo()">          <span class="flecha">▶</span> {{ textos.verificar }}        </button>      </div>    </div>  </div>  <div class="cuadro-dialogo registro-box">    <p>¿Ya tienes una cuenta?</p>    <button class="btn-texto" (click)="seleccionarOpcion(\'login\')">      <span class="flecha">▶</span> INICIAR SESION    </button>  </div>  <!-- Modal de error -->  <div class="modal-overlay" *ngIf="modalError.visible" (click)="cerrarModal()">    <div class="cuadro-dialogo modal-error" (click)="$event.stopPropagation()">      <h2 class="titulo-pokemon">{{ modalError.titulo }}</h2>      <p class="modal-mensaje">{{ modalError.mensaje }}</p>      <div class="contenedor-entrar">        <button class="btn-gba" (click)="cerrarModal()">          <span class="flecha">▶</span> ACEPTAR        </button>      </div>    </div>  </div></div></div>'
+    var COMPONENTS = [{'name': 'AdminAtaques', 'selector': 'app-admin-ataques'},{'name': 'AdminEntrenadores', 'selector': 'app-admin-entrenadores'},{'name': 'AdminObjetos', 'selector': 'app-admin-objetos'},{'name': 'AdminPokemon', 'selector': 'app-admin-pokemon'},{'name': 'AdminPokemonDetalle', 'selector': 'app-admin-pokemon-detalle'},{'name': 'App', 'selector': 'app-root'},{'name': 'CajaDialogo', 'selector': 'app-caja-dialogo'},{'name': 'CentroPokemon', 'selector': 'app-centro-pokemon'},{'name': 'CrearCuentaUsuario', 'selector': 'app-crearcuenta-usuario'},{'name': 'Idioma', 'selector': 'app-idioma'},{'name': 'Inicio', 'selector': 'app-inicio'},{'name': 'LoginAdministrador', 'selector': 'app-login-administrador'},{'name': 'LoginUsuario', 'selector': 'app-login-usuario'},{'name': 'MapaPrincipal', 'selector': 'app-mapa-principal'},{'name': 'Pokemon', 'selector': 'app-pokemon'},{'name': 'PokemonDetalle', 'selector': 'app-pokemon-detalle'},{'name': 'ProfesorOakPresentacion', 'selector': 'app-profesor-oak-presentacion'},{'name': 'Tienda', 'selector': 'app-tienda'},{'name': 'ZonaCaptura', 'selector': 'app-zona-captura'},{'name': 'ZonaGimnasio', 'selector': 'app-zona-gimnasio'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'CrearCuentaUsuario'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'CrearCuentaUsuario.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

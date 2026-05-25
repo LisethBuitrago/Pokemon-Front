@@ -1,0 +1,1856 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>pokemon-front documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">pokemon-front documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  AdminEntrenadores</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/admin-entrenadores/admin-entrenadores.ts</code>
+</p>
+
+
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.io/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-admin-entrenadores</code></td>
+            </tr>
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./admin-entrenadores.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./admin-entrenadores.css</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#cargando" >cargando</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#cdr" >cdr</a>
+                            </li>
+                            <li>
+                                <a href="#form" >form</a>
+                            </li>
+                            <li>
+                                <a href="#listaUsuarios" >listaUsuarios</a>
+                            </li>
+                            <li>
+                                <a href="#mensajeError" >mensajeError</a>
+                            </li>
+                            <li>
+                                <a href="#mensajeEstado" >mensajeEstado</a>
+                            </li>
+                            <li>
+                                <a href="#modo" >modo</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#router" >router</a>
+                            </li>
+                            <li>
+                                <a href="#usuarioSeleccionadoId" >usuarioSeleccionadoId</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#usuarioService" >usuarioService</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#abrirCrear" >abrirCrear</a>
+                            </li>
+                            <li>
+                                <a href="#abrirEditar" >abrirEditar</a>
+                            </li>
+                            <li>
+                                <a href="#cancelar" >cancelar</a>
+                            </li>
+                            <li>
+                                <a href="#cargarUsuarios" >cargarUsuarios</a>
+                            </li>
+                            <li>
+                                <a href="#cerrarSesion" >cerrarSesion</a>
+                            </li>
+                            <li>
+                                <a href="#confirmarCrear" >confirmarCrear</a>
+                            </li>
+                            <li>
+                                <a href="#confirmarEditar" >confirmarEditar</a>
+                            </li>
+                            <li>
+                                <a href="#eliminarSeleccionado" >eliminarSeleccionado</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#formVacio" >formVacio</a>
+                            </li>
+                            <li>
+                                <a href="#irAAtaques" >irAAtaques</a>
+                            </li>
+                            <li>
+                                <a href="#irAEntrenadores" >irAEntrenadores</a>
+                            </li>
+                            <li>
+                                <a href="#irAObjetos" >irAObjetos</a>
+                            </li>
+                            <li>
+                                <a href="#irAPokemon" >irAPokemon</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#limpiarMensajes" >limpiarMensajes</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#seleccionarUsuario" >seleccionarUsuario</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#validarForm" >validarForm</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Accessors</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#usuarioSeleccionado" >usuarioSeleccionado</a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+        </tbody>
+    </table>
+</section>
+
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="abrirCrear"></a>
+                    <span class="name">
+                        <span ><b>abrirCrear</b></span>
+                        <a href="#abrirCrear"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>abrirCrear()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="89"
+                                    class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:89</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="abrirEditar"></a>
+                    <span class="name">
+                        <span ><b>abrirEditar</b></span>
+                        <a href="#abrirEditar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>abrirEditar()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="120"
+                                    class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:120</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cancelar"></a>
+                    <span class="name">
+                        <span ><b>cancelar</b></span>
+                        <a href="#cancelar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cancelar()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="194"
+                                    class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:194</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cargarUsuarios"></a>
+                    <span class="name">
+                        <span ><b>cargarUsuarios</b></span>
+                        <a href="#cargarUsuarios"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cargarUsuarios()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="41"
+                                    class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:41</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cerrarSesion"></a>
+                    <span class="name">
+                        <span ><b>cerrarSesion</b></span>
+                        <a href="#cerrarSesion"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cerrarSesion()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="218"
+                                    class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:218</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="confirmarCrear"></a>
+                    <span class="name">
+                        <span ><b>confirmarCrear</b></span>
+                        <a href="#confirmarCrear"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>confirmarCrear()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="95"
+                                    class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:95</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="confirmarEditar"></a>
+                    <span class="name">
+                        <span ><b>confirmarEditar</b></span>
+                        <a href="#confirmarEditar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>confirmarEditar()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="136"
+                                    class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:136</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="eliminarSeleccionado"></a>
+                    <span class="name">
+                        <span ><b>eliminarSeleccionado</b></span>
+                        <a href="#eliminarSeleccionado"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>eliminarSeleccionado()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="169"
+                                    class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:169</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formVacio"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>formVacio</b></span>
+                        <a href="#formVacio"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>formVacio()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="200"
+                                    class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:200</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>{ nombre: string; correo: string; contrasenia: string; idiomaPreferido: string; dinero: number; rol: string; }</code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="irAAtaques"></a>
+                    <span class="name">
+                        <span ><b>irAAtaques</b></span>
+                        <a href="#irAAtaques"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>irAAtaques()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="215"
+                                    class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:215</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="irAEntrenadores"></a>
+                    <span class="name">
+                        <span ><b>irAEntrenadores</b></span>
+                        <a href="#irAEntrenadores"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>irAEntrenadores()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="217"
+                                    class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:217</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="irAObjetos"></a>
+                    <span class="name">
+                        <span ><b>irAObjetos</b></span>
+                        <a href="#irAObjetos"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>irAObjetos()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="216"
+                                    class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:216</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="irAPokemon"></a>
+                    <span class="name">
+                        <span ><b>irAPokemon</b></span>
+                        <a href="#irAPokemon"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>irAPokemon()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="214"
+                                    class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:214</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="limpiarMensajes"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>limpiarMensajes</b></span>
+                        <a href="#limpiarMensajes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>limpiarMensajes()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="212"
+                                    class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:212</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="37"
+                                    class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:37</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="seleccionarUsuario"></a>
+                    <span class="name">
+                        <span ><b>seleccionarUsuario</b></span>
+                        <a href="#seleccionarUsuario"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>seleccionarUsuario(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="80"
+                                    class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:80</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="validarForm"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>validarForm</b></span>
+                        <a href="#validarForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>validarForm(requirePassword: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank">boolean</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="204"
+                                    class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:204</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>requirePassword</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cargando"></a>
+                    <span class="name">
+                        <span ><b>cargando</b></span>
+                        <a href="#cargando"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:22</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cdr"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>cdr</b></span>
+                        <a href="#cdr"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(ChangeDetectorRef)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:17</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="form"></a>
+                    <span class="name">
+                        <span ><b>form</b></span>
+                        <a href="#form"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>literal type</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.formVacio()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:27</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="listaUsuarios"></a>
+                    <span class="name">
+                        <span ><b>listaUsuarios</b></span>
+                        <a href="#listaUsuarios"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/UsuarioModel.html" target="_self" >UsuarioModel[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:24</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="mensajeError"></a>
+                    <span class="name">
+                        <span ><b>mensajeError</b></span>
+                        <a href="#mensajeError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:21</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="mensajeEstado"></a>
+                    <span class="name">
+                        <span ><b>mensajeEstado</b></span>
+                        <a href="#mensajeEstado"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:20</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="modo"></a>
+                    <span class="name">
+                        <span ><b>modo</b></span>
+                        <a href="#modo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../miscellaneous/typealiases.html#Modo" target="_self" >Modo</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;lista&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:19</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="router"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>router</b></span>
+                        <a href="#router"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(Router)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:15</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="usuarioSeleccionadoId"></a>
+                    <span class="name">
+                        <span ><b>usuarioSeleccionadoId</b></span>
+                        <a href="#usuarioSeleccionadoId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:25</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="usuarioService"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>usuarioService</b></span>
+                        <a href="#usuarioService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>inject(UsuarioService)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:16</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="usuarioSeleccionado"></a>
+                        <span class="name"><b>usuarioSeleccionado</b><a href="#usuarioSeleccionado"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>usuarioSeleccionado()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="85" class="link-to-prism">src/app/admin-entrenadores/admin-entrenadores.ts:85</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+</section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, inject, OnInit, ChangeDetectorRef } from &#x27;@angular/core&#x27;;
+import { Router } from &#x27;@angular/router&#x27;;
+import { UsuarioService } from &#x27;../services/usuario.service&#x27;;
+import { UsuarioModel } from &#x27;../models/usuario.model&#x27;;
+
+type Modo &#x3D; &#x27;lista&#x27; | &#x27;crear&#x27; | &#x27;editar&#x27;;
+
+@Component({
+  selector: &#x27;app-admin-entrenadores&#x27;,
+  standalone: false,
+  templateUrl: &#x27;./admin-entrenadores.html&#x27;,
+  styleUrl: &#x27;./admin-entrenadores.css&#x27;,
+})
+export class AdminEntrenadores implements OnInit {
+  private router &#x3D; inject(Router);
+  private usuarioService &#x3D; inject(UsuarioService);
+  private cdr &#x3D; inject(ChangeDetectorRef);
+
+  modo: Modo &#x3D; &#x27;lista&#x27;;
+  mensajeEstado: string &#x3D; &#x27;&#x27;;
+  mensajeError: string &#x3D; &#x27;&#x27;;
+  cargando: boolean &#x3D; false;
+
+  listaUsuarios: UsuarioModel[] &#x3D; [];
+  usuarioSeleccionadoId: number | null &#x3D; null;
+
+  form: {
+    id?: number;
+    nombre: string;
+    correo: string;
+    contrasenia: string;
+    idiomaPreferido: string;
+    dinero: number;
+    rol: string;
+  } &#x3D; this.formVacio();
+
+  ngOnInit(): void {
+    this.cargarUsuarios();
+  }
+
+  cargarUsuarios(): void {
+    this.cargando &#x3D; true;
+    this.limpiarMensajes();
+
+    const safetyTimer &#x3D; setTimeout(() &#x3D;&gt; {
+      if (this.cargando) {
+        this.cargando &#x3D; false;
+        this.cdr.detectChanges();
+      }
+    }, 2000);
+
+    this.usuarioService.getUsuarios().subscribe({
+      next: (res) &#x3D;&gt; {
+        clearTimeout(safetyTimer);
+        const todos &#x3D; res.body ?? [];
+        console.log(&#x27;Usuarios recibidos del backend:&#x27;, todos);
+
+        this.listaUsuarios &#x3D; todos.filter(
+          (u) &#x3D;&gt;
+            u.rol !&#x3D;&#x3D; &#x27;ADMINISTRADOR&#x27; &amp;&amp;
+            u.rol !&#x3D;&#x3D; &#x27;ROLE_ADMINISTRADOR&#x27;
+        );
+        console.log(&#x27;Lista tras filtro:&#x27;, this.listaUsuarios);
+        this.cargando &#x3D; false;
+        this.cdr.detectChanges();
+      },
+      error: (err) &#x3D;&gt; {
+        clearTimeout(safetyTimer);
+        console.error(&#x27;Error al cargar usuarios:&#x27;, err);
+        this.mensajeError &#x3D;
+          err.status &#x3D;&#x3D;&#x3D; 403
+            ? &#x27;Acceso denegado. Solo administradores pueden ver esta lista.&#x27;
+            : &#x27;Error al cargar usuarios: &#x27; + (err.error ?? err.message);
+        this.cargando &#x3D; false;
+        this.cdr.detectChanges();
+      },
+    });
+  }
+
+  seleccionarUsuario(id: number): void {
+    this.usuarioSeleccionadoId &#x3D; id &#x3D;&#x3D;&#x3D; this.usuarioSeleccionadoId ? null : id;
+    this.limpiarMensajes();
+  }
+
+  get usuarioSeleccionado(): UsuarioModel | undefined {
+    return this.listaUsuarios.find((u) &#x3D;&gt; u.id &#x3D;&#x3D;&#x3D; this.usuarioSeleccionadoId);
+  }
+
+  abrirCrear(): void {
+    this.form &#x3D; this.formVacio();
+    this.modo &#x3D; &#x27;crear&#x27;;
+    this.limpiarMensajes();
+  }
+
+  confirmarCrear(): void {
+    if (!this.validarForm(true)) return;
+    this.cargando &#x3D; true;
+
+    const nombreGuardado &#x3D; this.form.nombre;
+
+    this.usuarioService.crearUsuario({ ...this.form }).subscribe({
+      next: () &#x3D;&gt; {
+        this.cargando &#x3D; false;
+        this.modo &#x3D; &#x27;lista&#x27;;
+        this.mensajeEstado &#x3D; &#x60;¡Entrenador &quot;${nombreGuardado}&quot; registrado exitosamente!&#x60;;
+        this.cdr.detectChanges();
+        this.cargarUsuarios();
+      },
+      error: (err) &#x3D;&gt; {
+        this.mensajeError &#x3D;
+          err.status &#x3D;&#x3D;&#x3D; 409
+            ? &#x27;El correo o nombre ya está en uso.&#x27;
+            : &#x27;Error al crear usuario: &#x27; + (err.error ?? err.message);
+        this.cargando &#x3D; false;
+        this.cdr.detectChanges();
+      },
+    });
+  }
+
+  abrirEditar(): void {
+    const u &#x3D; this.usuarioSeleccionado;
+    if (!u) { this.mensajeError &#x3D; &#x27;Selecciona un entrenador primero.&#x27;; return; }
+    this.form &#x3D; {
+      id: u.id,
+      nombre: u.nombre,
+      correo: u.correo,
+      contrasenia: &#x27;&#x27;,
+      idiomaPreferido: u.idiomaPreferido ?? &#x27;ES&#x27;,
+      dinero: u.dinero ?? 0,
+      rol: u.rol ?? &#x27;USUARIO&#x27;,
+    };
+    this.modo &#x3D; &#x27;editar&#x27;;
+    this.limpiarMensajes();
+  }
+
+  confirmarEditar(): void {
+    if (!this.form.id) return;
+    if (!this.validarForm(false)) return;
+    this.cargando &#x3D; true;
+
+    const payload: UsuarioModel &amp; { contrasenia?: string } &#x3D; {
+      id: this.form.id,
+      nombre: this.form.nombre,
+      correo: this.form.correo,
+      contrasenia: this.form.contrasenia,
+      idiomaPreferido: this.form.idiomaPreferido,
+      dinero: this.form.dinero,
+      rol: this.form.rol,
+    };
+
+    const nombreGuardado2 &#x3D; this.form.nombre;
+
+    this.usuarioService.actualizarUsuario(payload).subscribe({
+      next: () &#x3D;&gt; {
+        this.cargando &#x3D; false;
+        this.modo &#x3D; &#x27;lista&#x27;;
+        this.mensajeEstado &#x3D; &#x60;Entrenador &quot;${nombreGuardado2}&quot; actualizado exitosamente.&#x60;;
+        this.cdr.detectChanges();
+        this.cargarUsuarios();
+      },
+      error: (err) &#x3D;&gt; {
+        this.mensajeError &#x3D; &#x27;Error al actualizar: &#x27; + (err.error ?? err.message);
+        this.cargando &#x3D; false;
+        this.cdr.detectChanges();
+      },
+    });
+  }
+
+  eliminarSeleccionado(): void {
+    const u &#x3D; this.usuarioSeleccionado;
+    if (!u) { this.mensajeError &#x3D; &#x27;Selecciona un entrenador primero.&#x27;; return; }
+
+    const confirmar &#x3D; window.confirm(
+      &#x60;¿Eliminar al entrenador &quot;${u.nombre}&quot; (ID: ${u.id})? Esta acción es irreversible.&#x60;
+    );
+    if (!confirmar) return;
+
+    this.cargando &#x3D; true;
+    this.limpiarMensajes();
+
+    this.usuarioService.eliminarUsuario(u.id).subscribe({
+      next: () &#x3D;&gt; {
+        this.mensajeEstado &#x3D; &#x60;Entrenador &quot;${u.nombre}&quot; eliminado.&#x60;;
+        this.usuarioSeleccionadoId &#x3D; null;
+        this.cargarUsuarios();
+      },
+      error: (err) &#x3D;&gt; {
+        this.mensajeError &#x3D; &#x27;Error al eliminar: &#x27; + (err.error ?? err.message);
+        this.cargando &#x3D; false;
+      },
+    });
+  }
+
+    cancelar(): void {
+    this.modo &#x3D; &#x27;lista&#x27;;
+    this.form &#x3D; this.formVacio();
+    this.limpiarMensajes();
+  }
+
+  private formVacio() {
+    return { nombre: &#x27;&#x27;, correo: &#x27;&#x27;, contrasenia: &#x27;&#x27;, idiomaPreferido: &#x27;ES&#x27;, dinero: 0, rol: &#x27;USUARIO&#x27; };
+  }
+
+  private validarForm(requirePassword: boolean): boolean {
+    this.limpiarMensajes();
+    if (!this.form.nombre.trim()) { this.mensajeError &#x3D; &#x27;El nombre es obligatorio.&#x27;; return false; }
+    if (!this.form.correo.trim() || !this.form.correo.includes(&#x27;@&#x27;)) { this.mensajeError &#x3D; &#x27;Ingresa un correo válido.&#x27;; return false; }
+    if (requirePassword &amp;&amp; !this.form.contrasenia.trim()) { this.mensajeError &#x3D; &#x27;La contraseña es obligatoria.&#x27;; return false; }
+    return true;
+  }
+
+  private limpiarMensajes(): void { this.mensajeEstado &#x3D; &#x27;&#x27;; this.mensajeError &#x3D; &#x27;&#x27;; }
+
+  irAPokemon()      { this.router.navigate([&#x27;/admin-pokemon&#x27;]); }
+  irAAtaques()      { this.router.navigate([&#x27;/admin-ataques&#x27;]); }
+  irAObjetos()      { this.router.navigate([&#x27;/admin-objetos&#x27;]); }
+  irAEntrenadores() { this.router.navigate([&#x27;/admin-entrenadores&#x27;]); }
+  cerrarSesion()    { this.router.navigate([&#x27;/login-administrador&#x27;]); }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;gameboy-screen&quot;&gt;
+
+  &lt;div class&#x3D;&quot;seccion-fuera-extrema-derecha&quot;&gt;
+    &lt;button class&#x3D;&quot;btn-exit-retro-final&quot; (click)&#x3D;&quot;cerrarSesion()&quot;&gt;▶ SALIR&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;cuadro-dialogo&quot;&gt;
+
+    &lt;div class&#x3D;&quot;header-admin-title&quot;&gt;⚔ GESTIÓN DE ENTRENADORES ⚔&lt;/div&gt;
+
+    &lt;nav class&#x3D;&quot;nav-menu-horizontal&quot;&gt;
+      &lt;span class&#x3D;&quot;menu-item&quot; (click)&#x3D;&quot;irAPokemon()&quot;&gt;&lt;span class&#x3D;&quot;selector&quot;&gt;▷&lt;/span&gt;POKÉMON&lt;/span&gt;
+      &lt;span class&#x3D;&quot;menu-item&quot; (click)&#x3D;&quot;irAAtaques()&quot;&gt;&lt;span class&#x3D;&quot;selector&quot;&gt;▷&lt;/span&gt;ATAQUES&lt;/span&gt;
+      &lt;span class&#x3D;&quot;menu-item&quot; (click)&#x3D;&quot;irAObjetos()&quot;&gt;&lt;span class&#x3D;&quot;selector&quot;&gt;▷&lt;/span&gt;OBJETOS&lt;/span&gt;
+      &lt;span class&#x3D;&quot;menu-item active&quot; (click)&#x3D;&quot;irAEntrenadores()&quot;&gt;&lt;span class&#x3D;&quot;selector&quot;&gt;▶&lt;/span&gt;ENTRENADORES&lt;/span&gt;
+    &lt;/nav&gt;
+
+    &lt;div *ngIf&#x3D;&quot;mensajeEstado&quot; class&#x3D;&quot;msg-estado&quot;&gt;✔ {{ mensajeEstado }}&lt;/div&gt;
+    &lt;div *ngIf&#x3D;&quot;mensajeError&quot;  class&#x3D;&quot;msg-error&quot; &gt;✘ {{ mensajeError }}&lt;/div&gt;
+
+    &lt;ng-container *ngIf&#x3D;&quot;modo &#x3D;&#x3D;&#x3D; &#x27;lista&#x27;&quot;&gt;
+
+      &lt;div *ngIf&#x3D;&quot;cargando&quot; class&#x3D;&quot;loading-retro&quot;&gt;Cargando entrenadores...&lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;visor-contenido&quot;&gt;
+        &lt;div *ngIf&#x3D;&quot;listaUsuarios.length &#x3D;&#x3D;&#x3D; 0 &amp;&amp; !cargando&quot; class&#x3D;&quot;empty-row&quot;&gt;
+          No hay entrenadores registrados.
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;cards-grid&quot;&gt;
+          &lt;div
+            *ngFor&#x3D;&quot;let u of listaUsuarios&quot;
+            class&#x3D;&quot;trainer-card&quot;
+            [class.selected]&#x3D;&quot;usuarioSeleccionadoId &#x3D;&#x3D;&#x3D; u.id&quot;
+            (click)&#x3D;&quot;seleccionarUsuario(u.id)&quot;
+          &gt;
+            &lt;div class&#x3D;&quot;card-avatar&quot;&gt;{{ (u.nombre || &#x27;?&#x27;).charAt(0).toUpperCase() }}&lt;/div&gt;
+
+            &lt;div class&#x3D;&quot;card-body&quot;&gt;
+              &lt;div class&#x3D;&quot;card-name&quot;&gt;{{ u.nombre }}&lt;/div&gt;
+              &lt;div class&#x3D;&quot;card-correo&quot;&gt;{{ u.correo }}&lt;/div&gt;
+              &lt;div class&#x3D;&quot;card-meta&quot;&gt;
+                &lt;span class&#x3D;&quot;card-rol&quot;&gt;{{ u.rol || &#x27;USUARIO&#x27; }}&lt;/span&gt;
+                &lt;span class&#x3D;&quot;card-id&quot;&gt;#{{ u.id }}&lt;/span&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div *ngIf&#x3D;&quot;usuarioSeleccionadoId &#x3D;&#x3D;&#x3D; u.id&quot; class&#x3D;&quot;card-check&quot;&gt;✔&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;footer-gba-actions-final&quot;&gt;
+        &lt;div class&#x3D;&quot;btn-wrap&quot;&gt;
+          &lt;button class&#x3D;&quot;btn-action-gba btn-crear&quot;    (click)&#x3D;&quot;abrirCrear()&quot;&gt;＋ NUEVO&lt;/button&gt;
+          &lt;button class&#x3D;&quot;btn-action-gba btn-editar&quot;   (click)&#x3D;&quot;abrirEditar()&quot;&gt;✏ EDITAR&lt;/button&gt;
+          &lt;button class&#x3D;&quot;btn-action-gba btn-eliminar&quot; (click)&#x3D;&quot;eliminarSeleccionado()&quot;&gt;✖ ELIMINAR&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+    &lt;/ng-container&gt;
+
+    &lt;ng-container *ngIf&#x3D;&quot;modo &#x3D;&#x3D;&#x3D; &#x27;crear&#x27; || modo &#x3D;&#x3D;&#x3D; &#x27;editar&#x27;&quot;&gt;
+
+      &lt;div class&#x3D;&quot;form-titulo&quot;&gt;
+        {{ modo &#x3D;&#x3D;&#x3D; &#x27;crear&#x27; ? &#x27;▶ REGISTRAR NUEVO ENTRENADOR&#x27; : &#x27;▶ EDITAR ENTRENADOR #&#x27; + form.id }}
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;form-retro&quot;&gt;
+
+        &lt;div class&#x3D;&quot;form-row&quot;&gt;
+          &lt;label class&#x3D;&quot;form-label&quot;&gt;NOMBRE&lt;/label&gt;
+          &lt;input class&#x3D;&quot;input-retro-field&quot; type&#x3D;&quot;text&quot;     [(ngModel)]&#x3D;&quot;form.nombre&quot;    placeholder&#x3D;&quot;Nombre de entrenador&quot; maxlength&#x3D;&quot;50&quot; /&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;form-row&quot;&gt;
+          &lt;label class&#x3D;&quot;form-label&quot;&gt;CORREO&lt;/label&gt;
+          &lt;input class&#x3D;&quot;input-retro-field&quot; type&#x3D;&quot;email&quot;    [(ngModel)]&#x3D;&quot;form.correo&quot;    placeholder&#x3D;&quot;correo@ejemplo.com&quot;   maxlength&#x3D;&quot;100&quot; /&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;form-row&quot;&gt;
+          &lt;label class&#x3D;&quot;form-label&quot;&gt;{{ modo &#x3D;&#x3D;&#x3D; &#x27;editar&#x27; ? &#x27;NUEVA CLAVE&#x27; : &#x27;CONTRASEÑA&#x27; }}&lt;/label&gt;
+          &lt;input class&#x3D;&quot;input-retro-field&quot; type&#x3D;&quot;password&quot; [(ngModel)]&#x3D;&quot;form.contrasenia&quot;
+                 [placeholder]&#x3D;&quot;modo &#x3D;&#x3D;&#x3D; &#x27;editar&#x27; ? &#x27;Vacío &#x3D; sin cambio&#x27; : &#x27;Mínimo 8 caracteres&#x27;&quot; maxlength&#x3D;&quot;80&quot; /&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;form-row&quot;&gt;
+          &lt;label class&#x3D;&quot;form-label&quot;&gt;IDIOMA&lt;/label&gt;
+          &lt;select class&#x3D;&quot;input-retro-field select-retro&quot; [(ngModel)]&#x3D;&quot;form.idiomaPreferido&quot;&gt;
+            &lt;option value&#x3D;&quot;ES&quot;&gt;Español&lt;/option&gt;
+            &lt;option value&#x3D;&quot;EN&quot;&gt;Inglés&lt;/option&gt;
+            &lt;option value&#x3D;&quot;PT&quot;&gt;Portugués&lt;/option&gt;
+            &lt;option value&#x3D;&quot;FR&quot;&gt;Francés&lt;/option&gt;
+            &lt;option value&#x3D;&quot;DE&quot;&gt;Alemán&lt;/option&gt;
+            &lt;option value&#x3D;&quot;JA&quot;&gt;Japonés&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;form-row&quot;&gt;
+          &lt;label class&#x3D;&quot;form-label&quot;&gt;DINERO&lt;/label&gt;
+          &lt;input class&#x3D;&quot;input-retro-field&quot; type&#x3D;&quot;number&quot; [(ngModel)]&#x3D;&quot;form.dinero&quot; min&#x3D;&quot;0&quot; placeholder&#x3D;&quot;0&quot; /&gt;
+        &lt;/div&gt;
+
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;footer-gba-actions-final&quot;&gt;
+        &lt;div class&#x3D;&quot;btn-wrap&quot;&gt;
+          &lt;button class&#x3D;&quot;btn-action-gba btn-crear&quot;
+                  (click)&#x3D;&quot;modo &#x3D;&#x3D;&#x3D; &#x27;crear&#x27; ? confirmarCrear() : confirmarEditar()&quot;
+                  [disabled]&#x3D;&quot;cargando&quot;&gt;
+            {{ cargando ? &#x27;Guardando...&#x27; : &#x27;✔ CONFIRMAR&#x27; }}
+          &lt;/button&gt;
+          &lt;button class&#x3D;&quot;btn-action-gba btn-eliminar&quot; (click)&#x3D;&quot;cancelar()&quot;&gt;✖ CANCELAR&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+    &lt;/ng-container&gt;
+
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="gameboy-screen">  <div class="seccion-fuera-extrema-derecha">    <button class="btn-exit-retro-final" (click)="cerrarSesion()">▶ SALIR</button>  </div>  <div class="cuadro-dialogo">    <div class="header-admin-title">⚔ GESTIÓN DE ENTRENADORES ⚔</div>    <nav class="nav-menu-horizontal">      <span class="menu-item" (click)="irAPokemon()"><span class="selector">▷</span>POKÉMON</span>      <span class="menu-item" (click)="irAAtaques()"><span class="selector">▷</span>ATAQUES</span>      <span class="menu-item" (click)="irAObjetos()"><span class="selector">▷</span>OBJETOS</span>      <span class="menu-item active" (click)="irAEntrenadores()"><span class="selector">▶</span>ENTRENADORES</span>    </nav>    <div *ngIf="mensajeEstado" class="msg-estado">✔ {{ mensajeEstado }}</div>    <div *ngIf="mensajeError"  class="msg-error" >✘ {{ mensajeError }}</div>    <ng-container *ngIf="modo === \'lista\'">      <div *ngIf="cargando" class="loading-retro">Cargando entrenadores...</div>      <div class="visor-contenido">        <div *ngIf="listaUsuarios.length === 0 && !cargando" class="empty-row">          No hay entrenadores registrados.        </div>        <div class="cards-grid">          <div            *ngFor="let u of listaUsuarios"            class="trainer-card"            [class.selected]="usuarioSeleccionadoId === u.id"            (click)="seleccionarUsuario(u.id)"          >            <div class="card-avatar">{{ (u.nombre || \'?\').charAt(0).toUpperCase() }}</div>            <div class="card-body">              <div class="card-name">{{ u.nombre }}</div>              <div class="card-correo">{{ u.correo }}</div>              <div class="card-meta">                <span class="card-rol">{{ u.rol || \'USUARIO\' }}</span>                <span class="card-id">#{{ u.id }}</span>              </div>            </div>            <div *ngIf="usuarioSeleccionadoId === u.id" class="card-check">✔</div>          </div>        </div>      </div>      <div class="footer-gba-actions-final">        <div class="btn-wrap">          <button class="btn-action-gba btn-crear"    (click)="abrirCrear()">＋ NUEVO</button>          <button class="btn-action-gba btn-editar"   (click)="abrirEditar()">✏ EDITAR</button>          <button class="btn-action-gba btn-eliminar" (click)="eliminarSeleccionado()">✖ ELIMINAR</button>        </div>      </div>    </ng-container>    <ng-container *ngIf="modo === \'crear\' || modo === \'editar\'">      <div class="form-titulo">        {{ modo === \'crear\' ? \'▶ REGISTRAR NUEVO ENTRENADOR\' : \'▶ EDITAR ENTRENADOR #\' + form.id }}      </div>      <div class="form-retro">        <div class="form-row">          <label class="form-label">NOMBRE</label>          <input class="input-retro-field" type="text"     [(ngModel)]="form.nombre"    placeholder="Nombre de entrenador" maxlength="50" />        </div>        <div class="form-row">          <label class="form-label">CORREO</label>          <input class="input-retro-field" type="email"    [(ngModel)]="form.correo"    placeholder="correo@ejemplo.com"   maxlength="100" />        </div>        <div class="form-row">          <label class="form-label">{{ modo === \'editar\' ? \'NUEVA CLAVE\' : \'CONTRASEÑA\' }}</label>          <input class="input-retro-field" type="password" [(ngModel)]="form.contrasenia"                 [placeholder]="modo === \'editar\' ? \'Vacío = sin cambio\' : \'Mínimo 8 caracteres\'" maxlength="80" />        </div>        <div class="form-row">          <label class="form-label">IDIOMA</label>          <select class="input-retro-field select-retro" [(ngModel)]="form.idiomaPreferido">            <option value="ES">Español</option>            <option value="EN">Inglés</option>            <option value="PT">Portugués</option>            <option value="FR">Francés</option>            <option value="DE">Alemán</option>            <option value="JA">Japonés</option>          </select>        </div>        <div class="form-row">          <label class="form-label">DINERO</label>          <input class="input-retro-field" type="number" [(ngModel)]="form.dinero" min="0" placeholder="0" />        </div>      </div>      <div class="footer-gba-actions-final">        <div class="btn-wrap">          <button class="btn-action-gba btn-crear"                  (click)="modo === \'crear\' ? confirmarCrear() : confirmarEditar()"                  [disabled]="cargando">            {{ cargando ? \'Guardando...\' : \'✔ CONFIRMAR\' }}          </button>          <button class="btn-action-gba btn-eliminar" (click)="cancelar()">✖ CANCELAR</button>        </div>      </div>    </ng-container>  </div></div></div>'
+    var COMPONENTS = [{'name': 'AdminAtaques', 'selector': 'app-admin-ataques'},{'name': 'AdminEntrenadores', 'selector': 'app-admin-entrenadores'},{'name': 'AdminObjetos', 'selector': 'app-admin-objetos'},{'name': 'AdminPokemon', 'selector': 'app-admin-pokemon'},{'name': 'AdminPokemonDetalle', 'selector': 'app-admin-pokemon-detalle'},{'name': 'App', 'selector': 'app-root'},{'name': 'CajaDialogo', 'selector': 'app-caja-dialogo'},{'name': 'CentroPokemon', 'selector': 'app-centro-pokemon'},{'name': 'CrearCuentaUsuario', 'selector': 'app-crearcuenta-usuario'},{'name': 'Idioma', 'selector': 'app-idioma'},{'name': 'Inicio', 'selector': 'app-inicio'},{'name': 'LoginAdministrador', 'selector': 'app-login-administrador'},{'name': 'LoginUsuario', 'selector': 'app-login-usuario'},{'name': 'MapaPrincipal', 'selector': 'app-mapa-principal'},{'name': 'Pokemon', 'selector': 'app-pokemon'},{'name': 'PokemonDetalle', 'selector': 'app-pokemon-detalle'},{'name': 'ProfesorOakPresentacion', 'selector': 'app-profesor-oak-presentacion'},{'name': 'Tienda', 'selector': 'app-tienda'},{'name': 'ZonaCaptura', 'selector': 'app-zona-captura'},{'name': 'ZonaGimnasio', 'selector': 'app-zona-gimnasio'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'AdminEntrenadores'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'AdminEntrenadores.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

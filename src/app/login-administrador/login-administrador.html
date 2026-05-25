@@ -1,0 +1,55 @@
+<div class="gameboy-screen">
+  <div class="cuadro-dialogo login-box">
+    <h2 class="titulo-pokemon">ACCESO<br>ADMINISTRADOR</h2>
+
+    <div class="formulario">
+      <div class="fila-formulario">
+        <div class="etiqueta-con-icono">
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="pokeball" class="icono-gba">
+          <label>CORREO</label>
+        </div>
+        <input type="text" class="input-gba" [(ngModel)]="correo" placeholder="ejemplo@gmail.com">
+      </div>
+
+      <div class="fila-formulario">
+        <div class="etiqueta-con-icono-key">
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/tm-electric.png" alt="llave" class="icono-key">
+          <label>CONTRASEÑA</label>
+        </div>
+        <input type="password" class="input-gba" [(ngModel)]="contrasenia" placeholder="******">
+      </div>
+
+      <div class="contenedor-botones-login">
+        <button class="btn-gba" (click)="volverInicio()">
+          <span class="flecha">◀</span> VOLVER
+        </button>
+
+        <button class="btn-gba" (click)="iniciarSesion()">
+          <span class="flecha">▶</span> ENTRAR
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cuadro-dialogo footer-box">
+    <div class="pokeballs-container">
+      <img *ngFor="let pb of pokeballs" [src]="pb" class="mini-pokeball">
+    </div>
+    <p class="version-text">WebAdmin v1.0</p>
+  </div>
+
+  <div class="modal-overlay" *ngIf="modalError.visible" (click)="cerrarModal()">
+    <div class="cuadro-dialogo modal-error" (click)="$event.stopPropagation()">
+      <h2 class="titulo-pokemon" [class.titulo-conexion]="modalError.tipo === 'conexion'">{{ modalError.titulo }}</h2>
+      <p class="modal-mensaje" [class.modal-mensaje-conexion]="modalError.tipo === 'conexion'">{{ modalError.mensaje }}</p>
+      <div class="contenedor-botones-login" style="justify-content: center;">
+        <button class="btn-gba" (click)="cerrarModal()">
+          <span class="flecha">▶</span> ACEPTAR
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="cortina-negra" [class.visible]="cortinaNegra"></div>
