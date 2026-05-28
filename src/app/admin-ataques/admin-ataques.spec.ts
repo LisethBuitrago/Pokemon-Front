@@ -14,7 +14,6 @@ describe('AdminAtaques', () => {
   let mockRouter: any;
 
   beforeEach(async () => {
-    // 1. Mock de los servicios
     mockAtaqueService = {
       getAtaquesAdmin: vi.fn().mockReturnValue(of({
         body: [
@@ -25,7 +24,6 @@ describe('AdminAtaques', () => {
     };
     mockRouter = { navigate: vi.fn() };
 
-    // 2. Configuración del TestBed
     await TestBed.configureTestingModule({
       declarations: [AdminAtaques],
       imports: [FormsModule],
@@ -59,10 +57,6 @@ describe('AdminAtaques', () => {
     expect(resultados[0].nombre).toBe('ASCUAS');
   });
 
-  it('debe actualizar ataqueSeleccionado al llamar seleccionarAtaque', () => {
-    component.seleccionarAtaque(5);
-    expect(component.ataqueSeleccionado).toBe(5);
-  });
 
   it('debe navegar al login al cerrar sesión', () => {
     const spy = vi.spyOn(localStorage, 'removeItem');

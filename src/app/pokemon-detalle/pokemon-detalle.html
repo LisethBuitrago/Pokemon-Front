@@ -2,7 +2,7 @@
   <div class="cuadro-dialogo main-box" *ngIf="pokemon">
 
     <div class="header-admin-title">
-      <span class="title-text">#{{ pokemon.pokeApiId.toString().padStart(3, '0') }} {{ pokemon.nombreEspecie }} - CONFIGURACIÓN GLOBAL</span>
+      <span class="title-text">#{{ pokemon.pokeApiId.toString().padStart(3, '0') }} {{ pokemon.nombreEspecie }} - INFORMACIÓN GLOBAL</span>
     </div>
 
     <div class="detalle-container">
@@ -21,20 +21,19 @@
         <div class="seccion-datos-retro">
           <div class="input-group-retro">
             <label>NOMBRE ESPECIE:</label>
-            <input [(ngModel)]="pokemon.nombreEspecie" type="text" class="input-retro-field unique-text">
+            <span class="valor-estatico">{{ pokemon.nombreEspecie }}</span>
           </div>
 
           <div class="input-group-retro">
             <label>NIVEL INICIAL BASE:</label>
-            <input [(ngModel)]="pokemon.nivelBase" type="number" class="input-retro-field unique-num">
+            <span class="valor-estatico">{{ pokemon.nivelBase }}</span>
           </div>
 
           <div class="input-group-retro">
-            <label>DISPONIBILIDAD DEL JUEGO:</label>
-            <select [(ngModel)]="pokemon.estadoEspecie" class="select-retro-field">
-              <option value="OK">▶ HABILITADO (ACTIVO)</option>
-              <option value="INACTIVO">▶ DESHABILITADO (BANEADO)</option>
-            </select>
+            <label>DISPONIBILIDAD:</label>
+            <span class="valor-estatico">
+              {{ pokemon.estadoEspecie === 'OK' ? '▶ HABILITADO (ACTIVO)' : '▶ DESHABILITADO (BANEADO)' }}
+            </span>
           </div>
         </div>
 
@@ -59,12 +58,8 @@
     </div>
 
     <div class="footer-actions-detail">
-      <button class="btn-action-gba-detail " (click)="actualizar()" [disabled]="!pokemon">
-        [ APLICAR CAMBIOS ]
-      </button>
-
       <button class="btn-action-gba-detail danger" (click)="volver()">
-        [ CANCELAR ]
+        [ VOLVER ]
       </button>
     </div>
 

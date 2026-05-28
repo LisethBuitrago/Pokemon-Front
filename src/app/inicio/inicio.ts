@@ -77,7 +77,6 @@ export class Inicio implements OnInit, OnDestroy{
    * el módulo de administración.
    */
   easterEgg() {
-    console.log("Sirve");
 
     this.estaCargando = true;
 

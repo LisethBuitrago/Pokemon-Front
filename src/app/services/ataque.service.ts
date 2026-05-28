@@ -132,18 +132,12 @@ export class AtaqueService {
   getAtaquesAdmin() {
     const token = localStorage.getItem('admin_token');
 
-    // DEBUG: Esto saldrá en la consola del navegador F12
-    console.log("DEBUG - Token recuperado:", token);
 
     const headers = new HttpHeaders().set(
       'Authorization',
       `Bearer ${token || ''}`
     );
 
-    console.log(
-      "DEBUG - Headers enviadas:",
-      headers.get('Authorization')
-    );
 
     return this.cliente.get<any>(`${this.urlbase}/mostrartodo`, {
       headers: headers,

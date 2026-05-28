@@ -23,7 +23,7 @@
   position: relative;
   background-color: #f3edd3;
   border: 4px solid #202020;
-  outline: 10px solid #58aed9; /* El marco celeste GBA */
+  outline: 10px solid #58aed9;
   padding: 15px;
   width: 853px;
   box-shadow: inset 0 0 0 2px #202020;
@@ -47,7 +47,7 @@
 }
 
 .btn-exit-retro-final {
-  background: #e2d9b5; /* Beige más oscuro */
+  background: #e2d9b5;
   border: 3px solid #202020;
   padding: 10px 15px;
   font-family: inherit;
