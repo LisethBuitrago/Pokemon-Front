@@ -202,6 +202,9 @@ export class Tienda implements OnInit, OnDestroy {
     this.musicaTienda.volume = 0.1;
     this.musicaTienda.load();
     this.musicaTienda.play().catch(error => console.log('Esperando interacción:', error));
+
+    this.actualizarPosicion();
+    this.actualizarSprite();
   }
   /**
    * Libera recursos y detiene la música al destruir el componente.
@@ -423,11 +426,11 @@ export class Tienda implements OnInit, OnDestroy {
     this.textoDialogoActual = `${prod.nombre}. ¡Buena elección! ¿Cuántas unidades quieres?`;
     this.estadoDialogo = 'seleccion_cantidad';
   }
-/**
- * Modifica la cantidad seleccionada.
- *
- * @param delta Variación de cantidad.
- */
+  /**
+   * Modifica la cantidad seleccionada.
+   *
+   * @param delta Variación de cantidad.
+   */
   cambiarCantidad(delta: number) {
     this.cantidadSeleccionada = Math.max(1, Math.min(this.MAX_CANTIDAD, this.cantidadSeleccionada + delta));
   }
