@@ -29,14 +29,6 @@ export class UsuarioService {
    */
   private authHeaders(): HttpHeaders {
     const token = localStorage.getItem('admin_token') ?? '';
-
-    console.log(
-      'TOKEN ENVIADO:',
-      token
-        ? token.substring(0, 50) + '...'
-        : 'VACÍO - no hay admin_token en localStorage'
-    );
-
     return new HttpHeaders({
       Authorization: 'Bearer ' + token
     });

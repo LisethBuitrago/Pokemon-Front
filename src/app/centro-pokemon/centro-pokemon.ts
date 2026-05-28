@@ -289,7 +289,6 @@ export class CentroPokemon implements OnInit, OnDestroy {
     }
     else if (this.estaPisando(this.pX, this.pY, this.zonaPC)) {
       this.detenerMovimiento();
-      console.log("Sistema de PC encendido...");
     }
   }
   /**
@@ -344,7 +343,6 @@ export class CentroPokemon implements OnInit, OnDestroy {
           let equipoPokemon = respuesta.body || [];
 
           if (equipoPokemon.length > 0) {
-            console.log("ANTES DE CURAR:", JSON.parse(JSON.stringify(equipoPokemon)));
 
             const idsParaCurar = equipoPokemon
               .filter((p: any) => p.id)
@@ -352,8 +350,11 @@ export class CentroPokemon implements OnInit, OnDestroy {
 
             if (idsParaCurar.length > 0) {
               this.centroPokemonService.curarEquipo(idsParaCurar).subscribe({
-                next: (res) => console.log("RESPUESTA DEL BACKEND:", res.body),
-                error: (err) => console.error("Error curando equipo en BD", err)
+                next: () => {
+                },
+                error: (err) => {
+                  console.error("Error curando equipo en BD", err);
+                }
               });
             }
 
@@ -369,7 +370,6 @@ export class CentroPokemon implements OnInit, OnDestroy {
 
             localStorage.setItem('equipoPokemonActive', JSON.stringify(equipoPokemon));
 
-            console.log("DESPUES DE CURAR:", equipoPokemon);
           }
         },
         error: (err) => {

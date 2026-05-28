@@ -11,8 +11,8 @@ import { AuthAdminService } from '../services/auth-admin';
 export class LoginAdministrador {
   correo: string = '';
   contrasenia: string = '';
-  estaCargando: boolean = false;       // spinner / bloqueo de botones
-  cortinaNegra: boolean = false;       // solo se activa en login exitoso
+  estaCargando: boolean = false;
+  cortinaNegra: boolean = false;
 
   modalError = {
     visible: false,
@@ -75,7 +75,6 @@ export class LoginAdministrador {
         }, 800);
       },
       error: (error) => {
-        // Error: quitar carga, NO activar cortina, mostrar modal
         this.estaCargando = false;
         this.cortinaNegra = false;
 
