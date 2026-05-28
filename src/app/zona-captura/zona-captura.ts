@@ -211,7 +211,8 @@ export class ZonaCaptura implements OnInit, OnDestroy {
   }
 
   /**
-   * Procesa una dirección de movimiento.
+   * Procesa una dirección de movimiento y gestiona colisiones.
+   * Verifica la matriz de colisiones antes de permitir que el personaje avance.
    *
    * @param tecla Tecla presionada.
    */
@@ -233,49 +234,48 @@ export class ZonaCaptura implements OnInit, OnDestroy {
         proximoY -= this.paso;
         this.frameY = 3;
         break;
-
       case 's':
       case 'arrowdown':
         proximoY += this.paso;
         this.frameY = 0;
         break;
-
       case 'a':
       case 'arrowleft':
         proximoX -= this.paso;
         this.frameY = 1;
         break;
-
       case 'd':
       case 'arrowright':
         proximoX += this.paso;
         this.frameY = 2;
         break;
-
       default:
         return;
     }
 
-    this.estaMoviendose = true;
+    const filaFutura = Math.floor(proximoY / this.paso);
+    const columnaFutura = Math.floor(proximoX / this.paso);
+    const valorZonaFutura = this.colisiones[filaFutura]?.[columnaFutura];
 
+    if (valorZonaFutura === 1 || valorZonaFutura === undefined) {
+      this.actualizarSprite();
+      return;
+    }
+
+    this.estaMoviendose = true;
     this.pX = proximoX;
     this.pY = proximoY;
 
     this.frameX = (this.frameX + 1) % 4;
 
     this.actualizarSprite();
-
     this.actualizarPosicion();
 
-    const fila = Math.floor(this.pY / this.paso);
-    const columna = Math.floor(this.pX / this.paso);
-
-    const valorZona = this.colisiones[fila]?.[columna];
-
-    if (valorZona === 3 && Math.random() < 0.12) {
+    if (valorZonaFutura === 3 && Math.random() < 0.12) {
       this.generarCombateSalvaje();
     }
-    if (valorZona === 4) {
+
+    if (valorZonaFutura === 4) {
       this.router.navigate(['/mapa-principal']);
     }
 
@@ -283,7 +283,6 @@ export class ZonaCaptura implements OnInit, OnDestroy {
       this.estaMoviendose = false;
     }, this.velocidadPaso);
   }
-
   /**
    * Genera un encuentro con un Pokémon salvaje.
    */
