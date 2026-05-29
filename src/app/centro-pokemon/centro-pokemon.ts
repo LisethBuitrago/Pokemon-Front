@@ -1,4 +1,11 @@
-import { Component, HostListener, inject, OnInit, OnDestroy } from '@angular/core';
+import {
+  Component,
+  HostListener,
+  inject,
+  OnInit,
+  OnDestroy,
+  ChangeDetectorRef,
+} from '@angular/core';
 import { Router } from '@angular/router';
 import { CentroPokemonService } from '../services/centro-pokemon.service';
 import { JuegoService } from '../services/juego.service';
@@ -19,6 +26,7 @@ export class CentroPokemon implements OnInit, OnDestroy {
   private centroPokemonService = inject(CentroPokemonService);
   private juegoService = inject(JuegoService);
   private pokemonService = inject(PokemonService);
+  private cdr = inject(ChangeDetectorRef);
 
   imgCentroPokemon = "https://res.cloudinary.com/dqmacbgi6/image/upload/f_auto,q_auto/Gemini_Generated_Image_8tyibp8tyibp8tyi_2_xp6axy";
   spritePersonajeMujer = "https://res.cloudinary.com/dqmacbgi6/image/upload/f_auto,q_auto/green_manga_by_miused_dfz6h8l_ntt5ih";
@@ -379,18 +387,27 @@ export class CentroPokemon implements OnInit, OnDestroy {
 
       setTimeout(() => {
         this.textosEnfermera[3] = "¡Listo! Tu equipo está completamente recuperado. ¡Vuelve cuando quieras!";
-      }, 2500);
+        this.cdr.detectChanges();
+        setTimeout(() => {
+          this.cerrarDialogo();
+          this.cdr.detectChanges();
+        }, 2000);
 
+      }, 2500);
     } else {
       this.textosEnfermera[3] = "Esperamos verte de nuevo si tus Pokémon se cansan.";
     }
   }
   /**
-   * cierra el cuadro de dialogo.
+   * Cierra el cuadro de dialogo y aleja al jugador.
    */
   cerrarDialogo() {
     this.dialogoVisible = false;
-    this.pY += 15;
+    this.mostrarOpciones = false;
+    this.mensajeActual = 0;
+
+    this.pY += 40;
+
     this.actualizarPosicion();
   }
 
