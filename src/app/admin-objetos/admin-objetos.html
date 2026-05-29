@@ -8,10 +8,10 @@
     </div>
 
     <nav class="nav-menu-horizontal">
-      <div class="menu-item" (click)="irAPokemon()">POKÉMON</div>
-      <div class="menu-item" (click)="irAAtaques()">ATAQUES</div>
-      <div class="menu-item active" (click)="irAObjetos()">OBJETOS</div>
-      <div class="menu-item" (click)="irAEntrenadores()">JUGADORES</div>
+      <div class="menu-item" (click)="irAPokemon()"><span class="selector">▷</span>POKÉMON</div>
+      <div class="menu-item" (click)="irAAtaques()"><span class="selector">▷</span>ATAQUES</div>
+      <div class="menu-item active" (click)="irAObjetos()"><span class="selector">▶</span>OBJETOS</div>
+      <div class="menu-item" (click)="irAEntrenadores()"><span class="selector">▷</span>ENTRENADORES</div>
     </nav>
 
     <div class="search-container-gba">
@@ -25,22 +25,13 @@
           CARGANDO CATÁLOGO...
         </li>
 
-        <li *ngFor="let obj of listaFiltrada"
-            [class.selected]="objetoSeleccionado === obj.id"
-            (click)="seleccionarObjeto(obj.id)">
-          <span class="p-id">ID:{{ obj.idItem }}</span>
+        <li *ngFor="let obj of listaFiltrada">
+          <span class="p-id">ID:{{ obj.idItem || obj.id }}</span>
           <span class="p-name">{{ obj.nombre | uppercase }}</span>
         </li>
       </ul>
     </div>
 
-    <div class="footer-gba-actions-final">
-      <div class="btn-wrap">
-        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" class="pokebola-btn">
-        <button class="btn-action-gba" (click)="aceptar()">[ EDITAR OBJETO ]</button>
-        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" class="pokebola-btn">
-      </div>
-    </div>
   </div>
 
   <div class="seccion-fuera-extrema-derecha">

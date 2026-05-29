@@ -199,7 +199,7 @@ export class MapaPrincipal implements OnInit, OnDestroy {
     this.musicaMapa.load();
     this.musicaMapa.volume = 0.4;
     this.musicaMapa.play().catch((error) =>
-      console.log('Esperando interacción:', error)
+      console.log(error)
     );
 
     const idUsuario = Number(localStorage.getItem('idUsuario'));
@@ -331,12 +331,6 @@ export class MapaPrincipal implements OnInit, OnDestroy {
         : 1;
 
     console.clear();
-    console.log('PX:', proximoX);
-    console.log('PY:', proximoY);
-    console.log('Fila:', filaDestino);
-    console.log('Col:', colDestino);
-    console.log('Celda:', celdaDestino);
-
     if (celdaDestino === 1) {
       this.actualizarSprite();
       return;
@@ -398,9 +392,6 @@ export class MapaPrincipal implements OnInit, OnDestroy {
     if (tecla === 'arrowdown' || tecla === 's') {
       if (this.pokemonSeleccionado < 5) this.pokemonSeleccionado++;
     }
-    if (tecla === 'enter' || tecla === 'a' || tecla === 'action') {
-      console.log(`Seleccionaste a: ${this.equipoPokemon[this.pokemonSeleccionado]?.nombre}`);
-    }
     if (tecla === 'backspace' || tecla === 'b') {
       this.pantallaPokemonAbierta = false;
       this.menuStartAbierto = true;
@@ -436,17 +427,6 @@ export class MapaPrincipal implements OnInit, OnDestroy {
     }
     if (tecla === 'arrowright' || tecla === 'd') {
       if (this.cursorColumna < 4) this.cursorColumna++;
-    }
-
-    if (tecla === 'enter' || tecla === 'action') {
-      const listaActual = this.cajas[this.cajaActiva];
-      const pokemon =
-        listaActual[this.indexSeleccionado];
-      console.log(
-        pokemon
-          ? `Seleccionado en PC: ${pokemon.nombre}`
-          : 'Espacio vacío'
-      );
     }
     if (tecla === 'backspace' || tecla === 'b') {
       this.menuPokedexAbierto = false;

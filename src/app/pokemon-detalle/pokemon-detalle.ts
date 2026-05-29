@@ -31,12 +31,10 @@ export class PokemonDetalle implements OnInit {
       const pokeApiId = params['pokeApiId'];
 
       if (pokeApiId) {
-        console.log(`Solicitando al catálogo maestro los datos para el ID: ${pokeApiId}`);
 
         this.pokemonService.obtenerEspecieAdmin(Number(pokeApiId)).subscribe({
           next: (respuesta) => {
             const datos = respuesta.body;
-            console.log("DATOS QUE LLEGAN AL DETALLE:", datos);
 
             this.pokemon = {
               pokeApiId: datos.pokeApiId,
@@ -73,54 +71,5 @@ export class PokemonDetalle implements OnInit {
    */
   volver() {
     this.router.navigate(['/admin-pokemon']);
-  }
-
-  /**
-   * Actualiza la configuración del Pokémon
-   * y guarda los cambios realizados.
-   */
-  actualizar() {
-    if (!this.pokemon) return;
-
-    const dataEnvio = {
-      pokeApiId: this.pokemon.pokeApiId,
-      apodo: this.pokemon.nombreEspecie,
-      nivel: Number(this.pokemon.nivelBase),
-      estado: this.pokemon.estadoEspecie
-    };
-
-    console.log("Enviando al servidor:", dataEnvio);
-
-    this.pokemonService.actualizarConfiguracion(dataEnvio).subscribe({
-      next: (response) => {
-        alert("¡Configuración global guardada con éxito!");
-        this.volver();
-      },
-      error: (err) => {
-        console.error("Error detallado:", err);
-        alert("Error al guardar. Revisa la consola.");
-      }
-    });
-  }
-
-  /**
-   * Elimina una especie de Pokémon
-   * del catálogo después de confirmación.
-   */
-  desactivar() {
-    if (!this.pokemon) return;
-
-    if (confirm(`¿Deseas eliminar permanentemente la especie ${this.pokemon.nombreEspecie} del catálogo?`)) {
-      this.pokemonService.liberarPokemon(this.pokemon.pokeApiId).subscribe({
-        next: () => {
-          alert("Especie eliminada del catálogo con éxito.");
-          this.volver();
-        },
-        error: (err) => {
-          console.error(err);
-          alert("Error al eliminar la especie.");
-        }
-      });
-    }
   }
 }

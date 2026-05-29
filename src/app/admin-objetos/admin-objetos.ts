@@ -104,14 +104,6 @@ export class AdminObjetos implements OnInit {
     );
   }
 
-  /**
-   * Selecciona un objeto de la lista.
-   *
-   * @param id ID del objeto seleccionado.
-   */
-  seleccionarObjeto(id: number) {
-    this.objetoSeleccionado = id;
-  }
 
   /**
    * Navega al módulo de administración de Pokémon.
@@ -149,20 +141,5 @@ export class AdminObjetos implements OnInit {
     this.router.navigate(['/login-administrador']);
   }
 
-  /**
-   * Ejecuta una acción sobre el objeto seleccionado.
-   *
-   * Validaciones:
-   * - Si existe un objeto seleccionado,
-   *   continúa con la gestión.
-   * - Si no existe selección,
-   *   muestra un mensaje de advertencia.
-   */
-  aceptar() {
-    if (this.objetoSeleccionado) {
-      alert(`Gestionando objeto con ID: ${this.objetoSeleccionado}`);
-    } else {
-      alert("Por favor, selecciona un objeto primero.");
-    }
-  }
+
 }
